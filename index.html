@@ -517,9 +517,114 @@
   }
   .install-bar button { margin-left: auto; }
 
+  /* ---- 홈: 위젯 대시보드 ---- */
+  .wgrid { display: grid; gap: 10px; margin-bottom: 12px; }
+  .w-big {
+    border-radius: 20px; padding: 20px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)) 0%,
+                                        color-mix(in srgb, #60a5fa 10%, var(--panel)) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow: var(--shadow);
+  }
+  .w-big .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .w-big .days-num {
+    font-size: 64px; font-weight: 900; letter-spacing: -3px; line-height: 1; font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--accent) 0%, #60a5fa 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .w-big .days-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+  .w-big .right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; min-width: 0; }
+  .w-big .clock { font-size: 22px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .w-big .since { font-size: 11px; color: var(--muted); }
+  .w-big .lead { font-size: 14px; color: var(--muted); margin: 0; text-align: center; }
+  .rank-pill {
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    color: var(--rank-c); background: color-mix(in srgb, var(--rank-c) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rank-c) 32%, transparent);
+  }
+
+  .wgrid-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .w-tile {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .w-tile .w-ic { font-size: 20px; line-height: 1; margin-bottom: 6px; }
+  .w-tile .k { font-size: 11px; color: var(--muted); }
+  .w-tile .v { font-size: 20px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .w-tile .v small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .w-tile .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .w-rank {
+    border-radius: 18px; padding: 14px 16px; cursor: pointer;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--rank-c) 12%, var(--panel)), var(--panel));
+    border: 1px solid color-mix(in srgb, var(--rank-c) 24%, transparent);
+    box-shadow: var(--shadow);
+  }
+  .w-rank-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .w-rank-row .rank-ic { width: 52px; height: 52px; border-radius: 15px; }
+  .w-rank-row .rank-name { font-size: 22px; }
+  .w-rank-row .rank-day { font-size: 11px; }
+  .w-play {
+    margin-left: auto; flex: 0 0 auto; min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 999px;
+    background: color-mix(in srgb, var(--rank-c) 14%, transparent); color: var(--rank-c);
+    border: 1px solid color-mix(in srgb, var(--rank-c) 30%, transparent);
+  }
+  .w-rank .bar { height: 6px; border: 0; background: var(--line); }
+  .w-rank .bar > i { background: linear-gradient(90deg, var(--rank-c), color-mix(in srgb, var(--rank-c) 45%, #fff)); }
+  .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+  .w-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .w-actions .hint { margin: 2px 0 0; }
+  .w-resist { font-size: 16px; font-weight: 700; padding: 15px; border-radius: 14px; }
+  .w-actions .btn-row button { border-radius: 14px; }
+
+  /* ---- 승급 인트로 오버레이 ---- */
+  .promo {
+    position: fixed; inset: 0; z-index: 70;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);
+    text-align: center; color: var(--text);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--rank-c) 30%, var(--bg)), var(--bg) 70%);
+  }
+  .promo-ic {
+    width: 140px; height: 140px; border-radius: 40px; color: var(--rank-c);
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--rank-c) 34%, transparent),
+                                                color-mix(in srgb, var(--rank-c) 10%, transparent) 72%);
+    border: 1px solid color-mix(in srgb, var(--rank-c) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--rank-c) 50%, transparent), 0 18px 50px -14px var(--rank-c);
+  }
+  .promo.go .promo-ic { animation: promoIn .7s cubic-bezier(.2, 1.4, .4, 1) both, promoPulse 1.6s ease-out .7s infinite; }
+  .promo.go .promo-t { animation: promoUp .6s ease .25s both; }
+  .promo.go .promo-n { animation: promoUp .6s ease .4s both; }
+  .promo.go .promo-d { animation: promoUp .6s ease .55s both; }
+  .promo-t { font-size: 13px; font-weight: 700; letter-spacing: .3em; color: var(--rank-c); }
+  .promo-n {
+    font-size: 44px; font-weight: 900; letter-spacing: -1px; line-height: 1.1;
+    background: linear-gradient(100deg, var(--rank-c), color-mix(in srgb, var(--rank-c) 50%, var(--text)));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .promo-d { font-size: 14px; color: var(--muted); max-width: 320px; margin: 0; }
+  .promo .btn-row { width: 100%; max-width: 320px; margin-top: 6px; }
+  .promo-tap { font-size: 13px; font-weight: 700; color: var(--rank-c); margin: 0; animation: tapBlink 1.4s ease-in-out infinite; }
+  @keyframes tapBlink { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .promo-tap { animation: none; } }
+  @keyframes promoIn { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes promoPulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rank-c) 50%, transparent), 0 18px 50px -14px var(--rank-c); }
+    100% { box-shadow: 0 0 0 28px transparent, 0 18px 50px -14px var(--rank-c); }
+  }
+  @keyframes promoUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .promo.go .promo-ic, .promo.go .promo-t, .promo.go .promo-n, .promo.go .promo-d { animation: none; }
+  }
+  ul.ranks li { cursor: pointer; }
+
   @media (max-width: 340px) {
-    .counter .days { font-size: 38px; }
-    .tile .v { font-size: 18px; }
+    .w-big .days-num { font-size: 50px; }
+    .w-big .clock { font-size: 18px; }
+    .w-tile .v { font-size: 17px; }
   }
 </style>
 </head>
@@ -542,18 +647,25 @@
   <!-- ================= 홈 ================= -->
   <section class="page" id="page-home">
 
-    <div class="card" id="counterCard">
-      <div class="counter" id="counterBox"></div>
+    <!-- 위젯 대시보드 (안 3) -->
+    <div class="wgrid">
+      <div class="w-rank" id="rankCard">
+        <div class="w-rank-row" id="rankBox"></div>
+        <div id="rankNext"></div>
+      </div>
+
+      <div class="w-big" id="counterBox"></div>
+
+      <div class="wgrid-tiles" id="tiles"></div>
     </div>
 
-    <div class="card" id="rankCard">
-      <div class="rank-card" id="rankBox"></div>
-      <div class="rank-next" id="rankNext"></div>
-      <div class="rank-more"><button class="ghost sm block" id="btnRankAll">계급표 전체 보기</button></div>
-    </div>
-
-    <div class="card">
-      <div class="tiles" id="tiles"></div>
+    <div class="w-actions">
+      <button class="w-resist" id="btnResist">✓ 참았어요</button>
+      <div class="btn-row">
+        <button class="subtle" id="btnBreath">🌬 호흡 4분</button>
+        <button class="warn" id="btnSmoked">한 대 피웠어요</button>
+      </div>
+      <p class="hint" style="text-align:center">충동은 보통 3~5분이면 지나갑니다. 참은 기록은 그래프에 쌓입니다.</p>
     </div>
 
     <div class="card" id="goalCard" hidden>
@@ -567,18 +679,6 @@
       <div class="card-body">
         <h2>다음 건강 단계</h2>
         <div id="nextBox"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-body">
-        <h2>지금 할 수 있는 일</h2>
-        <div class="btn-row" style="margin-bottom:8px">
-          <button id="btnResist">참았어요</button>
-          <button class="subtle" id="btnBreath">호흡 4분</button>
-        </div>
-        <button class="warn block" id="btnSmoked">한 대 피웠어요</button>
-        <p class="hint">흡연 충동은 보통 3~5분이면 지나갑니다. 참은 기록은 그래프에 쌓입니다.</p>
       </div>
     </div>
 
@@ -726,6 +826,21 @@
 
     <div class="card">
       <div class="card-body">
+        <h2>승급 인트로 음악</h2>
+        <div class="switch" style="margin-bottom:8px">
+          <div>
+            <div class="t">승급할 때 계급 음악 재생</div>
+            <div class="d">계급마다 다른 인트로가 나옵니다. 높은 계급일수록 웅장해집니다.</div>
+          </div>
+          <button class="ghost sm" id="btnSound">켜짐</button>
+        </div>
+        <button class="subtle block" id="btnSoundTest">현재 계급 인트로 듣기</button>
+        <p class="hint">계급 탭에서 계급을 누르면 그 계급의 인트로를 미리 들을 수 있습니다. 무음 모드에서는 소리가 나지 않을 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
         <h2>화면 테마</h2>
         <div class="theme-row" id="themeRow"></div>
         <p class="hint">시스템은 기기의 밝게/어둡게 설정을 따라갑니다.</p>
@@ -782,6 +897,18 @@
   <button class="ghost" id="btnBreathStop">그만하기</button>
 </div>
 
+<div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoName">
+  <div class="promo-ic" id="promoIc"></div>
+  <div class="promo-t" id="promoTitle">신분 상승</div>
+  <div class="promo-n" id="promoName"></div>
+  <p class="promo-d" id="promoDesc"></p>
+  <p class="promo-tap" id="promoTap" hidden>♪ 화면을 누르면 인트로 음악이 나옵니다</p>
+  <div class="btn-row">
+    <button class="ghost" id="btnPromoPlay">▶ 다시 듣기</button>
+    <button id="btnPromoClose">확인</button>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -797,7 +924,8 @@
     goalAmount: 0,
     bestStreak: 0,        // 최고 연속 금연 시간(ms)
     notify: false,
-    theme: 'auto',       // auto | light | dark | colorful
+    sound: true,          // 승급 인트로 음악
+    theme: 'auto',      // auto | light | dark | colorful
     seenMilestones: [],   // 알림을 이미 보낸 단계 id
     rankSeen: null,       // 마지막으로 알린 계급 index
     logs: []              // {t, type:'resist'|'smoke'|'note'|'restart', memo, count}
@@ -1131,10 +1259,32 @@
            '<div class="bar"><i style="width:' + p.toFixed(1) + '%"></i></div>';
     }
 
-    $('rankCard').style.setProperty('--rank-c', 'var(--r' + i + 'a)');
+    /* 홈 위젯용: 계급장 + 이름 + 인트로 재생 버튼, 아래에 진행 바 */
+    var homeHead =
+      '<div class="rank-ic" style="color:var(--r' + i + 'a)">' + rankIcon(r, 40, i) + '</div>' +
+      '<div class="rank-meta">' +
+      '<div class="rank-name">' + r.name + '</div>' +
+      '<div class="rank-day">' + RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계 / ' + RANKS.length + '</div>' +
+      '</div>' +
+      '<button class="w-play" type="button" data-play="' + i + '" aria-label="' + r.name + ' 인트로 듣기">▶ 인트로</button>';
+    var homeNext;
+    if (!S.startedAt) {
+      homeNext = '<div class="bar"><i style="width:0%"></i></div>' +
+        '<div class="bar-label"><span>금연 전</span><span>' + rankCond(RANKS[1]) + ' 뒤 ' + RANKS[1].name + '</span></div>';
+    } else if (!next) {
+      homeNext = '<div class="bar"><i style="width:100%"></i></div>' +
+        '<div class="bar-label"><span>현재 D+' + Math.floor(elapsed() / DAY) + '</span><span>최고 계급 달성</span></div>';
+    } else {
+      var e2 = elapsed(), p2 = Math.max(1, (e2 - r.ms) / (next.ms - r.ms) * 100);
+      homeNext = '<div class="bar"><i style="width:' + p2.toFixed(1) + '%"></i></div>' +
+        '<div class="bar-label"><span>' + (e2 < DAY ? fmtDur(e2) + ' 경과' : '현재 D+' + Math.floor(e2 / DAY)) +
+        '</span><span>' + next.name + '까지 ' + fmtDur(next.ms - e2) + '</span></div>';
+    }
+
+    $('page-home').style.setProperty('--rank-c', 'var(--r' + i + 'a)');
     $('page-rank').style.setProperty('--rank-c', 'var(--r' + i + 'a)');
-    $('rankBox').innerHTML = head;
-    $('rankNext').innerHTML = nx;
+    $('rankBox').innerHTML = homeHead;
+    $('rankNext').innerHTML = homeNext;
     $('rankBoxBig').innerHTML = head;
     $('rankNextBig').innerHTML = nx;
     checkPromotion(i);
@@ -1148,7 +1298,7 @@
         g = r.g;
         html += '<li class="rk-head" style="--rc:var(--g' + g + ')"><i></i>' + RANK_GROUPS[g] + '</li>';
       }
-      html += '<li class="' + (got ? 'got ' : 'locked ') + (i === cur && S.startedAt ? 'cur' : '') +
+      html += '<li data-rank="' + i + '" class="' + (got ? 'got ' : 'locked ') + (i === cur && S.startedAt ? 'cur' : '') +
         '" style="--rc:var(--r' + i + 'a)">' +
         '<div class="rk-ic">' + rankIcon(r, 38, i) + '</div>' +
         '<div class="rk-body"><div class="rk-top"><span class="rk-name">' + r.name + '</span>' +
@@ -1167,7 +1317,7 @@
     var r = RANKS[i];
     S.rankSeen = i; save();
     buzz([30, 60, 30]);
-    toast('신분 상승! ' + RANK_GROUPS[r.g] + ' ' + r.name);
+    showPromo(i, 'new');
     if (S.notify && 'Notification' in window && Notification.permission === 'granted') {
       try { new Notification('신분 상승! ' + r.name, { body: r.desc, tag: 'rank-' + i }); } catch (err) {}
     }
@@ -1180,7 +1330,7 @@
       box.innerHTML =
         '<p class="lead">아직 금연을 시작하지 않았습니다.<br>버튼을 누르는 순간부터 기록이 시작됩니다.</p>' +
         '<div style="margin-top:16px"><button class="block" id="btnBegin">지금 금연 시작</button></div>' +
-        '<p class="since">이미 끊었다면 설정에서 시작 시각을 지정하세요.</p>';
+        '<p class="since" style="text-align:center;margin:10px 0 0">이미 끊었다면 설정에서 시작 시각을 지정하세요.</p>';
       $('btnBegin').onclick = function () { begin(Date.now()); };
       $('topSub').textContent = '시작이 가장 어렵습니다';
       return;
@@ -1189,24 +1339,34 @@
     var d = Math.floor(e / DAY);
     var h = Math.floor((e % DAY) / HOUR), m = Math.floor((e % HOUR) / MIN), s = Math.floor((e % MIN) / 1000);
     box.innerHTML =
-      '<div class="days">' + d + '<small>일째</small></div>' +
-      '<div class="clock">' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</div>' +
-      '<div class="since">' + fmtDate(S.startedAt) + ' 부터 · 최고 기록 ' +
-      fmtDur(Math.max(S.bestStreak, e)) + '</div>';
+      '<div class="row"><div>' +
+      '<div class="days-num">' + d + '</div>' +
+      '<div class="days-label">DAYS</div></div>' +
+      '<div class="right">' +
+      '<div class="clock">' + pad(h) + ' : ' + pad(m) + ' : ' + pad(s) + '</div>' +
+      '<div class="since">' + fmtDate(S.startedAt) + ' 시작</div>' +
+      '<div class="since">최고 기록 ' + fmtDur(Math.max(S.bestStreak, e)) + '</div>' +
+      '</div></div>';
     $('topSub').textContent = d === 0 ? '오늘이 첫날입니다' : d + '일 동안 잘 해내고 있습니다';
   }
 
   function renderTiles() {
     var cigs = cigsAvoided();
+    var saved = moneySaved(), goal = Number(S.goalAmount) || 0;
+    var moneySub = goal && S.startedAt
+      ? (saved >= goal ? '목표 달성!' : '목표까지 ' + nf(goal - saved) + '원')
+      : '하루 ' + nf((Number(S.cigsPerDay) || 0) * perCigPrice()) + '원씩';
     $('tiles').innerHTML =
-      tile('절약한 금액', nf(moneySaved()), '원') +
-      tile('안 피운 담배', nf(cigs), '개비') +
-      tile('되찾은 시간', fmtDur(lifeRegained()), '') +
-      tile('참은 충동', nf(countLogs('resist')), '번');
+      tile('💰', '절약한 금액', nf(saved), '원', moneySub) +
+      tile('🚬', '안 피운 담배', nf(cigs), '개비', '하루 ' + (Number(S.cigsPerDay) || 0) + '개비 기준') +
+      tile('⏳', '되찾은 시간', fmtDur(lifeRegained()), '', '개비당 약 11분') +
+      tile('✊', '참은 충동', nf(countLogs('resist')), '번', '오늘 ' + countLogs('resist', todayStart(Date.now())) + '번');
   }
-  function tile(k, v, u) {
-    return '<div class="tile"><div class="k">' + k + '</div><div class="v">' + esc(v) +
-      (u ? '<small>' + u + '</small>' : '') + '</div></div>';
+  function tile(ic, k, v, u, sub) {
+    return '<div class="w-tile"><div class="w-ic" aria-hidden="true">' + ic + '</div>' +
+      '<div class="k">' + k + '</div><div class="v">' + esc(v) +
+      (u ? '<small>' + u + '</small>' : '') + '</div>' +
+      (sub ? '<div class="s">' + esc(sub) + '</div>' : '') + '</div>';
   }
 
   function renderGoal() {
@@ -1341,6 +1501,7 @@
     $('inStart').value = S.startedAt ? toLocalInput(S.startedAt) : '';
     $('btnStop').disabled = !S.startedAt;
     updateNotifyBtn();
+    updateSoundBtn();
     renderTheme();
   }
 
@@ -1422,7 +1583,7 @@
 
   $('inGoalName').addEventListener('input', function () { S.goalName = this.value.slice(0, 30); save(); renderGoal(); });
   $('inGoalAmt').addEventListener('change', function () {
-    var v = Number(this.value); S.goalAmount = isFinite(v) && v > 0 ? v : 0; save(); renderGoal();
+    var v = Number(this.value); S.goalAmount = isFinite(v) && v > 0 ? v : 0; save(); renderGoal(); renderTiles();
   });
   $('inStart').addEventListener('change', function () {
     if (!this.value) return;
@@ -1567,6 +1728,424 @@
   $('btnBreathTop').onclick = startBreath;
   $('btnBreathStop').onclick = stopBreath;
 
+  /* ================= 승급 인트로 음악 =================
+     외부 음원 없이 Web Audio로 즉석 합성한다(오프라인 동작).
+     신분이 오를수록 편성이 커진다.
+       천민: 가야금풍 뜯는 소리 한 줄
+       평민: + 북 장단
+       중인: + 종소리, 화음
+       양반: + 현악 패드, 금관, 상승 효과음
+       관료: + 팀파니 롤, 금관 팡파르, 심벌
+       왕가: + 징, 옥타브 금관, 전체 합주
+     선율은 5음 음계(궁·상·각·치·우) 위에서 계급마다 따로 지었다. */
+  var PENTA = [0, 2, 4, 7, 9];
+  /* 계급별 [음계 도수, 박] - 마지막 음은 길게 끈다 */
+  var MOTIFS = [
+    [[-1, .5], [0, .5], [2, 1], [1, .5], [-1, 1.5]],                                         // 노비
+    [[0, .5], [1, .5], [2, .5], [4, 1.5]],                                                    // 면천
+    [[0, .5], [2, .5], [1, .5], [3, .5], [4, 1.5]],                                           // 상민
+    [[2, .5], [3, .25], [4, .25], [5, .5], [4, .5], [5, 1.5]],                                // 양인
+    [[0, .25], [2, .25], [4, .5], [3, .5], [5, .5], [4, .5], [7, 1.5]],                       // 부농
+    [[4, .5], [3, .5], [4, .5], [5, .5], [7, 1.5]],                                           // 서리
+    [[0, .5], [4, .5], [3, .25], [4, .25], [6, .5], [7, 1.5]],                                // 향리
+    [[2, .25], [3, .25], [4, .5], [5, .25], [6, .25], [7, .5], [9, 1.5]],                     // 역관
+    [[5, .5], [4, .25], [5, .25], [7, .5], [6, .5], [7, .5], [10, 2]],                        // 의원
+    [[0, .75], [2, .25], [4, .5], [5, .5], [7, 2]],                                           // 유생
+    [[4, .5], [5, .5], [7, .75], [6, .25], [7, .5], [9, 2]],                                  // 생원
+    [[2, .5], [4, .5], [5, .5], [7, .5], [9, .5], [7, .5], [10, 2]],                          // 진사
+    [[5, .5], [7, .5], [9, .5], [10, .25], [9, .25], [10, .5], [12, 2]],                      // 현감
+    [[0, .33], [0, .33], [0, .34], [4, 1], [2, .5], [5, 2]],                                  // 군수
+    [[2, .33], [2, .33], [2, .34], [5, 1], [4, .5], [7, 2]],                                  // 부사
+    [[0, .25], [2, .25], [4, .5], [4, .33], [4, .33], [4, .34], [7, 1], [9, 2]],              // 목사
+    [[4, .33], [4, .33], [4, .34], [7, .75], [6, .25], [7, .5], [9, .5], [10, 2.5]],          // 관찰사
+    [[0, .5], [4, .5], [7, .5], [9, .33], [9, .33], [9, .34], [10, 1], [12, 2.5]],            // 판서
+    [[5, .33], [5, .33], [5, .34], [9, 1], [7, .5], [10, .5], [12, .5], [14, 2.5]],           // 정승
+    [[0, .33], [0, .33], [0, .34], [5, 1], [4, .5], [5, .5], [7, .5],
+     [9, .33], [9, .33], [9, .34], [10, 1], [12, 3]]                                          // 임금
+  ];
+  /* 계급별 조(으뜸음 반음 이동) - 같은 신분 안에서도 조금씩 올라간다 */
+  var KEYS = [-3, 0, -2, 0, 2, -3, -1, 0, 2, -5, -3, -2, 0, -5, -3, -2, 0, 2, 3, -5];
+  var TEMPO = [100, 112, 118, 112, 120, 104];   // 신분별 BPM
+
+  var AU = { ctx: null, master: null, rev: null, bus: null, noise: null, timer: null };
+
+  function audioCtx() {
+    if (AU.ctx) return AU.ctx;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try {
+      var ctx = new C();
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 8; comp.ratio.value = 5;
+      comp.attack.value = 0.003; comp.release.value = 0.25;
+      var master = ctx.createGain(); master.gain.value = 0.9;
+      master.connect(comp); comp.connect(ctx.destination);
+
+      /* 잔향: 감쇠하는 잡음으로 만든 임펄스 응답 */
+      var len = Math.floor(ctx.sampleRate * 2.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) {
+        var ch = ir.getChannelData(c);
+        for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+      }
+      var conv = ctx.createConvolver(); conv.buffer = ir;
+      var wet = ctx.createGain(); wet.gain.value = 0.32;
+      conv.connect(wet); wet.connect(master);
+
+      var nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = nb.getChannelData(0);
+      for (var k = 0; k < nd.length; k++) nd[k] = Math.random() * 2 - 1;
+
+      AU.ctx = ctx; AU.master = master; AU.rev = conv; AU.noise = nb;
+    } catch (e) { AU.ctx = null; }
+    return AU.ctx;
+  }
+  /* iOS/크롬은 사용자의 첫 터치 안에서 오디오를 깨워야 소리가 난다 */
+  function unlockAudio() {
+    var ctx = audioCtx();
+    if (!ctx) return;
+    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+    try {
+      var b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050);
+      b.connect(ctx.destination); b.start(0);
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  document.addEventListener('touchend', unlockAudio, { capture: true, passive: true });
+
+  function stopIntro(fade) {
+    clearTimeout(AU.timer);
+    var bus = AU.bus;
+    AU.bus = null;
+    if (!bus || !AU.ctx) return;
+    var t = AU.ctx.currentTime, f = fade || 0.25;
+    try {
+      bus.dry.gain.cancelScheduledValues(t);
+      bus.dry.gain.setValueAtTime(bus.dry.gain.value, t);
+      bus.dry.gain.linearRampToValueAtTime(0, t + f);
+    } catch (e) {}
+    setTimeout(function () { try { bus.dry.disconnect(); bus.wet.disconnect(); } catch (e) {} }, f * 1000 + 100);
+  }
+
+  /* --- 악기 --- */
+  function out(P, node, send) {
+    node.connect(P.dry);
+    if (send) { var g = P.ctx.createGain(); g.gain.value = send; node.connect(g); g.connect(P.wet); }
+  }
+  function hz(rootHz, deg) {
+    var o = Math.floor(deg / 5), r = ((deg % 5) + 5) % 5;
+    return rootHz * Math.pow(2, (o * 12 + PENTA[r]) / 12);
+  }
+  function semi(rootHz, s) { return rootHz * Math.pow(2, s / 12); }
+
+  /* 가야금풍 뜯는 소리 */
+  function pluck(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), lp = c.createBiquadFilter();
+    var o1 = c.createOscillator(), o2 = c.createOscillator();
+    o1.type = 'triangle'; o1.frequency.value = f;
+    o2.type = 'sawtooth'; o2.frequency.value = f * 1.002;
+    var g2 = c.createGain(); g2.gain.value = 0.35;
+    lp.type = 'lowpass'; lp.Q.value = 2;
+    lp.frequency.setValueAtTime(Math.min(9000, f * 9), t);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(300, f * 1.5), t + 0.5);
+    /* 농현: 끝을 살짝 떨어 준다 */
+    o1.frequency.setValueAtTime(f, t + Math.min(dur, 0.25));
+    o1.frequency.linearRampToValueAtTime(f * 1.012, t + dur * 0.6 + 0.1);
+    o1.frequency.linearRampToValueAtTime(f, t + dur + 0.2);
+    var end = t + dur + 0.6;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(v * 0.25, t + 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); out(P, g, 0.5);
+    o1.start(t); o2.start(t); o1.stop(end); o2.stop(end);
+  }
+  /* 종 */
+  function bell(P, t, f, v) {
+    var c = P.ctx, parts = [[1, 1, 2.2], [2.76, .45, 1.2], [5.4, .22, .6], [8.9, .1, .35]];
+    for (var i = 0; i < parts.length; i++) {
+      var o = c.createOscillator(), g = c.createGain(), p = parts[i];
+      o.type = 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * p[1], t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+      o.connect(g); out(P, g, 0.7); o.start(t); o.stop(t + p[2] + 0.05);
+    }
+  }
+  /* 금관: 톱니파 2개 + 열리는 필터 */
+  function brass(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), lp = c.createBiquadFilter();
+    lp.type = 'lowpass'; lp.Q.value = 1.2;
+    lp.frequency.setValueAtTime(f * 1.2, t);
+    lp.frequency.linearRampToValueAtTime(Math.min(9000, f * 9 * (0.6 + v)), t + 0.07);
+    lp.frequency.exponentialRampToValueAtTime(Math.min(6000, f * 4), t + 0.35);
+    var rel = 0.18, end = t + dur + rel;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.035);
+    g.gain.linearRampToValueAtTime(v * 0.75, t + Math.max(0.05, Math.min(0.2, dur)));
+    g.gain.setValueAtTime(v * 0.75, t + Math.max(0.05, dur));
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    var det = [-7, 7];
+    for (var i = 0; i < det.length; i++) {
+      var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det[i];
+      o.connect(lp); o.start(t); o.stop(end + 0.05);
+    }
+    lp.connect(g); out(P, g, 0.45);
+  }
+  /* 현악 패드 */
+  function strings(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), lp = c.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = Math.min(5000, f * 5); lp.Q.value = 0.5;
+    var end = t + dur + 0.8;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + Math.min(0.35, dur * 0.5));
+    g.gain.setValueAtTime(v, t + dur);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    var det = [-12, 0, 11];
+    for (var i = 0; i < det.length; i++) {
+      var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det[i];
+      o.connect(lp); o.start(t); o.stop(end + 0.05);
+    }
+    lp.connect(g); out(P, g, 0.8);
+  }
+  /* 북(저음 타격) */
+  function drum(P, t, v, pitch) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain(), p = pitch || 150;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(p, t);
+    o.frequency.exponentialRampToValueAtTime(p * 0.3, t + 0.28);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g); out(P, g, 0.25); o.start(t); o.stop(t + 0.55);
+    noiseHit(P, t, v * 0.35, 'lowpass', 900, 0.06);
+  }
+  /* 장구 채편 */
+  function snare(P, t, v) {
+    noiseHit(P, t, v, 'bandpass', 2200, 0.14);
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.08);
+    g.gain.setValueAtTime(v * 0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+    o.connect(g); out(P, g, 0.2); o.start(t); o.stop(t + 0.12);
+  }
+  function noiseHit(P, t, v, type, freq, len) {
+    var c = P.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = AU.noise; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f); f.connect(g); out(P, g, 0.4); s.start(t); s.stop(t + len + 0.05);
+  }
+  function cymbal(P, t, v, len) { noiseHit(P, t, v, 'highpass', 6500, len || 2.2); }
+  /* 징: 비배음 사인파 묶음, 길게 운다 */
+  function gong(P, t, v) {
+    var c = P.ctx, fr = [[82, 1, 4.5], [131, .6, 4], [178, .45, 3.2], [247, .3, 2.6], [329, .2, 2], [442, .12, 1.4]];
+    for (var i = 0; i < fr.length; i++) {
+      var o = c.createOscillator(), g = c.createGain(), p = fr[i];
+      o.type = 'sine';
+      o.frequency.setValueAtTime(p[0] * 1.01, t);
+      o.frequency.exponentialRampToValueAtTime(p[0] * 0.985, t + p[2]);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * p[1], t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+      o.connect(g); out(P, g, 0.6); o.start(t); o.stop(t + p[2] + 0.05);
+    }
+    noiseHit(P, t, v * 0.5, 'lowpass', 1200, 0.25);
+  }
+  /* 팀파니 롤: 점점 세게 */
+  function roll(P, t, dur, v, pitch) {
+    var n = Math.floor(dur * 18);
+    for (var i = 0; i < n; i++) {
+      var k = i / n;
+      drum(P, t + i / 18, v * (0.15 + 0.85 * k * k), pitch);
+    }
+  }
+  /* 상승 효과음: 필터가 열리는 잡음 */
+  function riser(P, t, dur, v) {
+    var c = P.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = AU.noise; s.loop = true;
+    f.type = 'bandpass'; f.Q.value = 3;
+    f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(7000, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + dur);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.05);
+    s.connect(f); f.connect(g); out(P, g, 0.5); s.start(t); s.stop(t + dur + 0.1);
+  }
+
+  /* --- 작곡: 계급 index -> 재생, 길이(초) 반환 --- */
+  function playIntro(i) {
+    if (!S.sound) return 0;
+    var ctx = audioCtx();
+    if (!ctx || !RANKS[i]) return 0;
+    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+    stopIntro(0.08);
+
+    var dry = ctx.createGain(), wet = ctx.createGain();
+    dry.connect(AU.master); wet.connect(AU.rev);
+    AU.bus = { dry: dry, wet: wet };
+    var P = { ctx: ctx, dry: dry, wet: wet };
+
+    var g = RANKS[i].g, motif = MOTIFS[i], spb = 60 / TEMPO[g];
+    var root = semi(261.63, KEYS[i]);              // 다(C4) 기준
+    var t = ctx.currentTime + 0.06;
+
+    /* 도입부 */
+    if (g === 1) { drum(P, t, 0.9); snare(P, t + spb * 0.5, 0.25); t += spb; }
+    if (g === 2) {
+      for (var a = 0; a < 8; a++) bell(P, t + a * 0.06, hz(root * 2, a), 0.12);
+      drum(P, t + 0.5, 0.8); t += 0.75;
+    }
+    if (g === 3) {
+      riser(P, t, spb * 2, 0.35);
+      strings(P, t, root / 2, spb * 2, 0.08);
+      t += spb * 2;
+    }
+    if (g === 4) {
+      roll(P, t, 1.3, 0.9, 95);
+      riser(P, t + 0.2, 1.1, 0.3);
+      brass(P, t + 0.5, root / 2, 0.8, 0.14);
+      t += 1.3;
+    }
+    if (g === 5) {
+      gong(P, t, 1);
+      strings(P, t, root / 2, 2.2, 0.1);
+      strings(P, t, semi(root, 7) / 2, 2.2, 0.08);
+      roll(P, t + 0.9, 1.4, 1, 85);
+      riser(P, t + 1, 1.3, 0.35);
+      brass(P, t + 1.3, root / 2, 1, 0.12);
+      brass(P, t + 1.3, semi(root, 7) / 2, 1, 0.1);
+      t += 2.3;
+    }
+    /* 첫 박 강타 */
+    if (g >= 3) { drum(P, t, 1, 120); cymbal(P, t, g >= 4 ? 0.35 : 0.2, 1.6); }
+
+    /* 선율 */
+    var start = t, beat = 0;
+    for (var k = 0; k < motif.length; k++) {
+      var deg = motif[k][0], dur = motif[k][1] * spb, last = k === motif.length - 1;
+      var f = hz(root, deg), hold = last ? dur + spb : dur * 0.92;
+      if (g <= 1) pluck(P, t, f, hold, last ? 0.32 : 0.28);
+      else if (g === 2) { pluck(P, t, f, hold, 0.24); bell(P, t, f * 2, 0.07); }
+      else if (g === 3) { brass(P, t, f, hold, 0.13); strings(P, t, f * 2, hold, 0.035); }
+      else if (g === 4) { brass(P, t, f, hold, 0.15); brass(P, t, f / 2, hold, 0.08); }
+      else { brass(P, t, f, hold, 0.15); brass(P, t, f / 2, hold, 0.09); strings(P, t, f * 2, hold, 0.04); }
+      /* 셋잇단 같은 짧은 음에는 작은북을 얹는다 */
+      if (g >= 4 && motif[k][1] < 0.5) snare(P, t, 0.22);
+      t += dur;
+    }
+    var finalT = t - motif[motif.length - 1][1] * spb, end = t + spb;
+
+    /* 장단: 박마다 북, 2·4박 채편 */
+    if (g >= 1) {
+      for (var b = start; b < finalT - 0.01; b += spb) {
+        drum(P, b, g >= 4 ? 0.7 : 0.45, g >= 4 ? 110 : 150);
+        if (beat % 2 === 1) snare(P, b, g >= 4 ? 0.3 : 0.18);
+        beat++;
+      }
+    }
+
+    /* 마지막 화음 */
+    var fdur = end - finalT;
+    var chord = [0, 4, 7];                          // 장3화음 (5음 음계 안의 궁·각·치)
+    if (g === 0) {
+      pluck(P, finalT, root / 2, fdur, 0.18);
+    } else if (g === 1) {
+      pluck(P, finalT, root / 2, fdur, 0.2); pluck(P, finalT + 0.03, semi(root, 7) / 2, fdur, 0.16);
+      drum(P, finalT, 0.9);
+    } else if (g === 2) {
+      for (var c2 = 0; c2 < 3; c2++) strings(P, finalT, semi(root, chord[c2]), fdur, 0.05);
+      pluck(P, finalT, root / 2, fdur, 0.2); bell(P, finalT, root * 4, 0.14); drum(P, finalT, 0.9);
+    } else {
+      var lvl = g === 3 ? 0.05 : 0.07;
+      for (var c3 = 0; c3 < 3; c3++) {
+        strings(P, finalT, semi(root, chord[c3]), fdur, lvl);
+        if (g >= 4) brass(P, finalT, semi(root, chord[c3]), fdur * 0.85, 0.08);
+      }
+      strings(P, finalT, root / 2, fdur, lvl);
+      drum(P, finalT, 1, 100); cymbal(P, finalT, g >= 4 ? 0.4 : 0.25, 2.6);
+      if (g >= 4) { drum(P, finalT + spb * 0.5, 0.7, 90); }
+      if (g === 5) {
+        gong(P, finalT, 0.9);
+        for (var r2 = 0; r2 < 6; r2++) bell(P, finalT + r2 * 0.08, hz(root * 2, 5 + r2), 0.1);
+      }
+    }
+
+    var total = end - ctx.currentTime + 1.5;
+    AU.timer = setTimeout(function () { stopIntro(0.6); }, (total + 1) * 1000);
+    return total;
+  }
+
+  /* --- 승급 화면 --- */
+  /* mode: 'new' 승급 / 'launch' 앱 실행 / 'view' 미리 듣기 */
+  var promoRank = 0, promoPending = false;
+  function showPromo(i, mode) {
+    var r = RANKS[i];
+    if (!r) return;
+    promoRank = i;
+    var box = $('promo');
+    box.style.setProperty('--rank-c', 'var(--r' + i + 'a)');
+    $('promoIc').innerHTML = rankIcon(r, 96, i);
+    var grade = RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계';
+    $('promoTitle').textContent =
+      mode === 'new' ? '신 분 상 승' :
+      mode === 'launch' && S.startedAt ? '금연 ' + (elapsed() < DAY ? fmtDur(elapsed()) : Math.floor(elapsed() / DAY) + '일째') + ' · ' + grade :
+      grade;
+    $('promoName').textContent = r.name;
+    $('promoDesc').textContent = r.desc;
+    box.hidden = false;
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+    $('btnPromoPlay').hidden = !S.sound;
+    setPending(false);
+    var ctx = S.sound ? audioCtx() : null;
+    if (!ctx) return;
+    if (ctx.state === 'running') { playIntro(i); return; }
+    /* 브라우저는 사용자가 화면을 누르기 전에는 소리를 막는다.
+       재생을 시도해 보고, 막히면 팝업을 처음 누를 때 재생한다. */
+    setPending(true);
+    try {
+      ctx.resume().then(function () {
+        if (promoPending && !box.hidden && promoRank === i && ctx.state === 'running') {
+          setPending(false); playIntro(i);
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function setPending(on) { promoPending = on; $('promoTap').hidden = !on; }
+  function closePromo() { $('promo').hidden = true; setPending(false); stopIntro(0.4); }
+  /* 소리가 막혀 있던 팝업: 아무 곳이나 처음 누르면 재생 (확인 버튼은 그냥 닫기) */
+  $('promo').addEventListener('click', function (ev) {
+    if (!promoPending || ev.target.closest('#btnPromoClose, #btnPromoPlay')) return;
+    unlockAudio(); setPending(false); playIntro(promoRank);
+  });
+  $('btnPromoPlay').onclick = function () {
+    unlockAudio(); setPending(false); playIntro(promoRank);
+  };
+  $('btnPromoClose').onclick = closePromo;
+
+  /* 홈 계급 위젯: ▶ 인트로 / 그 외는 계급 탭으로 */
+  $('rankCard').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-play]');
+    if (b) { unlockAudio(); showPromo(Number(b.getAttribute('data-play')), 'view'); return; }
+    showTab('rank');
+  });
+  /* 계급표: 누르면 그 계급 인트로 미리 듣기 */
+  $('rankList').addEventListener('click', function (ev) {
+    var li = ev.target.closest('li[data-rank]');
+    if (!li) return;
+    unlockAudio(); showPromo(Number(li.getAttribute('data-rank')), 'view');
+  });
+
+  function updateSoundBtn() {
+    var b = $('btnSound');
+    if (!(window.AudioContext || window.webkitAudioContext)) { b.disabled = true; b.textContent = '지원 안 함'; return; }
+    b.textContent = S.sound ? '켜짐' : '꺼짐';
+    b.className = S.sound ? 'sm' : 'ghost sm';
+  }
+  $('btnSound').onclick = function () {
+    S.sound = !S.sound; save(); updateSoundBtn();
+    if (!S.sound) stopIntro(0.2);
+    toast(S.sound ? '승급 음악을 켰습니다.' : '승급 음악을 껐습니다.');
+  };
+  $('btnSoundTest').onclick = function () {
+    if (!S.sound) { toast('승급 음악이 꺼져 있습니다.'); return; }
+    unlockAudio(); showPromo(rankIndex(), 'view');
+  };
+
   /* ================= 탭 ================= */
   var tabs = document.querySelectorAll('nav.tabs button');
   function showTab(name) {
@@ -1585,7 +2164,6 @@
     tabs[i].addEventListener('click', function () { showTab(this.dataset.tab); buzz(8); });
   }
 
-  $('btnRankAll').onclick = function () { showTab('rank'); };
 
   /* ================= PWA 설치 ================= */
   var deferredPrompt = null;
@@ -1618,6 +2196,10 @@
     if (document.hidden) return;
     renderCounter();
   }, 1000);
+
+  /* 앱 실행 첫 화면: 현재 계급 팝업 + 인트로.
+     실행하자마자 승급이 확인되어 '신분 상승' 팝업이 이미 떴다면 그것을 그대로 둔다. */
+  if ($('promo').hidden) showPromo(rankIndex(), 'launch');
 
   setInterval(function () {
     if (document.hidden) return;
