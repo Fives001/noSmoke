@@ -1,5 +1,5 @@
 /* noSmoke 서비스 워커 - 오프라인 실행용 */
-var CACHE = 'nosmoke-v4';
+var CACHE = 'nosmoke-v7';
 var ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ var ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './vendor/pixelfx.js'
 ];
 
 self.addEventListener('install', function (e) {

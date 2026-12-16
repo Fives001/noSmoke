@@ -140,3 +140,7 @@ SERVICE_KEY=발급받은키 node proxy-server.js  # 인증키를 서버에 두�
 ```
 
 화면은 **두 형식을 모두 파싱**하며, `errMsg` 또는 `successYN=N` 인 경우 오류 메시지를 표시합니다.
+
+## 사용한 외부 코드
+
+- `vendor/pixelfx.js`: 승급 화면의 픽셀 효과. MIT 라이선스 (`vendor/pixelfx-LICENSE.txt`, `vendor/pixelfx-NOTICE.md` 참고)

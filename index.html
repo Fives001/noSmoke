@@ -14,6 +14,9 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <title>금연 - noSmoke</title>
 <style>
   /* ================= 테마 =================
@@ -34,6 +37,10 @@
     --warn: #b45309;
     --shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
     --nav-h: 58px;
+    /* 제목·큰 숫자용 명조. 오프라인이면 기기 명조로 대체된다. */
+    --serif: "Gowun Batang", "AppleMyungjo", "Batang", "바탕", "Noto Serif KR", serif;
+    --seal: #b3261e;      /* 낙관(인장) 주홍 */
+    --ease: cubic-bezier(.2, .7, .3, 1);
     --g0: #78716c;  /* 천민 */
     --g1: #1f7f86;  /* 평민 */
     --g2: #1d4ed8;  /* 중인 */
@@ -78,6 +85,7 @@
       --danger: #ff8a80;
       --danger-weak: #3a2320;
       --warn: #fbbf24;
+      --seal: #ef5a4f;
       --shadow: none;
       --g0: #a8a29e;
       --g1: #3ecfd8;
@@ -120,6 +128,7 @@
     --danger: #ff8a80;
     --danger-weak: #3a2320;
     --warn: #fbbf24;
+    --seal: #ef5a4f;
     --shadow: none;
     --g0: #a8a29e;
     --g1: #3ecfd8;
@@ -163,6 +172,7 @@
     --danger: #ff6b6b;
     --danger-weak: #4a1b2c;
     --warn: #ffc857;
+    --seal: #ff6b6b;
     --shadow: 0 4px 18px -8px rgba(255, 95, 162, .45);
     --g0: #f0c0a4;
     --g1: #26d9e6;
@@ -230,7 +240,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     margin-bottom: 14px;
   }
-  header.top h1 { font-size: 17px; margin: 0; letter-spacing: -.2px; }
+  header.top h1 { font-family: var(--serif); font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -.3px; }
   header.top .sub { font-size: 12px; color: var(--muted); margin: 0; }
 
   .card {
@@ -242,8 +252,9 @@
     overflow: hidden;
   }
   .card-body { padding: 16px; }
-  .card h2 { font-size: 14px; margin: 0 0 12px; }
-  .card h2 .sub { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .card h2 { font-family: var(--serif); font-size: 16px; font-weight: 700; margin: 0 0 12px; letter-spacing: -.2px; }
+  .card h2 .sub { font-family: inherit; font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .card h2 .sub, .rk-cond, .rank-day { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 
   /* ---- 버튼 / 입력 ---- */
   button {
@@ -253,7 +264,17 @@
     background: var(--accent); color: #fff;
     touch-action: manipulation; user-select: none;
   }
-  button:active { transform: scale(.985); }
+  button { transition: transform .15s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+  button:active { transform: scale(.97); }
+  button:focus-visible, [tabindex]:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .ic { width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none; stroke: currentColor;
+        stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+  button .ic { margin-right: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
   button:disabled { opacity: .5; }
   button.ghost { background: transparent; color: var(--accent-text); border-color: var(--line); }
   button.subtle { background: var(--bg); color: var(--text); border-color: var(--line); }
@@ -314,6 +335,7 @@
     box-shadow: 0 8px 22px -10px currentColor,
                 inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent);
   }
+  .rank-ic:not(.tier-4):not(.tier-5)::after { display: none; }
   .rank-ic::after {
     content: ''; position: absolute; inset: -30%;
     background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%);
@@ -332,6 +354,7 @@
     border: 1px solid color-mix(in srgb, var(--rank-c) 32%, transparent);
   }
   .rank-name {
+    font-family: var(--serif);
     font-size: 26px; font-weight: 800; letter-spacing: -.6px; line-height: 1.15;
     background: linear-gradient(100deg, var(--rank-c), color-mix(in srgb, var(--rank-c) 55%, var(--text)));
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -422,6 +445,7 @@
   ul.logs li { display: flex; gap: 10px; align-items: flex-start; padding: 11px 16px; border-bottom: 1px solid var(--line); }
   ul.logs li:last-child { border-bottom: 0; }
   .log-ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .log-ic .ic, .dot .ic { width: 14px; height: 14px; margin: 0; stroke-width: 2.6; }
   .log-ic.ok { background: var(--accent-weak); color: var(--accent-text); }
   .log-ic.no { background: var(--danger-weak); color: var(--danger); }
   .log-main { flex: 1 1 auto; min-width: 0; }
@@ -520,22 +544,36 @@
   /* ---- 홈: 위젯 대시보드 ---- */
   .wgrid { display: grid; gap: 10px; margin-bottom: 12px; }
   .w-big {
-    border-radius: 20px; padding: 20px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)) 0%,
-                                        color-mix(in srgb, #60a5fa 10%, var(--panel)) 100%);
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    position: relative;
+    border-radius: 20px; padding: 22px 20px 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow);
   }
-  .w-big .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .w-big .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .w-big .days { display: flex; align-items: flex-end; gap: 10px; }
   .w-big .days-num {
-    font-size: 64px; font-weight: 900; letter-spacing: -3px; line-height: 1; font-variant-numeric: tabular-nums;
-    background: linear-gradient(135deg, var(--accent) 0%, #60a5fa 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-family: var(--serif);
+    font-size: 76px; font-weight: 700; letter-spacing: -2px; line-height: .9;
+    font-variant-numeric: tabular-nums; color: var(--text);
   }
-  .w-big .days-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
-  .w-big .right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; min-width: 0; }
-  .w-big .clock { font-size: 22px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
-  .w-big .since { font-size: 11px; color: var(--muted); }
+  .w-big .days-label { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--muted); padding-bottom: 6px; white-space: nowrap; }
+  .w-big .row2 {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
+  /* 낙관: 붉은 인장. 홈에서 단 하나의 장식 요소 */
+  .seal {
+    flex: 0 0 auto; width: 50px; height: 50px; margin-bottom: 8px;
+    display: grid; grid-template-columns: 1fr 1fr; place-items: center;
+    padding: 3px; border: 2px solid var(--seal); border-radius: 6px;
+    color: var(--seal); font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 1;
+    transform: rotate(-4deg); opacity: .9;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seal) 25%, transparent);
+  }
+  .w-big .right { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; min-width: 0; }
+  .w-big .clock { white-space: nowrap; font-size: 24px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+  .w-big .since { font-size: 12px; color: var(--muted); }
   .w-big .lead { font-size: 14px; color: var(--muted); margin: 0; text-align: center; }
   .rank-pill {
     display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
@@ -549,7 +587,12 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
     padding: 14px; box-shadow: var(--shadow); min-width: 0;
   }
-  .w-tile .w-ic { font-size: 20px; line-height: 1; margin-bottom: 6px; }
+  .w-tile .w-ic {
+    width: 32px; height: 32px; border-radius: 10px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-weak); color: var(--accent-text);
+  }
+  .w-tile .w-ic .ic { width: 18px; height: 18px; }
   .w-tile .k { font-size: 11px; color: var(--muted); }
   .w-tile .v { font-size: 20px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
   .w-tile .v small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 2px; }
@@ -576,7 +619,9 @@
 
   .w-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .w-actions .hint { margin: 2px 0 0; }
-  .w-resist { font-size: 16px; font-weight: 700; padding: 15px; border-radius: 14px; }
+  .w-resist { font-size: 16px; font-weight: 700; padding: 15px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .w-actions .btn-row button, .promo .btn-row button, .w-play { display: inline-flex; align-items: center; justify-content: center; }
+  .w-play .ic { width: 13px; height: 13px; margin-right: 4px; }
   .w-actions .btn-row button { border-radius: 14px; }
 
   /* ---- 승급 인트로 오버레이 ---- */
@@ -601,6 +646,7 @@
   .promo.go .promo-d { animation: promoUp .6s ease .55s both; }
   .promo-t { font-size: 13px; font-weight: 700; letter-spacing: .3em; color: var(--rank-c); }
   .promo-n {
+    font-family: var(--serif);
     font-size: 44px; font-weight: 900; letter-spacing: -1px; line-height: 1.1;
     background: linear-gradient(100deg, var(--rank-c), color-mix(in srgb, var(--rank-c) 50%, var(--text)));
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -620,9 +666,68 @@
     .promo.go .promo-ic, .promo.go .promo-t, .promo.go .promo-n, .promo.go .promo-d { animation: none; }
   }
   ul.ranks li { cursor: pointer; }
+  /* ---- 계급장: 픽셀 아이템 + 등급 테두리(천민 일반 → 왕가 신화) ---- */
+  .px { image-rendering: pixelated; display: block; }
+  .px-frame {
+    position: relative; overflow: hidden;
+    border-radius: 8px !important;
+    border: 2px solid var(--tc) !important;
+    background:
+      radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--tc) 26%, transparent),
+                                          color-mix(in srgb, var(--tc) 6%, transparent) 75%) !important;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tc) 18%, transparent),
+                inset 0 -3px 0 color-mix(in srgb, #000 14%, transparent);
+  }
+  .px-frame > svg { position: relative; z-index: 1; }
+  .tier-0 { --tc: #9a8a78; }
+  .tier-1 { --tc: #4fbf5c; }
+  .tier-2 { --tc: #3d8bfd; }
+  .tier-3 { --tc: #b05cff; }
+  .tier-4 { --tc: #ffb020; }
+  .tier-5 { --tc: #ff4d5e; }
+  .tier-1, .tier-2, .tier-3, .tier-4 {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tc) 18%, transparent),
+                inset 0 -3px 0 color-mix(in srgb, #000 14%, transparent),
+                0 0 12px -3px var(--tc);
+  }
+  /* 반짝이: 희귀부터 (픽셀 십자) */
+  .tier-2::before, .tier-3::before, .tier-4::before, .tier-5::before {
+    content: ''; position: absolute; z-index: 2; width: 2px; height: 2px; background: #fff;
+    top: 14%; left: 16%;
+    box-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff,
+                calc(var(--sx, 30px)) calc(var(--sy, 26px)) 0 0 color-mix(in srgb, #fff 85%, var(--tc));
+  }
+  .rk-ic.tier-2::before, .rk-ic.tier-3::before, .rk-ic.tier-4::before, .rk-ic.tier-5::before { --sx: 26px; --sy: 24px; }
+  .promo-ic.px-frame::before { --sx: 92px; --sy: 84px; top: 16%; left: 16%; }
+  .tier-3::before, .tier-4::before { animation: pxTwinkle 1.8s steps(2, jump-none) infinite; }
+  @keyframes pxTwinkle { 50% { opacity: .15; } }
+  /* 신화: 붉은·금빛 맥동 */
+  .tier-5 { border-color: #ff4d5e !important; animation: pxMythic 2.4s ease-in-out infinite; }
+  .tier-5::before { animation: pxTwinkle 1.2s steps(2, jump-none) infinite; }
+  @keyframes pxMythic {
+    0%, 100% { box-shadow: inset 0 0 0 2px #ffd25e66, 0 0 12px -2px #ff4d5e; }
+    50%      { box-shadow: inset 0 0 0 2px #ffd25eaa, 0 0 20px 0 #ffb020; }
+  }
+  .promo-ic.px-frame { border-radius: 18px !important; border-width: 3px !important; }
+  .w-rank-row .rank-ic.px-frame { width: 58px; height: 58px; }
+  .rk-ic.px-frame { width: 56px; height: 56px; }
+  .rk-ic.tier-2::before, .rk-ic.tier-3::before, .rk-ic.tier-4::before, .rk-ic.tier-5::before { --sx: 32px; --sy: 30px; }
+  .promo-ic.px-frame::before { --sx: 112px; --sy: 104px; }
+  /* 승급 효과 캔버스 (pixelfx) */
+  .promo-stage { position: relative; width: 260px; height: 200px; display: flex; align-items: center; justify-content: center; }
+  .promo-fx {
+    position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -170px 0 0 -160px;
+    image-rendering: pixelated; pointer-events: none; z-index: 2;
+  }
+  .promo-ic.px-frame { width: 150px; height: 150px; }
+  ul.ranks li.locked .rk-ic.px-frame { box-shadow: none; animation: none; }
+  ul.ranks li.locked .rk-ic.px-frame::before { display: none; }
+  @media (prefers-reduced-motion: reduce) { .px-frame, .px-frame::before { animation: none !important; } }
+
 
   @media (max-width: 340px) {
-    .w-big .days-num { font-size: 50px; }
+    .w-big .days-num { font-size: 56px; }
+    .seal { width: 38px; height: 38px; font-size: 12px; }
     .w-big .clock { font-size: 18px; }
     .w-tile .v { font-size: 17px; }
   }
@@ -660,9 +765,9 @@
     </div>
 
     <div class="w-actions">
-      <button class="w-resist" id="btnResist">✓ 참았어요</button>
+      <button class="w-resist" id="btnResist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>참았어요</button>
       <div class="btn-row">
-        <button class="subtle" id="btnBreath">🌬 호흡 4분</button>
+        <button class="subtle" id="btnBreath"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>호흡 4분</button>
         <button class="warn" id="btnSmoked">한 대 피웠어요</button>
       </div>
       <p class="hint" style="text-align:center">충동은 보통 3~5분이면 지나갑니다. 참은 기록은 그래프에 쌓입니다.</p>
@@ -898,13 +1003,16 @@
 </div>
 
 <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoName">
-  <div class="promo-ic" id="promoIc"></div>
+  <div class="promo-stage">
+    <div class="promo-ic" id="promoIc"></div>
+    <canvas class="promo-fx" id="promoFx" width="160" height="160" aria-hidden="true"></canvas>
+  </div>
   <div class="promo-t" id="promoTitle">신분 상승</div>
   <div class="promo-n" id="promoName"></div>
   <p class="promo-d" id="promoDesc"></p>
-  <p class="promo-tap" id="promoTap" hidden>♪ 화면을 누르면 인트로 음악이 나옵니다</p>
+  <p class="promo-tap" id="promoTap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 화면을 누르면 인트로 음악이 나옵니다</p>
   <div class="btn-row">
-    <button class="ghost" id="btnPromoPlay">▶ 다시 듣기</button>
+    <button class="ghost" id="btnPromoPlay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>다시 듣기</button>
     <button id="btnPromoClose">확인</button>
   </div>
 </div>
@@ -1128,92 +1236,33 @@
     return m;
   })();
 
-  /* --- 계급장 SVG: 신분별 관모(冠帽). 본체는 그라디언트, 그 위에 광택과 장식 --- */
-  /* 본체 도형(색은 부모에서 상속) */
-  var HATS = [
-    /* 천민 · 패랭이 */
-    '<path d="M20 12.5L28.5 23.5L11.5 23.5Z"/>' +
-    '<rect x="8.5" y="23" width="23" height="3" rx="1.5"/>',
-    /* 평민 · 초립 */
-    '<path d="M20 8.5L26 18.5L14 18.5Z"/>' +
-    '<path d="M12.5 20.5L27.5 20.5L29 23L11 23Z"/>' +
-    '<rect x="5.5" y="22.5" width="29" height="3.2" rx="1.6"/>',
-    /* 중인 · 탕건 */
-    '<path d="M11.5 23.5Q11.5 13 20 13Q28.5 13 28.5 23.5Z"/>' +
-    '<rect x="10" y="23.5" width="20" height="3" rx="1.5"/>',
-    /* 양반 · 갓 */
-    '<rect x="14.5" y="7.5" width="11" height="13.5" rx="1.5"/>' +
-    '<ellipse cx="20" cy="22" rx="14.5" ry="3.2"/>',
-    /* 관료 · 사모 */
-    '<path d="M12.5 21.5Q12.5 9.5 20 9.5Q27.5 9.5 27.5 21.5Z"/>' +
-    '<rect x="10" y="21.5" width="20" height="3" rx="1.5"/>' +
-    '<ellipse cx="6.2" cy="17" rx="5.4" ry="1.7"/>' +
-    '<ellipse cx="33.8" cy="17" rx="5.4" ry="1.7"/>',
-    /* 왕가 · 면류관 */
-    '<path d="M13.5 23Q13.5 14 20 14Q26.5 14 26.5 23Z"/>' +
-    '<rect x="10.5" y="23" width="19" height="3" rx="1.5"/>' +
-    '<rect x="6" y="8" width="28" height="3.2" rx="1.6"/>'
-  ];
-
-  /* 신분별 장식: 짚 결·댕기·옥관자·갓끈·금테·구슬 */
-  var ORNAMENTS = [
-    '<path d="M17 21.5L20.5 15M23 21.5L20.8 16.5" stroke="#000" stroke-opacity=".22" stroke-width="1" ' +
-    'stroke-linecap="round" fill="none"/>',
-    '<rect x="12.8" y="18.5" width="14.4" height="2.1" rx="1" fill="#fff" fill-opacity=".7"/>' +
-    '<circle cx="20" cy="19.55" r="1.15"/>',
-    '<circle cx="26.4" cy="19.4" r="2.1" fill="#fff" fill-opacity=".28"/>' +
-    '<circle cx="26.4" cy="19.4" r="1.15" fill="#6ee7d7"/>',
-    '<rect x="15" y="9.5" width="10" height="1.6" rx=".8" fill="#fff" fill-opacity=".5"/>' +
-    '<circle cx="5.4" cy="22" r="1.8"/><circle cx="34.6" cy="22" r="1.8"/>' +
-    '<circle cx="5.4" cy="21.4" r=".7" fill="#fff" fill-opacity=".6"/>' +
-    '<circle cx="34.6" cy="21.4" r=".7" fill="#fff" fill-opacity=".6"/>',
-    '<rect x="10.5" y="21.9" width="19" height="1.3" rx=".65" fill="#fff" fill-opacity=".6"/>' +
-    '<path d="M20 13.4L22.1 16L20 18.6L17.9 16Z" fill="#fff" fill-opacity=".75"/>',
-    '<rect x="6" y="8" width="28" height="3.2" rx="1.6" fill="#f2c464"/>' +
-    '<path d="M9.5 11.2V13.2M30.5 11.2V13.2" stroke="#f2c464" stroke-width="1"/>' +
-    '<circle cx="9.5" cy="14.6" r="1.6" fill="#f2c464"/><circle cx="9.5" cy="18.6" r="1.6" fill="#f2c464"/>' +
-    '<circle cx="30.5" cy="14.6" r="1.6" fill="#f2c464"/><circle cx="30.5" cy="18.6" r="1.6" fill="#f2c464"/>' +
-    '<circle cx="20" cy="18.6" r="2.4" fill="#f2c464"/>' +
-    '<circle cx="19.4" cy="18" r=".9" fill="#fff" fill-opacity=".7"/>' +
-    '<path d="M20 2.2L21 5L23.8 6L21 7L20 9.8L19 7L16.2 6L19 5Z" fill="#f2c464"/>'
-  ];
-
-  /* 계급별 그라디언트를 문서에 한 번만 정의 */
-  function buildRankDefs() {
-    var d = '';
-    for (var i = 0; i < RANKS.length; i++) {
-      d += '<linearGradient id="rg' + i + '" gradientUnits="userSpaceOnUse" x1="9" y1="5" x2="31" y2="30">' +
-           '<stop offset="0" style="stop-color:var(--r' + i + 'b)"/>' +
-           '<stop offset=".5" style="stop-color:var(--r' + i + 'a)"/>' +
-           '<stop offset="1" style="stop-color:color-mix(in srgb, var(--r' + i + 'a) 70%, #000)"/>' +
-           '</linearGradient>';
-    }
-    d += '<linearGradient id="rgGloss" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="26">' +
-         '<stop offset="0" stop-color="#fff" stop-opacity=".5"/>' +
-         '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
-    document.body.insertAdjacentHTML('afterbegin',
-      '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + d + '</defs></svg>');
-  }
+  /* --- 계급장: 24x24 픽셀 인물 ---
+     계급마다 그 신분을 떠올리게 하는 조선 사람을 도트로 그린다.
+     문자 4개가 한 줄 조각: 색 문자, x, y, 길이-1 (36진수). A/B는 그 계급의 본색/광택(옷).
+     신분(r.g)은 아이템 등급 테두리·효과로 표현한다. */
+  var PX_COLORS = {
+    K: '#231c18', W: '#f4f1ea', w: '#cfc8b8', Y: '#f2c464', O: '#b8860b', R: '#c8323a', r: '#8e1f2a',
+    N: '#8a5a2b', n: '#c08a50', S: '#a7b0ba', s: '#6b7480', P: '#f3ead2', p: '#d8c9a3',
+    J: '#4fc08d', G: '#5a9e3a', D: '#2e2a2c', H: '#4a3f3c', F: '#f2c9a0', f: '#e8a08a'
+  };
+  /* 지게 진 노비 · 사슬 끊는 면천 · 수건 맨 상민 · 호미 든 양인 · 쌀가마 부농 · 붓 든 서리 ·
+     열쇠 찬 향리 · 책 든 역관 · 약주머니 의원 · 유건 유생 · 백패 든 생원 · 어사화 진사 ·
+     호패 찬 현감 · 사모 군수 · 관인 든 부사 · 마패 든 목사 · 학 흉배 관찰사 · 홍포 판서 ·
+     흰 수염 정승 · 곤룡포 임금 */
+  var PX_ITEMS = ["K52dK430N53dKj30K440n545Hb41nd45Kj40K450n555Hb51nd55Kj50K460n562K860H965Kf60ng62Kj60K370N470K572H870F975Hf70Kg72Nj70Kk70K380N480K580K780F887Kg80Ki80Nj80Kk80K390N490K592F891Ka90Fb91Kd90Fe91Kg92Nj90Kk90K3a0n4a3F8a0f9a0Faa3fea0Ffa0nga3Kka0K3b0N4b0K5b2F8b2fbb1Fdb2Kgb2Njb0Kkb0K3c0N4c0K5c0K8c0F9c5Kfc0Kic0Njc0Kkc0K3d0N4d0K5d2A8d2Bbd1Add2Kgd2Njd0Kkd0K3e0N4e0K5e0B6e0A7e4Bce0Ade2Bge1Kie0Nje0Kke0K3f0n4f1B6f0A7f8Bgf1nif1Kkf0K3g0N4g0K5g0B6g0A7g8Bgg1Kig0Njg0Kkg0K3h0N4h0K5h0B6h0A7h8Bgh1Kih0Njh0Kkh0K3i0N4i0K5i0B6i0A7i8Bgi1Kii0Nji0Kki0K3j0N4j0K5j0F6j0A7j8Bgj0Fhj0Kij0Njj0Kkj0K3k0N4k0K5k1B7k9Khk1Njk0Kkk0K3l0N4l0K5l0K7l0n8l2Kbl1ndl2Kgl0Kil0Njl0Kkl0K4m0K8m2Kdm2Kjm0", "Kb00Yc00Kd00K210Kc10Kl10K120Y220K320Kk20Yl20Km20K231Kb31Kk31K240s340K440Ka40Hb41Kd40Kj40sk40Kl40K350S450K550K951Hb51Kd51Ki50Sj50Kk50K460K660K860H965Kf60Kh60Kj60K570F670K770H870F975Hf70Kg70Fh70Ki70K580B680K780F887Kg80Bh80Ki80K490S592F891Ka90Fb91Kd90Fe91Sg92Kj90K4a0S5a2F8a0f9a0Faa3fea0Ffa0Sga2Kja0K5b0B6b0K7b0F8b2Kbb1Fdb2Kgb0Bhb0Kib0K5c0B6c0K7c1F9c5Kfc1Bhc0Kic0K5d0B6d0K7d0A8d2Wbd1Add2Kgd0Bhd0Kid0K5e0B6e0A7e4Wce0Ade2Bge1Kie0K6f0A7f8Bgf0Khf0K6g0A7g8Bgg0Khg0K6h0A7h8Bgh0Khh0K6i0A7i8Bgi0Khi0K6j0A7j8Bgj0Khj0K6k0B7k9Khk0K7l0n8l2Kbl1ndl2Kgl0K8m2Kdm2", "K955K860H965Kf61K770W878Kh70K780F887Wg81Ki80K790F891Ka90Fb91Kd90Fe91Kg91K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b2Kbb1Fdb2Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f8Bgf1Kif0K5g0B6g0A7g8Bgg1Kig0K5h0B6hbKih0K5i0B6i0A7i8Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0n8l2Kbl1ndl2Kgl0K8m2Kdm2", "K955K860H965Kf60K770W877Kg70Ki73K780F887Kg81Si83Km80K790F891Ka90Fb91Kd90Fe91Kg91Si93Km90K7a0F8a0f9a0Faa3fea0Ffa0Kga0Kia2sla0Kma0K7b0F8b7Kgb0Kib0Njb0Kkb1K8c0F9c5Kfc0Kic0Njc0Kkc0K6d1A8d2Wbd1Add2Kgd2Njd0Kkd0K5e0B6e0A7e4Wce0Ade2Bge1Nie0Kje0K5f0B6f0A7f8Bgf1Nif0Kjf0K5g0B6g0A7g8Bgg1Nig0Kjg0K5h0B6haNhh0Kih0K5i0B6i0A7i8Bgi0Nhi0Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0n8l2Kbl1ndl2Kgl0K8m2Kdm2", "Ka23K930Ha33Ke30K840D945Kf40K850D955Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K1a2K7a0F8a0f9a0Faa3fea0Ffa0Kga0K0b0p1b2K4b0K7b0F8b2Kbb1Fdb2Kgb0K0c0p1c2K4c0K8c0F9c5Kfc0p0d4K5d2A8d2Wbd1Add2Kgd2P0e4B5e0A6e5Wce0Ade3Bhe1Kje0P0f4B5f0A6f2B9f5Aff1Bhf1Kjf0P0g1Y2g0P3g1B5g0A6g2B9g5Afg1Bhg1Kjg0P0h4B5h0Y6hbBih0Kjh0P0i4B5i0A6iaBhi1Kji0P0j4F5j0A6jaBhj0Fij0Kjj0p0k4K5k0B6kbKik0K0l4K6l1D8l2Kbl1Ddl2Kgl1K8m2Kdm2", "Ka23K930Ha33Ke30K840D945Kf40K850D955Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90Ki90K7a0F8a0f9a0Faa3fea0Ffa0Kga1Nia0Kja0K7b0F8b7Kgb1Nib0Kjb0K8c0F9c5Kfc0Khc0Nic0Kjc0K6d1A8d2Wbd1Add2Kgd1Nid0Kjd0K5e0B6e0A7e4Wce0Ade2Bge1Nie0Kje0K5f0B6f0A7f8Dgf0Bhf0Nif0Kjf0K5g0B6g0A7g7Dfg0Bgg1Nig0Kjg0K5h0B6h0A7h8Bgh1Nih0Kjh0K5i0B6i0A7i8Bgi1Nii0Kji0K5j0F6j0A7j8Bgj0Fhj0Dij0Kjj0K6k0B7k9Khk0Dik0Kjk0K7l0D8l2Kbl1Ddl2Kgl0Kil0K8m2Kdm2", "Ka23K930Ha33Ke30K840D945Kf40K850D955Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f8Bgf1Kif0K5g0B6g0A7g8Bgg1Kig0K5h0B6h0D7h5Ydh2Dgh0Bhh0Kih0K5i0B6i0A7i5Ydi0Aei0Yfi0Bgi1Kii0K5j0F6j0A7j5Ydj2Bgj0Fhj0Kij0K6k0B7k5Odk0Bek0Yfk0Bgk0Khk0K7l0D8l2Kbl1Odl0Del0Yfl0Kgl0K8m2Kdm2", "Ka03K910Ha13Ke10K920Da23Ke20K930Da33Ke30K643Da43Ke43K550D65bKi50K460D56dKj60K572H870F975Hf70Kg72K780F880D980Fa83De80Ff80Kg80K790F890D990Ka90Fb91Kd90De90Ff90Kg90K7a0F8a0D9a0Faa3Dea0Ffa0Kga0K7b0F8b0D9b0Fab3Deb0Ffb0Kgb0K8c0D9c0Fac3Dec0Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f1R9f5Aff0Bgf1Kif0K5g0B6g0A7g1P9g2pcg0Pdg1Afg0Bgg1Kig0K5h0B6h0A7h0F8h0P9h2pch0Pdh1Ffh0Bgh1Kih0K5i0B6i0A7i1P9i2pci0Pdi1Afi0Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Ha13Ke10K920Da23Ke20K930Da33Ke30K643Da43Ke43K550D65bKi50K460D56dKj60K572H870F975Hf70Kg72K780F880D980Fa83De80Ff80Kg80K790F890D990Ka90Fb91Kd90De90Ff90Kg90K7a0F8a0D9a0Faa3Dea0Ffa0Kga0K7b0F8b0D9b0Fab3Deb0Ffb0Kgb0K8c0D9c0Fac3Dec0Kfc0K6d1W8d0N9d0Wad0Abd1Wdd2Kgd1K5e0w6e0W7e2Nae0Wbe0Ace0Wde2wge1Kie0K2f3w6f0W7f3Nbf0Wcf3wgf1Kif0K1g0N2g4W7g4Ncg0Wdg2wgg1Kig0K1h0n2h1G4h0n5h1W7h5Ndh0Weh1wgh1Kih0K1i0n2i0G3i2n6i0W7i6Nei0Wfi0wgi1Kii0K1j0n2j1G4j0n5j1W7j8wgj0Fhj0Kij0K1k0n2k4w7k9Khk0K2l5D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "K914K820D921Hb20Dc21Ke20K830D931Hb30Dc32Kf30K840D941Hb40Dc42Kf40K850D951Hb50Dc52Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1W8d2Abd1Wdd2Kgd1K5e0w6e0W7e4Ace0Wde2wge1Kie0K5f0w6f0W7f8wgf1Kif0K5g0w6g0W7g8wgg1Kig0K5h0w6h0A7h9whh0Kih0K5i0w6i0W7i8wgi1Kii0K5j0F6j0W7j8wgj0Fhj0Kij0K6k0w7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "K914K820D921Hb20Dc21Ke20K830D931Hb30Dc32Kf30K840D941Hb40Dc42Kf40K850D951Hb50Dc52Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b2Kbb1Fdb2Kgb0K8c0F9c5Kfc0K6d1W8d2Abd1Wdd2Kgd1K5e0w6e0W7e0P8e7wge1Kie0K5f0w6f0W7f0P8f0D9f5Pff0wgf1Kif0K5g0w6g0F7g0P8g7Fgg0whg0Kig0K5h0w6h0A7h0P8h0D9h3Rdh1Pfh0Agh0whh0Kih0K5i0w6i0W7i0P8i4Rdi1Pfi0wgi1Kii0K5j0F6j0W7j0P8j7wgj0Fhj0Kij0K6k0w7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "K400G501K700Kg00Gh01Kj00K310G410A510B610G710K817Gg10Bh10Ai10Gj10Kk10K220A320B420K522G820D925Gf20Kg22Bj20Ak20Kl20K130G230K331K830D935Kf30Kj31Gl30Km30K040A140B240K340K840D945Kf40Kk40Bl40Am40Kn40K050G150K250K850H955Kf50Kl50Gm50Kn50K160K860D965Kf60Km60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b2Kbb1Fdb2Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f8Bgf1Kif0K5g0B6g0A7g8Bgg1Kig0K5h0B6h0Y7h9Bhh0Kih0K5i0B6i0A7i8Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464D965Kf64K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f8Bgf1Kif0K5g0B6g0A7g8Bgg1Kig0K5h0B6h0Y7h9Bhh0Kih0K5i0B6i0A7i6nei1Bgi1Kii0K5j0F6j0A7j6nej1Bgj0Fhj0Kij0K6k0B7k6nek1Bgk0Khk0K7l0D8l2Kbl1Ddl0Rel0Dfl0Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464D965Kf64K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f2Yaf3Aef1Bgf1Kif0K5g0B6g0A7g2Yag3Aeg1Bgg1Kig0K5h0B6h0Y7h9Bhh0Kih0K5i0B6i0A7i8Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464D965Kf64K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e3Ybe1Ade2Bge1Kie0K5f0B6f0A7f3Ybf1Adf2Bgf1Kif0K5g0B6g0A7g2Rag3Aeg1Bgg1Kig0K5h0B6h0Y7h1F9h0Rah3Feh0Yfh1Bhh0Kih0K5i0B6i0A7i2Rai3Aei1Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf30K340H440D542K840D945Kf40Ki42K350D453K850H955Kf50Kh50Yi52Kl50K464D965Kf61Yh60Oi62Yl60Km60K770H870F975Hf70Kg70Yh71Oj70Yk71Km70K780F887Kg81Yi82Kl80K790F891Ka90Fb91Kd90Fe91Kg90Fh90Ki92K7a0F8a0f9a0Faa3fea0Ffa0Kga0Bha0Kia0K7b0F8b7Kgb0Bhb0Kib0K8c0F9c5Kfc1Bhc0Kic0K6d1A8d2Wbd1Add2Kgd0Bhd0Kid0K5e0B6e0A7e4Wce0Ade2Bge1Kie0K5f0B6f0A7f8Bgf0Khf0K5g0B6g0A7g8Bgg0Khg0K5h0B6h0Y7h9Khh0K5i0B6i0A7i8Bgi0Khi0K5j0F6j0A7j8Bgj0Khj0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464D965Kf64K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1A8d2Wbd1Add2Kgd1K5e0B6e0A7e1D9e5Afe0Bge1Kie0K5f0B6f0A7f1D9f1Wbf0Rcf0Ddf1Aff0Bgf1Kif0K5g0B6g0A7g1D9g0Wag3Deg0Afg0Bgg1Kig0K5h0B6h0Y7h1D9h0Wah0Dbh1Wdh0Deh0Yfh1Bhh0Kih0K5i0B6i0A7i1D9i5Afi0Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464D965Kf64K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1R8d2Pbd1Rdd2Kgd1K5e0r6e0R7e3Pbe1Rde2rge1Kie0K5f0r6f0R7f3Pbf1Rdf2rgf1Kif0K5g0r6g0R7g2Fag0Pbg1Fdg0Reg1rgg1Kig0K5h0r6h0Y7h3Pbh1Ydh3rhh0Kih0K5i0r6i0R7i3Pbi1Rdi2rgi1Kii0K5j0F6j0R7j3Pbj1Rdj2rgj0Fhj0Kij0K6k0r7k3Pbk1rdk3Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "Ka03K910Da13Ke10K920Da23Ke20K434D935Kf34K340H440D542K840D945Kf40Dg42Hj40Kk40K350D453K850H955Kf50Dg53Kk50K464W965Kf64K770J870F975Jf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b1Wab3Feb1Kgb0K8c0F9c0Wac3Fec0Kfc0K6d1A8d1Wad3Aed1Kgd1K5e0B6e0A7e3Wbe1Ade2Bge1Kie0K5f0B6f0A7f3Wbf1Adf2Bgf1Kif0K5g0B6g0A7g8Bgg1Kig0K5h0B6h0Y7h9Bhh0Kih0K5i0B6i0A7i8Bgi1Kii0K5j0F6j0A7j8Bgj0Fhj0Kij0K6k0B7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2", "K800H900Da00Kb01Dd00He00Kf00K810D911Yb11Dd11Kf10K820D925Kf20K830D935Kf30K840D945Kf40K850Y955Kf50K860D965Kf60K770H870F975Hf70Kg70K780F887Kg80K790F891Ka90Fb91Kd90Fe91Kg90K7a0F8a0f9a0Faa3fea0Ffa0Kga0K7b0F8b7Kgb0K8c0F9c5Kfc0K6d1R8d2Wbd1Rdd2Kgd1K5e0Y6e0R7e4Wce0Rde2rge0Yhe0Kie0K5f0Y6f0R7f2Yaf3Ref1rgf0Yhf0Kif0K5g0r6g0R7g2Yag0Obg1Ydg0Reg1rgg1Kig0K5h0r6h0Y7h9rhh0Kih0K5i0r6i0R7i8rgi1Kii0K5j0F6j0R7j8rgj0Fhj0Kij0K6k0r7k9Khk0K7l0D8l2Kbl1Ddl2Kgl0K8m2Kdm2"];
+  function buildRankDefs() {}
+  function tierCls(r) { return ' px-frame tier-' + r.g; }
 
   function rankIcon(r, size, idx) {
-    var hat = HATS[r.g] || HATS[0];
-    var body =
-      '<g fill="url(#rg' + idx + ')">' + hat + '</g>' +
-      '<g fill="url(#rgGloss)">' + hat + '</g>' +
-      (ORNAMENTS[r.g] || '');
-
-    if (r.n > 0) {
-      var gap = 5.4, x0 = 20 - (r.n - 1) * gap / 2;
-      for (var i = 0; i < r.n; i++) {
-        var x = x0 + i * gap;
-        body += '<path d="M' + x + ' 28.7L' + (x + 2.1) + ' 31.3L' + x + ' 33.9L' + (x - 2.1) + ' 31.3Z" ' +
-                'fill="url(#rg' + idx + ')"/>' +
-                '<path d="M' + x + ' 29.5L' + (x + 1.1) + ' 31L' + x + ' 31.5L' + (x - 1.1) + ' 31Z" ' +
-                'fill="#fff" fill-opacity=".55"/>';
-      }
+    var src = PX_ITEMS[idx] || PX_ITEMS[0], body = '';
+    for (var i = 0; i + 3 < src.length; i += 4) {
+      var c = src.charAt(i), x = parseInt(src.charAt(i + 1), 36),
+          y = parseInt(src.charAt(i + 2), 36), w = parseInt(src.charAt(i + 3), 36) + 1;
+      var fill = c === 'A' ? 'var(--r' + idx + 'a)' : c === 'B' ? 'var(--r' + idx + 'b)' : PX_COLORS[c];
+      body += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" style="fill:' + fill + '"/>';
     }
-    return '<svg viewBox="0 0 40 40" width="' + size + '" height="' + size + '" aria-hidden="true" ' +
-           'fill="currentColor" style="color:var(--r' + idx + 'a)">' + body + '</svg>';
+    return '<svg class="px" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true" ' +
+           'shape-rendering="crispEdges">' + body + '</svg>';
   }
 
   function rankIndex() {
@@ -1236,7 +1285,7 @@
   function renderRank() {
     var i = rankIndex(), r = RANKS[i], next = RANKS[i + 1];
     var head =
-      '<div class="rank-ic" style="color:var(--r' + i + 'a)">' + rankIcon(r, 50, i) + '</div>' +
+      '<div class="rank-ic' + tierCls(r) + '" style="color:var(--r' + i + 'a)">' + rankIcon(r, 48, i) + '</div>' +
       '<div class="rank-meta">' +
       '<div class="rank-grp">' + RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계 / ' + RANKS.length + '</div>' +
       '<div class="rank-name">' + r.name + '</div>' +
@@ -1261,12 +1310,12 @@
 
     /* 홈 위젯용: 계급장 + 이름 + 인트로 재생 버튼, 아래에 진행 바 */
     var homeHead =
-      '<div class="rank-ic" style="color:var(--r' + i + 'a)">' + rankIcon(r, 40, i) + '</div>' +
+      '<div class="rank-ic' + tierCls(r) + '" style="color:var(--r' + i + 'a)">' + rankIcon(r, 48, i) + '</div>' +
       '<div class="rank-meta">' +
       '<div class="rank-name">' + r.name + '</div>' +
       '<div class="rank-day">' + RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계 / ' + RANKS.length + '</div>' +
       '</div>' +
-      '<button class="w-play" type="button" data-play="' + i + '" aria-label="' + r.name + ' 인트로 듣기">▶ 인트로</button>';
+      '<button class="w-play" type="button" data-play="' + i + '" aria-label="' + r.name + ' 인트로 듣기">' + icon('play') + '인트로</button>';
     var homeNext;
     if (!S.startedAt) {
       homeNext = '<div class="bar"><i style="width:0%"></i></div>' +
@@ -1300,7 +1349,7 @@
       }
       html += '<li data-rank="' + i + '" class="' + (got ? 'got ' : 'locked ') + (i === cur && S.startedAt ? 'cur' : '') +
         '" style="--rc:var(--r' + i + 'a)">' +
-        '<div class="rk-ic">' + rankIcon(r, 38, i) + '</div>' +
+        '<div class="rk-ic' + tierCls(r) + '">' + rankIcon(r, 48, i) + '</div>' +
         '<div class="rk-body"><div class="rk-top"><span class="rk-name">' + r.name + '</span>' +
         '<span class="rk-cond">' + rankCond(r) + '</span>' +
         (i === cur && S.startedAt ? '<span class="rk-now">현재 계급</span>' : '') + '</div>' +
@@ -1324,6 +1373,8 @@
   }
 
   /* ================= 렌더 ================= */
+  var ICONS = {"check": "<path d=\"M20 6 9 17l-5-5\"/>", "wind": "<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\"/><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\"/><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\"/>", "play": "<path d=\"M7 4.5v15l12-7.5z\"/>", "music": "<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M18.1 10.4A6 6 0 1 1 10.3 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.7 13.9.7.7-2.8 2.8\"/>", "nosmoke": "<path d=\"M2 2l20 20\"/><path d=\"M12 12H2v4h14\"/><path d=\"M22 12v4\"/><path d=\"M18 12h-.5\"/><path d=\"M7 12v4\"/><path d=\"M18 8c0-2.5-2-2.5-2-5\"/><path d=\"M22 8c0-2.5-2-2.5-2-5\"/>", "hourglass": "<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22\"/><path d=\"M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "alert": "<path d=\"M12 8v5\"/><path d=\"M12 16.5h.01\"/>"};
+  function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
   function renderCounter() {
     var box = $('counterBox');
     if (!S.startedAt) {
@@ -1339,11 +1390,13 @@
     var d = Math.floor(e / DAY);
     var h = Math.floor((e % DAY) / HOUR), m = Math.floor((e % HOUR) / MIN), s = Math.floor((e % MIN) / 1000);
     box.innerHTML =
-      '<div class="row"><div>' +
+      '<div class="row"><div class="days">' +
       '<div class="days-num">' + d + '</div>' +
-      '<div class="days-label">DAYS</div></div>' +
+      '<div class="days-label">일째</div></div>' +
+      '<div class="seal" aria-hidden="true"><span>禁</span><span>煙</span><span>無</span><span>窮</span></div></div>' +
+      '<div class="row2">' +
+      '<div class="clock" aria-label="' + h + '시간 ' + m + '분 ' + s + '초 경과">' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</div>' +
       '<div class="right">' +
-      '<div class="clock">' + pad(h) + ' : ' + pad(m) + ' : ' + pad(s) + '</div>' +
       '<div class="since">' + fmtDate(S.startedAt) + ' 시작</div>' +
       '<div class="since">최고 기록 ' + fmtDur(Math.max(S.bestStreak, e)) + '</div>' +
       '</div></div>';
@@ -1357,13 +1410,13 @@
       ? (saved >= goal ? '목표 달성!' : '목표까지 ' + nf(goal - saved) + '원')
       : '하루 ' + nf((Number(S.cigsPerDay) || 0) * perCigPrice()) + '원씩';
     $('tiles').innerHTML =
-      tile('💰', '절약한 금액', nf(saved), '원', moneySub) +
-      tile('🚬', '안 피운 담배', nf(cigs), '개비', '하루 ' + (Number(S.cigsPerDay) || 0) + '개비 기준') +
-      tile('⏳', '되찾은 시간', fmtDur(lifeRegained()), '', '개비당 약 11분') +
-      tile('✊', '참은 충동', nf(countLogs('resist')), '번', '오늘 ' + countLogs('resist', todayStart(Date.now())) + '번');
+      tile('coins', '절약한 금액', nf(saved), '원', moneySub) +
+      tile('nosmoke', '안 피운 담배', nf(cigs), '개비', '하루 ' + (Number(S.cigsPerDay) || 0) + '개비 기준') +
+      tile('hourglass', '되찾은 시간', fmtDur(lifeRegained()), '', '개비당 약 11분') +
+      tile('shield', '참은 충동', nf(countLogs('resist')), '번', '오늘 ' + countLogs('resist', todayStart(Date.now())) + '번');
   }
   function tile(ic, k, v, u, sub) {
-    return '<div class="w-tile"><div class="w-ic" aria-hidden="true">' + ic + '</div>' +
+    return '<div class="w-tile"><div class="w-ic" aria-hidden="true">' + icon(ic) + '</div>' +
       '<div class="k">' + k + '</div><div class="v">' + esc(v) +
       (u ? '<small>' + u + '</small>' : '') + '</div>' +
       (sub ? '<div class="s">' + esc(sub) + '</div>' : '') + '</div>';
@@ -1429,7 +1482,7 @@
       var rankTag = ri === undefined ? '' :
         '<span class="tl-rank' + (ok ? ' got' : '') + '" style="--rc:var(--r' + ri + 'a)">' +
         RANKS[ri].name + ' 승급</span>';
-      html += '<li class="' + cls + '"><div class="dot">' + (ok ? '✓' : '') + '</div>' +
+      html += '<li class="' + cls + '"><div class="dot">' + (ok ? icon('check') : '') + '</div>' +
         '<div class="tl-body"><div class="tl-title">' + m.t + rankTag +
         (cls === 'now' && S.startedAt ? '<span>' + fmtDur(m.ms - e) + ' 남음</span>' : '') +
         '</div><div class="tl-desc">' + m.d + '</div>' + bar + '</div></li>';
@@ -1484,7 +1537,7 @@
       var title = l.type === 'resist' ? '충동을 참았습니다'
         : l.type === 'smoke' ? ((l.count || 1) + '개비 피웠습니다')
         : l.type === 'restart' ? '금연을 다시 시작했습니다' : '메모';
-      html += '<li><div class="log-ic ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '!') + '</div>' +
+      html += '<li><div class="log-ic ' + (ok ? 'ok' : 'no') + '">' + (ok ? icon('check') : icon('alert')) + '</div>' +
         '<div class="log-main"><div class="log-t">' + title + '</div>' +
         '<div class="log-m">' + fmtDate(l.t) + (l.memo ? ' · ' + esc(l.memo) : '') + '</div></div>' +
         '<button class="log-x" data-del="' + l.t + '" aria-label="삭제">×</button></li>';
@@ -2079,7 +2132,8 @@
     promoRank = i;
     var box = $('promo');
     box.style.setProperty('--rank-c', 'var(--r' + i + 'a)');
-    $('promoIc').innerHTML = rankIcon(r, 96, i);
+    $('promoIc').innerHTML = rankIcon(r, 120, i);
+    $('promoIc').className = 'promo-ic' + tierCls(r);
     var grade = RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계';
     $('promoTitle').textContent =
       mode === 'new' ? '신 분 상 승' :
@@ -2089,6 +2143,7 @@
     $('promoDesc').textContent = r.desc;
     box.hidden = false;
     box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+    playRankFx(i);
     $('btnPromoPlay').hidden = !S.sound;
     setPending(false);
     var ctx = S.sound ? audioCtx() : null;
@@ -2105,6 +2160,81 @@
       }).catch(function () {});
     } catch (e) {}
   }
+  /* --- 승급 효과: pixelfx (vendor/pixelfx.js, MIT) ---
+     처음 승급 화면을 띄울 때만 불러온다. 160x160 버퍼에 그려 2배로 확대한다.
+     [효과 이름, 바닥 높이(0~1), 반복 효과면 재생 초, 팔레트] */
+  var FX_GOLD = ['#3b1d0a', '#7a4a14', '#c4862e', '#f0b040', '#ffd25e', '#fff0a0', '#fffbe0', '#ffffff'];
+  var RANK_FX = [
+    [['poof', .62]],
+    [['iceShatter', .58]],
+    [['fallingLeaves', .96, 3]],
+    [['healAoe', .86]],
+    [['coinDrop', .84]],
+    [['hitSpark', .55]],
+    [['sparkArc', .86, 2.4]],
+    [['manaBurst', .58]],
+    [['healAoe', .86]],
+    [['butterfly', .55, 3]],
+    [['featherBurst', .5]],
+    [['cherryBlossoms', .96, 3.2]],
+    [['magicCircle', .86]],
+    [['holyPillar', .86, 0, FX_GOLD]],
+    [['groundSlam', .86]],
+    [['lightningStrike', .86]],
+    [['starFall', .86, 0, FX_GOLD]],
+    [['fireflies', .96, 3.2]],
+    [['portal', .6, 2.6]],
+    [['confetti', .8], ['holyPillar', .86, 0, FX_GOLD]]
+  ];
+  var pfxLoading = false, pfxRun = 0;
+  function loadPfx(cb) {
+    if (window.PixelFX) { cb(); return; }
+    if (pfxLoading) return;
+    pfxLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'vendor/pixelfx.js';
+    sc.onload = function () { pfxLoading = false; cb(); };
+    sc.onerror = function () { pfxLoading = false; };
+    document.head.appendChild(sc);
+  }
+  function playRankFx(i) {
+    var cv = $('promoFx'), g = cv.getContext('2d');
+    g.clearRect(0, 0, cv.width, cv.height);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var run = ++pfxRun;
+    loadPfx(function () {
+      if (run !== pfxRun || $('promo').hidden) return;
+      var L = window.PixelFX, W = cv.width, H = cv.height;
+      var frame = L.createFrame(W, H), img = g.createImageData(W, H), list = [];
+      (RANK_FX[i] || RANK_FX[0]).forEach(function (d, k) {
+        var mod = L.FX[d[0]];
+        if (!mod) return;
+        var o = { x: W / 2, y: Math.round(H * d[1]), seed: 3 + i + k };
+        if (d[3]) o.palette = d[3];
+        list.push({ fx: L.createFx(mod, o), ttl: d[2] || 0, age: 0, delay: k * 0.35 });
+      });
+      var last = 0;
+      function tick(t) {
+        if (run !== pfxRun || $('promo').hidden) { g.clearRect(0, 0, W, H); return; }
+        var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60;
+        last = t;
+        L.clearFrame(frame);
+        var alive = 0;
+        list.forEach(function (e) {
+          if (e.delay > 0) { e.delay -= dt; alive++; return; }
+          e.age += dt;
+          if (e.ttl && e.age > e.ttl) e.fx.stop();
+          e.fx.update(dt);
+          if (!e.fx.done()) { e.fx.draw(frame); alive++; }
+        });
+        L.composite(frame, img.data, null, 1.15);
+        g.putImageData(img, 0, 0);
+        if (alive) requestAnimationFrame(tick); else g.clearRect(0, 0, W, H);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
   function setPending(on) { promoPending = on; $('promoTap').hidden = !on; }
   function closePromo() { $('promo').hidden = true; setPending(false); stopIntro(0.4); }
   /* 소리가 막혀 있던 팝업: 아무 곳이나 처음 누르면 재생 (확인 버튼은 그냥 닫기) */
