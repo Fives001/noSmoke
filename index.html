@@ -1161,6 +1161,7 @@
         </div>
         <label class="vol-row"><span>음량</span><input type="range" id="bgmVol" min="0" max="100" step="5" aria-label="배경음악 음량"></label>
         <p class="hint">계급 탭에서 계급을 누르면 그 계급의 곡을 미리 들을 수 있고, 창을 닫으면 내 계급 곡으로 돌아옵니다. 앱을 내리면 음악이 멈춥니다. 무음 모드에서는 소리가 나지 않을 수 있습니다.</p>
+        <p class="hint bgm-credit">배경음악은 모두 Kevin MacLeod(<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>)의 곡으로, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">크리에이티브 커먼즈 저작자 표시 4.0</a> 라이선스를 따릅니다. 노비 Folk Round, 면천 Merry Go - Silent Film Light, 상민 Manic Polka, 양인 Hand Trolley, 부농 Master of the Feast, 서리 Look Busy, 향리 Marty Gots a Plan, 역관 Ishikari Lore, 의원 Meditation Impromptu 01, 유생 Gymnopedie No 1, 생원 Midsummer Sky, 진사 Memory Lane, 현감 Gymnopedie No 2, 군수 Luminous Rain, 부사 Juniper, 목사 Lord of the Land, 관찰사 Heroic Age, 판서 Infados, 정승 Mighty and Meek, 임금 Majestic Hills. 음원을 받지 못했을 때는 직접 만든 곡이 대신 흐릅니다.</p>
       </div>
     </div>
 
@@ -1252,13 +1253,16 @@
     bestStreak: 0,        // 최고 연속 금연 시간(ms)
     notify: false,
     sound: true,          // 계급별 배경음악
-    vol: 0.6,             // 배경음악 음량 0~1
+    vol: 0.3,             // 배경음악 음량 0~1 (기본 30%)
+    volSet: false,        // 사용자가 음량을 직접 바꿨는지
     theme: 'auto',      // auto | hanji | meok | dancheong | dalbit | baekja | cheongja | maehwa | danpung | jagae | jangwon
     seenMilestones: [],   // 알림을 이미 보낸 단계 id
     rankSeen: null,       // 마지막으로 알린 계급 index
     logs: []              // {t, type:'resist'|'smoke'|'note'|'restart', memo, count}
   };
   var S = load();
+  /* 음량을 직접 바꾼 적이 없으면 기본 30%로 맞춘다 (예전 기본값 60%로 저장된 경우 포함) */
+  if (!S.volSet) S.vol = DEFAULTS.vol;
 
   function load() {
     var o = {};
@@ -2507,7 +2511,35 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  /* 계급마다 다른 배경음악 음원: YouTube 오디오 보관함의 CC BY 4.0 곡 (Kevin MacLeod, incompetech.com).
+     RANKS와 같은 순서. 음원을 못 받으면(오프라인 첫 실행 등) 직접 만든 곡(makeSynthSong)으로 대신 튼다. */
+  var BGM_TRACKS = [
+    { file: 'music/nobi.mp3', title: 'Folk Round' },
+    { file: 'music/myeoncheon.mp3', title: 'Merry Go - Silent Film Light' },
+    { file: 'music/sangmin.mp3', title: 'Manic Polka' },
+    { file: 'music/yangin.mp3', title: 'Hand Trolley' },
+    { file: 'music/bunong.mp3', title: 'Master of the Feast' },
+    { file: 'music/seori.mp3', title: 'Look Busy' },
+    { file: 'music/hyangri.mp3', title: 'Marty Gots a Plan' },
+    { file: 'music/yeokgwan.mp3', title: 'Ishikari Lore' },
+    { file: 'music/uiwon.mp3', title: 'Meditation Impromptu 01' },
+    { file: 'music/yusaeng.mp3', title: 'Gymnopedie No 1' },
+    { file: 'music/saengwon.mp3', title: 'Midsummer Sky' },
+    { file: 'music/jinsa.mp3', title: 'Memory Lane' },
+    { file: 'music/hyeongam.mp3', title: 'Gymnopedie No 2' },
+    { file: 'music/gunsu.mp3', title: 'Luminous Rain' },
+    { file: 'music/busa.mp3', title: 'Juniper' },
+    { file: 'music/moksa.mp3', title: 'Lord of the Land' },
+    { file: 'music/gwanchalsa.mp3', title: 'Heroic Age' },
+    { file: 'music/panseo.mp3', title: 'Infados' },
+    { file: 'music/jeongseung.mp3', title: 'Mighty and Meek' },
+    { file: 'music/imgeum.mp3', title: 'Majestic Hills' }
+  ];
   function makeSong(i) {
+    var tr = BGM_TRACKS[i];
+    return tr ? { render: 'file', file: tr.file, synth: i, bar: 1 } : makeSynthSong(i);
+  }
+  function makeSynthSong(i) {
     if (i === 0) return { render: 'kpop', bar: 1 };   // 노비: 미리 녹음한 비프음 곡
     if (i === 3) {
       var rspb = 60 / RACH.bpm;
@@ -2863,38 +2895,37 @@
       else oc.oncomplete = function (e) { finish(e.renderedBuffer); };
     } catch (e) { done(null); }
   }
-  /* === 노비: 귀여운 비프음(8비트 게임기) 곡 ===
-     옛 게임기처럼 네모파(펄스파) 두 줄, 세모파 베이스, 잡음 드럼 네 채널만 쓴다.
-     선율·화음은 귀여운 동요풍으로 따로 지었다 (CHIP).
+  /* === 노비: 가볍고 산뜻한 비프음(8비트 게임기) 곡 ===
+     옛 게임기처럼 네모파(펄스파)와 세모파 베이스, 아주 작은 잡음 하이햇만 쓴다.
      한 바퀴를 미리 녹음해 두고 반복한다 (renderKpop과 같은 방식). */
-  /* 노비 비프음 곡 악보: 다장조 128bpm, A A' B A'' 16마디 동요풍.
-     '솔솔 미도 레미 솔미'처럼 같은 음을 두 번 콩콩 찍고, 3도·5도로 뛰고, 쉼표로 숨을 끊어 통통 튄다.
-     b: 베이스(C2에서 반음 수), t: 화음(C4에서 반음 수) */
+  /* 노비 비프음 곡 악보: 사장조 100bpm, A A' B A'' 16마디.
+     음을 길게 끌지 않고 짧게 톡톡 끊어 치며, 사이사이 쉼표로 숨을 둬서 산책하듯 가볍게 걷는다.
+     b: 베이스(G2에서 반음 수), t: 화음(G3에서 반음 수) */
   var CHIP = {
-    bpm: 128,
+    bpm: 100,
     ch: {
-      I: { b: 0, t: [0, 4, 7, 12] }, vi: { b: -3, t: [-3, 0, 4, 9] }, IV: { b: 5, t: [5, 9, 12, 17] },
-      V: { b: 7, t: [7, 11, 14, 19] }, V7: { b: 7, t: [7, 11, 14, 17] }
+      I: { b: 0, t: [0, 4, 7, 12] }, V: { b: -5, t: [-1, 2, 7, 11] }, vi: { b: -3, t: [-3, 0, 4, 9] },
+      IV: { b: 5, t: [0, 5, 9, 12] }
     },
-    prog: ['I', 'vi', 'IV', 'V', 'I', 'vi', 'IV', 'V', 'IV', 'V', 'I', 'vi', 'IV', 'V7', 'I', 'I'],
-    /* 선율: [16분음표 칸, 길이(칸), C5에서 반음 수] */
+    prog: ['I', 'V', 'vi', 'IV', 'I', 'V', 'IV', 'V', 'vi', 'IV', 'I', 'V', 'IV', 'V', 'I', 'I'],
+    /* 선율: [8분음표 칸, 길이(칸), G4에서 반음 수] */
     mel: [
-      [[0, 1, 7], [2, 1, 7], [4, 2, 4], [6, 2, 0], [8, 1, 2], [10, 1, 4], [12, 2, 7], [14, 1, 4]],
-      [[0, 2, 9], [2, 1, 7], [4, 2, 4], [8, 1, 9], [10, 1, 12], [12, 3, 9]],
-      [[0, 1, 5], [2, 1, 5], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 2, 5], [14, 1, 4]],
-      [[0, 2, 2], [2, 2, 4], [4, 2, 2], [6, 2, -1], [8, 4, -5], [14, 1, -1]],
-      [[0, 1, 7], [2, 1, 7], [4, 2, 4], [6, 2, 0], [8, 1, 2], [10, 1, 4], [12, 1, 7], [13, 1, 9], [14, 2, 12]],
-      [[0, 2, 12], [2, 1, 11], [3, 1, 12], [4, 2, 9], [8, 1, 4], [10, 1, 7], [12, 3, 9]],
-      [[0, 1, 9], [2, 1, 9], [4, 1, 5], [6, 1, 9], [8, 2, 12], [10, 2, 14], [12, 3, 12]],
-      [[0, 1, 14], [2, 1, 11], [4, 1, 7], [6, 1, 11], [8, 5, 14]],
-      [[0, 1, 17], [1, 1, 16], [2, 2, 17], [4, 2, 12], [6, 2, 9], [8, 1, 17], [9, 1, 16], [10, 2, 17], [12, 3, 12]],
-      [[0, 1, 14], [1, 1, 12], [2, 2, 14], [4, 2, 11], [6, 2, 7], [8, 1, 14], [9, 1, 12], [10, 2, 14], [12, 3, 19]],
-      [[0, 2, 16], [2, 2, 12], [4, 2, 7], [6, 2, 12], [8, 2, 16], [10, 2, 19], [12, 3, 16]],
-      [[0, 2, 16], [2, 2, 12], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 3, 4]],
-      [[0, 1, 5], [2, 1, 5], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 2, 5], [14, 1, 4]],
-      [[0, 2, 2], [2, 1, 4], [4, 1, 5], [6, 2, 7], [8, 1, 11], [10, 1, 14], [12, 3, 17]],
-      [[0, 3, 16], [4, 2, 12], [6, 2, 7], [8, 1, 4], [10, 1, 7], [12, 3, 12]],
-      [[0, 1, 12], [2, 1, 7], [4, 1, 4], [6, 1, 0], [8, 1, 4], [10, 1, 7], [12, 2, 12]]
+      [[0, 1, 7], [1, 1, 4], [2, 1, 7], [4, 1, 12], [5, 1, 11], [6, 2, 7]],
+      [[0, 1, 9], [1, 1, 7], [2, 1, 2], [4, 1, 7], [5, 1, 11], [6, 2, 14]],
+      [[0, 1, 12], [1, 1, 11], [2, 1, 9], [4, 1, 4], [6, 2, 9]],
+      [[0, 1, 7], [1, 1, 9], [2, 1, 12], [4, 3, 9]],
+      [[0, 1, 7], [1, 1, 4], [2, 1, 7], [4, 1, 12], [5, 1, 11], [6, 2, 7]],
+      [[0, 1, 14], [1, 1, 12], [2, 1, 11], [4, 1, 7], [5, 1, 9], [6, 2, 11]],
+      [[0, 1, 12], [2, 1, 9], [3, 1, 12], [4, 1, 16], [6, 2, 14]],
+      [[0, 1, 14], [2, 1, 11], [4, 2, 7], [7, 1, 2]],
+      [[0, 1, 16], [1, 1, 14], [2, 1, 12], [4, 1, 9], [6, 1, 12], [7, 1, 14]],
+      [[0, 2, 16], [2, 1, 12], [4, 1, 9], [5, 1, 12], [6, 2, 17]],
+      [[0, 1, 19], [1, 1, 16], [2, 1, 12], [4, 1, 16], [6, 2, 19]],
+      [[0, 1, 19], [2, 1, 14], [4, 1, 11], [5, 1, 14], [6, 2, 19]],
+      [[0, 1, 17], [1, 1, 16], [2, 1, 12], [4, 1, 9], [6, 1, 12], [7, 1, 16]],
+      [[0, 1, 14], [1, 1, 12], [2, 1, 11], [4, 1, 9], [6, 2, 14]],
+      [[0, 1, 12], [1, 1, 11], [2, 1, 12], [4, 1, 16], [6, 1, 19]],
+      [[0, 1, 12], [2, 1, 7], [4, 2, 0]]
     ]
   };
   var CHIP_WAVES = null;
@@ -2935,29 +2966,39 @@
     g.gain.setValueAtTime(v, end - 0.015); g.gain.linearRampToValueAtTime(0.0001, end);
     o.connect(g); out(P, g, 0); o.start(t); o.stop(end + 0.02);
   }
-  /* 잡음 드럼: 킥은 세모파가 뚝 떨어지는 '뿅', 스네어는 '칙', 하이햇은 '츠' */
-  function chipKick(P, t, v) {
-    var c = P.ctx, o = c.createOscillator(), g = c.createGain();
-    o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.09);
-    g.gain.setValueAtTime(v, t); g.gain.linearRampToValueAtTime(0.0001, t + 0.12);
-    o.connect(g); out(P, g, 0); o.start(t); o.stop(t + 0.14);
+  /* 부드러운 비프음: 천천히 켜져서 서서히 잦아든다. decay가 짧으면 오르골처럼 똑 떨어진다 */
+  function softBeep(P, t, f, dur, v, duty, decay) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain(), end = t + Math.max(0.05, dur);
+    o.setPeriodicWave(chipWave(c, duty || 0.5)); o.frequency.value = f;
+    if (dur > 0.6) {
+      var l = c.createOscillator(), lg = c.createGain();
+      l.frequency.value = 4.5; lg.gain.setValueAtTime(0, t); lg.gain.setValueAtTime(0, t + 0.4);
+      lg.gain.linearRampToValueAtTime(f * 0.006, t + 0.8);
+      l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(end + 0.15);
+    }
+    g.gain.setValueAtTime(0.0001, t);
+    var at = Math.min(0.025, dur * 0.1);
+    g.gain.linearRampToValueAtTime(v, t + at);
+    g.gain.setTargetAtTime(v * 0.35, t + at, decay || dur * 0.6);
+    g.gain.setTargetAtTime(0.0001, end, 0.05);
+    o.connect(g); out(P, g, 0.3); o.start(t); o.stop(end + 0.3);
   }
   function renderChip(sr, done) {
-    var bpm = CHIP.bpm, spb = 60 / bpm, bar = spb * 4, s16 = spb / 4, bars = CHIP.prog.length, loop = bar * bars, tail = 1.5;
+    var bpm = CHIP.bpm, spb = 60 / bpm, bar = spb * 4, s8 = spb / 2, bars = CHIP.prog.length, loop = bar * bars, tail = 1.5;
     var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OC) { done(null); return; }
     var len = Math.ceil((loop + tail) * sr), oc;
     try { oc = new OC(2, len, sr); } catch (e) { done(null); return; }
 
-    /* 비프음은 날카로우니 고역을 살짝 깎아 조용하고 동글하게 */
+    /* 고역은 살짝만 깎아 맑게 두고, 잔향은 짧게 해서 소리가 끌리지 않게 */
     var sum = oc.createGain(), lp = oc.createBiquadFilter(), comp = oc.createDynamicsCompressor();
-    lp.type = 'lowpass'; lp.frequency.value = 7000; lp.Q.value = 0.3;
+    lp.type = 'lowpass'; lp.frequency.value = 6000; lp.Q.value = 0.3;
     comp.threshold.value = -18; comp.ratio.value = 2.5; comp.attack.value = 0.005; comp.release.value = 0.15;
     sum.gain.value = 0.8; sum.connect(lp); lp.connect(comp); comp.connect(oc.destination);
-    var rl = Math.floor(sr * 0.9), ir = oc.createBuffer(2, rl, sr);
+    var rl = Math.floor(sr * 0.8), ir = oc.createBuffer(2, rl, sr);
     for (var cc = 0; cc < 2; cc++) { var d = ir.getChannelData(cc); for (var j = 0; j < rl; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / rl, 4); }
     var conv = oc.createConvolver(); conv.buffer = ir;
-    var rvIn = oc.createGain(), rvRet = oc.createGain(); rvRet.gain.value = 0.2;
+    var rvIn = oc.createGain(), rvRet = oc.createGain(); rvRet.gain.value = 0.16;
     rvIn.connect(conv); conv.connect(rvRet); rvRet.connect(sum);
     function chan(p) {
       var g = oc.createGain();
@@ -2965,35 +3006,28 @@
       else g.connect(sum);
       return { ctx: oc, dry: g, wet: rvIn };
     }
-    var lead = chan(0.1), echo = chan(-0.35), harm = chan(0.3), bass = chan(0), drums = chan(0);
+    var lead = chan(0.05), echo = chan(-0.4), harm = chan(0.3), bass = chan(0), drums = chan(0);
 
-    var C2 = 65.406, C4 = C2 * 4, C5 = C2 * 8;
+    var G2 = 65.406 * Math.pow(2, 7 / 12), G3 = G2 * 2, G4 = G2 * 4;
     for (var b = 0; b < bars; b++) {
-      var t = b * bar, ch = CHIP.ch[CHIP.prog[b]], sec = b < 8 ? 'A' : (b < 12 ? 'B' : 'A'), k;
-      /* 베이스: 쿵-짝 동요 반주처럼 근음, 5도, 옥타브, 5도를 4분음표로 콩콩 */
-      [0, 7, 12, 7].forEach(function (iv, q) { chipTri(bass, t + q * spb, semi(C2, ch.b + iv + 12), spb * 0.45, 0.36); });
-      /* 화음: A는 엇박에 '뿅뿅', B는 빠르게 반짝이는 아르페지오 */
-      if (sec === 'B') {
-        for (k = 0; k < 16; k++) beep(harm, t + k * s16, semi(C4, ch.t[[0, 1, 2, 3, 2, 1][k % 6]] + 12), s16 * 0.6, 0.03, 0.125);
-      } else {
-        [2, 6, 10, 14].forEach(function (st) {
-          for (var q = 1; q < 4; q++) beep(harm, t + st * s16, semi(C4, ch.t[q]), s16 * 0.7, 0.026, 0.5);
-        });
-      }
-      /* 선율: 짧게 톡톡 끊어 치고, 두 칸 이상인 음은 아래에서 살짝 끌어올리는 꾸밈음 */
+      var t = b * bar, ch = CHIP.ch[CHIP.prog[b]], k;
+      /* 베이스: 근음-5도를 4분음표로 짧게 '통 통' */
+      [0, 7, 0, 7].forEach(function (iv, q) { chipTri(bass, t + q * spb, semi(G2, ch.b + iv), spb * 0.35, 0.3); });
+      /* 화음: 엇박마다 짧게 '똑' 하는 화음 */
+      [1, 3, 5, 7].forEach(function (st) {
+        for (var q = 1; q < 4; q++) softBeep(harm, t + st * s8, semi(G3, ch.t[q]), s8 * 0.4, 0.016, 0.5, 0.05);
+      });
+      /* 선율: 길게 끌지 않고 음 길이의 절반만 울리고 끊는다. 메아리는 8분음표 반 늦게 작게 */
       var mel = CHIP.mel[b];
       for (k = 0; k < mel.length; k++) {
-        var m = mel[k], mt = t + m[0] * s16, md = (m[1] === 1 ? 0.55 : 0.85) * m[1] * s16, mf = semi(C5, m[2]);
-        beep(lead, mt, mf, md, 0.085, 0.25, m[1] >= 2);
-        beep(echo, mt + s16 * 3, mf, md, 0.028, 0.125);
+        var m = mel[k], mt = t + m[0] * s8, md = Math.min(0.5 * m[1] * s8, 0.4), mf = semi(G4, m[2]);
+        softBeep(lead, mt, mf, md, 0.075, 0.25, 0.07);
+        softBeep(echo, mt + s8 * 1.5, mf, md, 0.018, 0.125, 0.05);
       }
-      /* 반짝 효과음: 각 단락 첫 박에 높은 '띵' */
-      if (b % 4 === 0) beep(echo, t, semi(C5, ch.t[0] + 24 - 12), 0.12, 0.04, 0.5);
-      /* 드럼: 쿵-칙, 하이햇은 8분음표 (B는 16분음표로 신나게) */
-      chipKick(drums, t, 0.4); chipKick(drums, t + 8 * s16, 0.32);
-      [4, 12].forEach(function (st) { noiseHit(drums, t + st * s16, 0.09, 'bandpass', 3400, 0.06); });
-      for (k = 0; k < 16; k += sec === 'B' ? 1 : 2) noiseHit(drums, t + k * s16, k % 4 === 0 ? 0.032 : 0.018, 'highpass', 9000, 0.02);
-      if (b === 7 || b === 15) [13, 14, 15].forEach(function (st, q) { noiseHit(drums, t + st * s16, 0.05 + q * 0.02, 'bandpass', 2800, 0.05); });
+      /* 단락 첫 박에 작은 '띵' */
+      if (b % 4 === 0) softBeep(echo, t, semi(G4, ch.t[0] + 24), 0.2, 0.02, 0.5, 0.08);
+      /* 하이햇: 엇박에 아주 작게 '츳' */
+      for (k = 1; k < 8; k += 2) noiseHit(drums, t + k * s8, 0.014, 'highpass', 9000, 0.02);
     }
 
     var finish = function (buf) {
@@ -3078,23 +3112,28 @@
      0.25초마다 앞으로 0.8초 안에 시작할 마디를 미리 예약한다. */
   var BGM = { rank: -1, song: null, P: null, g: [], next: 0, n: 0, timer: null, src: null };
   var BGM_GAIN = 3;   // 배경음악 버스 증폭 (악기 음량은 인트로보다 작게 잡혀 있다)
-  function bgmVol() { var v = Number(S.vol); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.6; }
+  function songGain() { return BGM.song && BGM.song.file ? 1 : BGM_GAIN; }
+  function bgmVol() { var v = Number(S.vol); return isFinite(v) ? Math.max(0, Math.min(1, v)) : DEFAULTS.vol; }
   function playBgm(i) {
     if (!S.sound || document.hidden) return;
     var ctx = audioCtx();
     if (!ctx || !RANKS[i]) return;
     if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
     if (BGM.rank === i && BGM.song) return;
+    var song = makeSong(i);
+    /* 같은 음원이면 끊지 않고 이어서 튼다 */
+    if (BGM.song && song.file && BGM.song.file === song.file) { BGM.rank = i; return; }
     stopBgm(0.8);
     var t = ctx.currentTime;
     var dry = ctx.createGain(), wet = ctx.createGain(), gd = ctx.createGain(), gw = ctx.createGain();
     dry.connect(gd); gd.connect(AU.master);
     wet.connect(gw); gw.connect(AU.rev);
+    BGM.rank = i; BGM.song = song;
     [gd, gw].forEach(function (g) {
       g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(bgmVol() * BGM_GAIN, t + 1.5);
+      g.gain.linearRampToValueAtTime(bgmVol() * songGain(), t + 1.5);
     });
-    BGM.rank = i; BGM.song = makeSong(i); BGM.P = { ctx: ctx, dry: dry, wet: wet }; BGM.g = [gd, gw];
+ BGM.P = { ctx: ctx, dry: dry, wet: wet }; BGM.g = [gd, gw];
     BGM.next = t + 0.1; BGM.n = 0;
     if (BGM.song.render) { startRendered(BGM.song); return; }
     bgmTick();
@@ -3102,6 +3141,7 @@
   }
   /* 녹음해 둔 곡을 받아 끝없이 반복 재생한다 (녹음이 끝난 그 시각부터 다시 서서히 키운다) */
   function startRendered(song) {
+    if (song.file) { startFile(song); return; }
     kpopBuffer(function (buf) {
       if (!buf || BGM.song !== song || !BGM.P) return;
       var ctx = AU.ctx, t = ctx.currentTime + 0.05, s = ctx.createBufferSource(), gd = BGM.g[0];
@@ -3109,9 +3149,55 @@
       s.connect(BGM.P.dry);                     // 잔향은 이미 녹음에 들어 있다
       gd.gain.cancelScheduledValues(t);
       gd.gain.setValueAtTime(0, t);
-      gd.gain.linearRampToValueAtTime(bgmVol() * BGM_GAIN, t + 1.5);
+      gd.gain.linearRampToValueAtTime(bgmVol() * songGain(), t + 1.5);
       s.start(t);
       BGM.src = s;
+    });
+  }
+  /* 음원은 통째로 받아(서비스 워커가 따로 저장) 메모리 속 주소로 튼다.
+     오디오 요소로 흘려 재생하니 긴 곡도 메모리를 적게 쓴다. */
+  var FILE_URL = {};
+  function fileUrl(path, cb) {
+    var e = FILE_URL[path];
+    if (e && e.url) { cb(e.url); return; }
+    if (e) { e.wait.push(cb); return; }
+    e = FILE_URL[path] = { url: null, wait: [cb] };
+    var done = function (u) {
+      if (!u) delete FILE_URL[path]; else e.url = u;
+      e.wait.forEach(function (f) { f(u); }); e.wait = [];
+    };
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { done(null); return; }
+    fetch(path).then(function (r) { if (!r.ok) throw r.status; return r.blob(); })
+      .then(function (b) { done(URL.createObjectURL(b)); }, function () { done(null); });
+  }
+  function startFile(song) {
+    var fail = function () {
+      if (BGM.song !== song || !BGM.P) return;
+      var syn = makeSynthSong(song.synth), ctx = AU.ctx;
+      BGM.song = syn; setBgmVol();
+      if (syn.render) { startRendered(syn); return; }
+      BGM.next = ctx.currentTime + 0.1; BGM.n = 0;
+      bgmTick(); BGM.timer = setInterval(bgmTick, 250);
+    };
+    fileUrl(song.file, function (u) {
+      if (BGM.song !== song || !BGM.P) return;
+      if (!u) { fail(); return; }
+      var ctx = AU.ctx, el = new Audio(), node;
+      el.src = u; el.loop = true; el.preload = 'auto';
+      try { node = ctx.createMediaElementSource(el); node.connect(BGM.P.dry); }
+      catch (e) { fail(); return; }
+      var t = ctx.currentTime + 0.05, gd = BGM.g[0];
+      gd.gain.cancelScheduledValues(t);
+      gd.gain.setValueAtTime(0, t);
+      gd.gain.linearRampToValueAtTime(bgmVol() * songGain(), t + 1.5);
+      BGM.src = {
+        stop: function (when) {
+          setTimeout(function () { el.pause(); try { node.disconnect(); } catch (e) {} el.removeAttribute('src'); el.load(); },
+            Math.max(0, (when - ctx.currentTime) * 1000));
+        }
+      };
+      var pr = el.play();
+      if (pr && pr.catch) pr.catch(function () { if (BGM.song === song) { BGM.src = null; fail(); } });
     });
   }
   function bgmTick() {
@@ -3145,12 +3231,12 @@
     var t = AU.ctx.currentTime;
     BGM.g.forEach(function (g) {
       g.gain.cancelScheduledValues(t);
-      g.gain.setTargetAtTime(bgmVol() * BGM_GAIN, t, 0.08);
+      g.gain.setTargetAtTime(bgmVol() * songGain(), t, 0.08);
     });
   }
   /* 지금 들려야 할 음악: 계급 화면이 떠 있으면 그 계급, 아니면 내 계급 */
   function ensureBgm() {
-    if (!S.sound || document.hidden || BGM.song) return;
+    if (!S.sound || document.hidden || BGM.song || promoBgmTimer) return;   // 승급 효과음이 끝나길 기다리는 중이면 그대로
     playBgm($('promo').hidden ? rankIndex() : promoRank);
   }
   document.addEventListener('visibilitychange', function () {
@@ -3159,7 +3245,44 @@
 
   /* --- 승급 화면 --- */
   /* mode: 'new' 승급 / 'launch' 앱 실행 / 'view' 미리 듣기 */
-  var promoRank = 0, promoPending = false;
+  var promoRank = 0, promoPending = false, promoBgmTimer = null;
+  /* 승급 효과음: 승급('new')은 휙 올라가는 소리, 북 롤, 금관 팡파르, 종소리.
+     신분이 높을수록 팡파르가 길어지고, 양반부터는 징, 관료부터는 심벌즈가 더해진다.
+     미리 보기·앱 실행 때는 종소리와 짧은 금관만. 돌아오는 시간(초)을 돌려준다. */
+  function promoSound(i, mode) {
+    var ctx = audioCtx();
+    if (!ctx || !S.sound) return 0;
+    var r = RANKS[i], tier = r.g, bus = ctx.createGain();
+    bus.gain.value = 0.45 + 0.55 * bgmVol();
+    bus.connect(AU.master);
+    var P = { ctx: ctx, dry: bus, wet: AU.rev }, t = ctx.currentTime + 0.05;
+    var root = semi(261.63, KEYS[i] || 0), k, n;
+    setTimeout(function () { try { bus.disconnect(); } catch (e) {} }, 9000);
+    if (mode !== 'new') {
+      /* 짧은 인사: 종 두 번과 으뜸음 금관 */
+      bell(P, t, hz(root * 2, 2), 0.06);
+      bell(P, t + 0.16, hz(root * 2, 5), 0.07);
+      brass(P, t + 0.3, root, 0.9, 0.05);
+      brass(P, t + 0.3, hz(root, 2), 0.9, 0.035);
+      return 1;
+    }
+    riser(P, t, 0.7, 0.05);
+    roll(P, t + 0.2, 0.6, 0.18, 110);
+    var t1 = t + 0.85;
+    drum(P, t1, 0.4, 120);
+    /* 오음음계로 한 계단씩 오르는 팡파르: 신분이 높을수록 계단이 많다 */
+    n = 3 + tier;
+    for (k = 0; k < n; k++) brass(P, t1 + k * 0.13, hz(root, k), 0.16, 0.045);
+    var top = t1 + n * 0.13, topF = hz(root, n);
+    brass(P, top, topF, 1.5, 0.06);
+    brass(P, top, topF / 2, 1.5, 0.04);
+    brass(P, top, hz(root, n - 2), 1.5, 0.035);
+    drum(P, top, 0.45, 100);
+    for (k = 0; k < 4; k++) bell(P, top + 0.1 + k * 0.11, hz(topF, k + 2), 0.05 - k * 0.008);
+    if (tier >= 3) gong(P, top, 0.22);
+    if (tier >= 4) cymbal(P, top, 0.08, 2.4);
+    return top - t + 0.9;
+  }
   function showPromo(i, mode) {
     var r = RANKS[i];
     if (!r) return;
@@ -3180,7 +3303,11 @@
     playRankFx(i);
     setPending(false);
     if (!S.sound) return;
-    playBgm(i);
+    /* 효과음이 먼저 울리고, 그 계급의 배경음악은 효과음이 잦아들 때 들어온다 */
+    var wait = promoSound(i, mode);
+    clearTimeout(promoBgmTimer); promoBgmTimer = null;
+    if (wait) { stopBgm(0.3); promoBgmTimer = setTimeout(function () { promoBgmTimer = null; if (!$('promo').hidden && promoRank === i) playBgm(i); }, wait * 1000); }
+    else playBgm(i);
     var ctx = audioCtx();
     if (!ctx || ctx.state === 'running') return;
     /* 브라우저는 사용자가 화면을 누르기 전에는 소리를 막는다.
@@ -3267,7 +3394,7 @@
 
   function setPending(on) { promoPending = on; $('promoTap').hidden = !on; }
   function closePromo() {
-    $('promo').hidden = true; setPending(false);
+    $('promo').hidden = true; setPending(false); clearTimeout(promoBgmTimer); promoBgmTimer = null;
     if (S.sound) playBgm(rankIndex());       // 미리 듣던 계급이면 내 계급 음악으로 돌아온다
   }
   /* 소리가 막혀 있던 화면: 아무 곳이나 처음 누르면 재생 */
@@ -3302,7 +3429,7 @@
   }
   $('btnSound').onclick = toggleSound;
   $('bgmVol').value = Math.round(bgmVol() * 100);
-  $('bgmVol').addEventListener('input', function () { S.vol = Number(this.value) / 100; setBgmVol(); });
+  $('bgmVol').addEventListener('input', function () { S.vol = Number(this.value) / 100; S.volSet = true; setBgmVol(); });
   $('bgmVol').addEventListener('change', save);
 
   /* ================= 탭 ================= */
