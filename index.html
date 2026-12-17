@@ -811,6 +811,11 @@
   }
   .promo-d { font-size: 14px; color: var(--muted); max-width: 320px; margin: 0; }
   .promo .btn-row { width: 100%; max-width: 320px; margin-top: 6px; }
+  /* 소리가 막힌 모바일 승급: 먼저 '교지 펼치기'를 눌러야 효과와 소리가 함께 나온다 */
+  .promo-hint, .promo .btn-row .promo-open { display: none; }
+  .promo.locked .promo-stage, .promo.locked .promo-n, .promo.locked .promo-d, .promo.locked .btn-row #btnPromoClose { display: none; }
+  .promo.locked .promo-hint { display: block; font-size: 15px; color: var(--muted); margin: 0; }
+  .promo.locked .btn-row .promo-open { display: inline-flex; min-height: 52px; font-size: 17px; width: 100%; }
   .promo-tap { font-size: 13px; font-weight: 700; color: var(--rank-c); margin: 0; animation: tapBlink 1.4s ease-in-out infinite; }
   @keyframes tapBlink { 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .promo-tap { animation: none; } }
@@ -1232,7 +1237,9 @@
   <div class="promo-n" id="promoName"></div>
   <p class="promo-d" id="promoDesc"></p>
   <p class="promo-tap" id="promoTap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 화면을 누르면 음악이 나옵니다</p>
+  <p class="promo-hint" id="promoHint">교지가 내려왔습니다. 눌러서 펼쳐 보세요.</p>
   <div class="btn-row">
+    <button class="promo-open" id="promoOpen">교지 펼치기</button>
     <button id="btnPromoClose">확인</button>
   </div>
 </div>
@@ -3236,7 +3243,7 @@
   }
   /* 지금 들려야 할 음악: 계급 화면이 떠 있으면 그 계급, 아니면 내 계급 */
   function ensureBgm() {
-    if (!S.sound || document.hidden || BGM.song || promoBgmTimer) return;   // 승급 효과음이 끝나길 기다리는 중이면 그대로
+    if (!S.sound || document.hidden || BGM.song || promoBgmTimer || $('promo').classList.contains('locked')) return;   // 승급 효과음이 끝나길 기다리는 중이면 그대로
     playBgm($('promo').hidden ? rankIndex() : promoRank);
   }
   document.addEventListener('visibilitychange', function () {
@@ -3299,23 +3306,42 @@
     $('promoName').textContent = r.name;
     $('promoDesc').textContent = r.desc;
     box.hidden = false;
+    clearTimeout(promoBgmTimer); promoBgmTimer = null;
+    var ctx = S.sound ? audioCtx() : null, locked = !!ctx && ctx.state !== 'running';
+    /* 모바일 브라우저는 화면을 한 번 누르기 전에는 소리를 막는다.
+       승급 순간에는 효과음과 화면 효과가 함께 터지도록, 먼저 '교지 펼치기'를 누르게 한다. */
+    if (locked && mode === 'new') {
+      box.classList.remove('go'); box.classList.add('locked');
+      setPending(false); stopBgm(0.3);
+      $('promoOpen').focus();
+      /* 이미 소리가 허락된 환경이면 기다리지 않고 바로 펼친다 */
+      try { ctx.resume().then(function () { if (ctx.state === 'running' && box.classList.contains('locked') && promoRank === i) promoReveal(i, mode); }).catch(function () {}); } catch (e) {}
+      return;
+    }
+    promoReveal(i, mode);
+  }
+  function promoReveal(i, mode) {
+    var box = $('promo');
+    box.classList.remove('locked');
     box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
     playRankFx(i);
     setPending(false);
     if (!S.sound) return;
+    var ctx = audioCtx();
+    if (!ctx) return;
+    if (ctx.state !== 'running') {
+      /* 앱을 켤 때처럼 소리가 막혀 있으면 효과음은 건너뛴다 (늦게 울리지 않게).
+         배경음악은 화면을 처음 누를 때 나온다. */
+      playBgm(i);
+      setPending(true);
+      try { ctx.resume().then(function () { if (ctx.state === 'running') setPending(false); }).catch(function () {}); } catch (e) {}
+      return;
+    }
     /* 효과음이 먼저 울리고, 그 계급의 배경음악은 효과음이 잦아들 때 들어온다 */
     var wait = promoSound(i, mode);
     clearTimeout(promoBgmTimer); promoBgmTimer = null;
     if (wait) { stopBgm(0.3); promoBgmTimer = setTimeout(function () { promoBgmTimer = null; if (!$('promo').hidden && promoRank === i) playBgm(i); }, wait * 1000); }
     else playBgm(i);
-    var ctx = audioCtx();
-    if (!ctx || ctx.state === 'running') return;
-    /* 브라우저는 사용자가 화면을 누르기 전에는 소리를 막는다.
-       재생을 시도해 보고, 막히면 화면을 처음 누를 때 소리가 난다. */
-    setPending(true);
-    try {
-      ctx.resume().then(function () { if (ctx.state === 'running') setPending(false); }).catch(function () {});
-    } catch (e) {}
   }
   /* --- 승급 효과: pixelfx (vendor/pixelfx.js, MIT) ---
      처음 승급 화면을 띄울 때만 불러온다. 160x160 버퍼에 그려 2배로 확대한다.
@@ -3394,7 +3420,7 @@
 
   function setPending(on) { promoPending = on; $('promoTap').hidden = !on; }
   function closePromo() {
-    $('promo').hidden = true; setPending(false); clearTimeout(promoBgmTimer); promoBgmTimer = null;
+    $('promo').hidden = true; $('promo').classList.remove('locked'); setPending(false); clearTimeout(promoBgmTimer); promoBgmTimer = null;
     if (S.sound) playBgm(rankIndex());       // 미리 듣던 계급이면 내 계급 음악으로 돌아온다
   }
   /* 소리가 막혀 있던 화면: 아무 곳이나 처음 누르면 재생 */
@@ -3403,6 +3429,11 @@
     unlockAudio(); setPending(false);
   });
   $('btnPromoClose').onclick = closePromo;
+  $('promoOpen').onclick = function () {
+    var ctx = audioCtx();
+    if (ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+    promoReveal(promoRank, 'new');
+  };
 
   /* 홈 계급 위젯: 음악 켜기/끄기 / 그 외는 계급 탭으로 */
   $('rankCard').addEventListener('click', function (ev) {
