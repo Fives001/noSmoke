@@ -20,26 +20,27 @@
 <title>금연 - noSmoke</title>
 <style>
   /* ================= 테마 =================
-     밝게(:root) / 어둡게 / 컬러풀 3종.
-     data-theme 속성이 없으면 시스템 설정(prefers-color-scheme)을 따른다. */
+     조선 배경 테마 10종. 밝은 테마는 기본 계급 색(:root), 어두운 테마는 밝은 계급 색을 쓴다.
+     data-theme 속성이 없으면 시스템 설정을 따라 한지(밝게) / 먹(어둡게)이 된다. */
   :root {
     color-scheme: light;
-    --bg: #f5f6f8;
-    --panel: #ffffff;
-    --text: #1c1f23;
-    --muted: #6b7280;
-    --line: #e2e5ea;
-    --accent: #0f766e;
-    --accent-weak: #e6f4f1;
-    --accent-text: #0f766e;
-    --danger: #c0392b;
-    --danger-weak: #fdecea;
-    --warn: #b45309;
-    --shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+    --bg: #ebe4d3;
+    --panel: #f8f4ea;
+    --text: #2a2620;
+    --muted: #74695a;
+    --line: #d8cdb6;
+    --accent: #2f4b7c;
+    --accent-weak: #dde3ee;
+    --accent-text: #2f4b7c;
+    --on-accent: #fff;
+    --danger: #b3261e;
+    --danger-weak: #f6e1dc;
+    --warn: #9a5b0c;
+    --seal: #b3261e;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
     --nav-h: 58px;
     /* 제목·큰 숫자용 명조. 오프라인이면 기기 명조로 대체된다. */
     --serif: "Gowun Batang", "AppleMyungjo", "Batang", "바탕", "Noto Serif KR", serif;
-    --seal: #b3261e;      /* 낙관(인장) 주홍 */
     --ease: cubic-bezier(.2, .7, .3, 1);
     --g0: #78716c;  /* 천민 */
     --g1: #1f7f86;  /* 평민 */
@@ -69,23 +70,54 @@
     --r18a: #d4a017; --r18b: #ffea92;
     --r19a: #b3122f; --r19b: #ffd25e;
   }
-
-  /* --- 어둡게 --- */
+  /* 어두운 테마 공통: 밝은 계급 색 */
+  :root[data-theme="meok"],
+  :root[data-theme="dancheong"],
+  :root[data-theme="dalbit"],
+  :root[data-theme="jangwon"] {
+    --g0: #a8a29e;
+    --g1: #3ecfd8;
+    --g2: #60a5fa;
+    --g3: #e08bf0;
+    --g4: #fcd05a;
+    --g5: #ff6b81;
+    --r0a: #a89684; --r0b: #dccbb6;
+    --r1a: #bda173; --r1b: #e8d2a6;
+    --r2a: #52c98a; --r2b: #a6f2c4;
+    --r3a: #2dd4bf; --r3b: #96f5e6;
+    --r4a: #3ecfd8; --r4b: #a1f2f7;
+    --r5a: #60a5fa; --r5b: #bcd9ff;
+    --r6a: #7aa2ff; --r6b: #c8d8ff;
+    --r7a: #9a8bff; --r7b: #d3caff;
+    --r8a: #b08cff; --r8b: #e2d2ff;
+    --r9a: #c084fc; --r9b: #ebcdff;
+    --r10a: #cf8bff; --r10b: #f2d5ff;
+    --r11a: #e08bf0; --r11b: #f9d2fb;
+    --r12a: #f08ae0; --r12b: #fdd2f5;
+    --r13a: #f0a463; --r13b: #ffd7ac;
+    --r14a: #f5b45f; --r14b: #ffe2b4;
+    --r15a: #f9c258; --r15b: #ffeab1;
+    --r16a: #fcd05a; --r16b: #fff2b6;
+    --r17a: #ffdc5e; --r17b: #fff7bd;
+    --r18a: #ffe680; --r18b: #fffbd3;
+    --r19a: #ff6b81; --r19b: #ffdc8a;
+  }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]):not([data-theme="colorful"]) {
+    :root:not([data-theme]) {
       color-scheme: dark;
-      --bg: #14161a;
-      --panel: #1d2026;
-      --text: #e8eaed;
-      --muted: #9aa1ab;
-      --line: #2e333b;
-      --accent: #2dd4bf;
-      --accent-weak: #10302e;
-      --accent-text: #5eead4;
+      --bg: #17191b;
+      --panel: #212427;
+      --text: #e7e5e0;
+      --muted: #9b9a94;
+      --line: #33373b;
+      --accent: #8cc3b0;
+      --accent-weak: #1f3630;
+      --accent-text: #a8d8c6;
+      --on-accent: #10201b;
       --danger: #ff8a80;
       --danger-weak: #3a2320;
-      --warn: #fbbf24;
-      --seal: #ef5a4f;
+      --warn: #e8b86a;
+      --seal: #e0574a;
       --shadow: none;
       --g0: #a8a29e;
       --g1: #3ecfd8;
@@ -115,65 +147,7 @@
       --r19a: #ff6b81; --r19b: #ffdc8a;
     }
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #14161a;
-    --panel: #1d2026;
-    --text: #e8eaed;
-    --muted: #9aa1ab;
-    --line: #2e333b;
-    --accent: #2dd4bf;
-    --accent-weak: #10302e;
-    --accent-text: #5eead4;
-    --danger: #ff8a80;
-    --danger-weak: #3a2320;
-    --warn: #fbbf24;
-    --seal: #ef5a4f;
-    --shadow: none;
-    --g0: #a8a29e;
-    --g1: #3ecfd8;
-    --g2: #60a5fa;
-    --g3: #e08bf0;
-    --g4: #fcd05a;
-    --g5: #ff6b81;
-    --r0a: #a89684; --r0b: #dccbb6;
-    --r1a: #bda173; --r1b: #e8d2a6;
-    --r2a: #52c98a; --r2b: #a6f2c4;
-    --r3a: #2dd4bf; --r3b: #96f5e6;
-    --r4a: #3ecfd8; --r4b: #a1f2f7;
-    --r5a: #60a5fa; --r5b: #bcd9ff;
-    --r6a: #7aa2ff; --r6b: #c8d8ff;
-    --r7a: #9a8bff; --r7b: #d3caff;
-    --r8a: #b08cff; --r8b: #e2d2ff;
-    --r9a: #c084fc; --r9b: #ebcdff;
-    --r10a: #cf8bff; --r10b: #f2d5ff;
-    --r11a: #e08bf0; --r11b: #f9d2fb;
-    --r12a: #f08ae0; --r12b: #fdd2f5;
-    --r13a: #f0a463; --r13b: #ffd7ac;
-    --r14a: #f5b45f; --r14b: #ffe2b4;
-    --r15a: #f9c258; --r15b: #ffeab1;
-    --r16a: #fcd05a; --r16b: #fff2b6;
-    --r17a: #ffdc5e; --r17b: #fff7bd;
-    --r18a: #ffe680; --r18b: #fffbd3;
-    --r19a: #ff6b81; --r19b: #ffdc8a;
-  }
-
-  /* --- 컬러풀: 짙은 보라 바탕에 채도 높은 색 --- */
-  :root[data-theme="colorful"] {
-    color-scheme: dark;
-    --bg: #1a0f36;
-    --panel: #261848;
-    --text: #f6efff;
-    --muted: #b6a3dc;
-    --line: #3e2a66;
-    --accent: #ff5fa2;
-    --accent-weak: #3d1636;
-    --accent-text: #ff9ac6;
-    --danger: #ff6b6b;
-    --danger-weak: #4a1b2c;
-    --warn: #ffc857;
-    --seal: #ff6b6b;
-    --shadow: 0 4px 18px -8px rgba(255, 95, 162, .45);
+  :root[data-theme="jagae"] {
     --g0: #f0c0a4;
     --g1: #26d9e6;
     --g2: #5b7cff;
@@ -201,18 +175,203 @@
     --r18a: #ffe95c; --r18b: #fff9c4;
     --r19a: #ff4d6d; --r19b: #ffd93d;
   }
-  /* 그라디언트는 루트에 칠한다. body에 두면 스크롤 시 배경이 끊긴다. */
-  :root[data-theme="colorful"] {
-    background:
-      radial-gradient(1100px 620px at 8% -8%, rgba(255, 95, 162, .20), transparent 62%),
-      radial-gradient(900px 560px at 96% 4%, rgba(38, 217, 230, .16), transparent 60%),
-      linear-gradient(168deg, #1d1040 0%, #170f33 46%, #2a1038 100%);
-    background-attachment: fixed;
+  /* --- 한지 --- */
+  :root[data-theme="hanji"] {
+    color-scheme: light;
+    --bg: #ebe4d3;
+    --panel: #f8f4ea;
+    --text: #2a2620;
+    --muted: #74695a;
+    --line: #d8cdb6;
+    --accent: #2f4b7c;
+    --accent-weak: #dde3ee;
+    --accent-text: #2f4b7c;
+    --on-accent: #fff;
+    --danger: #b3261e;
+    --danger-weak: #f6e1dc;
+    --warn: #9a5b0c;
+    --seal: #b3261e;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
   }
-  :root[data-theme="colorful"] body { background: transparent; }
-  :root[data-theme="colorful"] .card {
-    background: color-mix(in srgb, var(--panel) 82%, transparent);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  /* --- 먹 --- */
+  :root[data-theme="meok"] {
+    color-scheme: dark;
+    --bg: #17191b;
+    --panel: #212427;
+    --text: #e7e5e0;
+    --muted: #9b9a94;
+    --line: #33373b;
+    --accent: #8cc3b0;
+    --accent-weak: #1f3630;
+    --accent-text: #a8d8c6;
+    --on-accent: #10201b;
+    --danger: #ff8a80;
+    --danger-weak: #3a2320;
+    --warn: #e8b86a;
+    --seal: #e0574a;
+    --shadow: none;
+  }
+  /* --- 단청 --- */
+  :root[data-theme="dancheong"] {
+    color-scheme: dark;
+    --bg: #0f3b39;
+    --panel: #16504c;
+    --text: #f1ede2;
+    --muted: #a9c4bd;
+    --line: #24635e;
+    --accent: #e2543c;
+    --accent-weak: #4a2a22;
+    --accent-text: #ff8a6e;
+    --on-accent: #fff;
+    --danger: #ff8a80;
+    --danger-weak: #4a2a22;
+    --warn: #f2c14e;
+    --seal: #e2543c;
+    --shadow: none;
+  }
+  /* --- 달빛 궁궐 --- */
+  :root[data-theme="dalbit"] {
+    color-scheme: dark;
+    --bg: #141a33;
+    --panel: #1d2547;
+    --text: #ecebf5;
+    --muted: #a3a8c8;
+    --line: #2c3560;
+    --accent: #e6c06a;
+    --accent-weak: #3a3420;
+    --accent-text: #f0d28c;
+    --on-accent: #1a1608;
+    --danger: #ff8a80;
+    --danger-weak: #3a2320;
+    --warn: #e6c06a;
+    --seal: #ef5a4f;
+    --shadow: none;
+  }
+  /* --- 백자 --- */
+  :root[data-theme="baekja"] {
+    color-scheme: light;
+    --bg: #f4f5f2;
+    --panel: #ffffff;
+    --text: #1f2430;
+    --muted: #667080;
+    --line: #e0e3e5;
+    --accent: #2a5caa;
+    --accent-weak: #e3ebf7;
+    --accent-text: #2a5caa;
+    --on-accent: #fff;
+    --danger: #b3261e;
+    --danger-weak: #fbe7e4;
+    --warn: #a15c07;
+    --seal: #b3261e;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
+  }
+  /* --- 청자 --- */
+  :root[data-theme="cheongja"] {
+    color-scheme: light;
+    --bg: #dfeae4;
+    --panel: #f1f6f3;
+    --text: #23302b;
+    --muted: #5b6d65;
+    --line: #c5d6cd;
+    --accent: #2c3a35;
+    --accent-weak: #d2dfd8;
+    --accent-text: #2c3a35;
+    --on-accent: #fff;
+    --danger: #a4161a;
+    --danger-weak: #f3dcd9;
+    --warn: #8a5a00;
+    --seal: #a4161a;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
+  }
+  /* --- 매화 설경 --- */
+  :root[data-theme="maehwa"] {
+    color-scheme: light;
+    --bg: #eef0f3;
+    --panel: #ffffff;
+    --text: #22252b;
+    --muted: #676c76;
+    --line: #dee1e6;
+    --accent: #c7486a;
+    --accent-weak: #f8e3e9;
+    --accent-text: #b23a5c;
+    --on-accent: #fff;
+    --danger: #b3261e;
+    --danger-weak: #fbe7e4;
+    --warn: #a15c07;
+    --seal: #c7486a;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
+  }
+  /* --- 가을 단풍 --- */
+  :root[data-theme="danpung"] {
+    color-scheme: light;
+    --bg: #e9d6b8;
+    --panel: #f6ecdc;
+    --text: #2e2318;
+    --muted: #76624c;
+    --line: #d9c29e;
+    --accent: #b5452b;
+    --accent-weak: #f3dccf;
+    --accent-text: #a03b23;
+    --on-accent: #fff;
+    --danger: #a4161a;
+    --danger-weak: #f3dcd9;
+    --warn: #8a5a00;
+    --seal: #b5452b;
+    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
+  }
+  /* --- 비단 자개 --- */
+  :root[data-theme="jagae"] {
+    color-scheme: dark;
+    --bg: #131014;
+    --panel: #1e1920;
+    --text: #f2ecf2;
+    --muted: #ab9fae;
+    --line: #332a36;
+    --accent: #f08fc0;
+    --accent-weak: #3a1f33;
+    --accent-text: #ffb3d9;
+    --on-accent: #2a0f20;
+    --danger: #ff8a80;
+    --danger-weak: #3a2320;
+    --warn: #ffc857;
+    --seal: #ff6b6b;
+    --shadow: none;
+  }
+  /* --- 장원급제 --- */
+  :root[data-theme="jangwon"] {
+    color-scheme: dark;
+    --bg: #3a0f14;
+    --panel: #4c161c;
+    --text: #fbeee6;
+    --muted: #d1a9a4;
+    --line: #66242b;
+    --accent: #f2c14e;
+    --accent-weak: #4f3a17;
+    --accent-text: #f6d27d;
+    --on-accent: #2a1a00;
+    --danger: #ffb4a8;
+    --danger-weak: #5a1e22;
+    --warn: #f2c14e;
+    --seal: #ff6b5e;
+    --shadow: none;
+  }
+  :root[data-theme="hanji"] { background: radial-gradient(700px 420px at 12% -6%, rgba(255,252,240,.75), transparent 60%), repeating-linear-gradient(103deg, rgba(120,100,60,.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(17deg, rgba(120,100,60,.03) 0 1px, transparent 1px 11px), #ebe4d3; background-attachment: fixed; }
+  :root[data-theme="meok"] { background: radial-gradient(520px 380px at 88% 6%, rgba(255,255,255,.05), transparent 65%), radial-gradient(640px 460px at 0% 100%, rgba(140,195,176,.06), transparent 60%), #17191b; background-attachment: fixed; }
+  :root[data-theme="dancheong"] { background: linear-gradient(180deg, transparent 0 6px, rgba(226,84,60,.55) 6px 10px, transparent 10px 13px, rgba(242,193,78,.45) 13px 15px, transparent 15px 18px, rgba(63,110,200,.45) 18px 21px, transparent 21px) top / 100% 30px no-repeat, radial-gradient(800px 500px at 50% 0%, rgba(90,170,150,.18), transparent 60%), #0f3b39; background-attachment: fixed; }
+  :root[data-theme="dalbit"] { background: radial-gradient(circle at 84% 16%, rgba(255,246,214,.30) 0 30px, rgba(255,240,190,.10) 32px, transparent 110px), radial-gradient(1.2px 1.2px at 20% 18%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 42% 8%, rgba(255,255,255,.6), transparent), radial-gradient(1.4px 1.4px at 63% 26%, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 9% 40%, rgba(255,255,255,.5), transparent), linear-gradient(180deg, #10152b 0%, #141a33 40%, #1a2040 100%); background-attachment: fixed; }
+  :root[data-theme="baekja"] { background: radial-gradient(circle at 104% -4%, transparent 0 120px, rgba(42,92,170,.10) 121px 123px, transparent 124px 150px, rgba(42,92,170,.07) 151px 152px, transparent 153px), radial-gradient(600px 400px at 0% 100%, rgba(42,92,170,.05), transparent 60%), #f4f5f2; background-attachment: fixed; }
+  :root[data-theme="cheongja"] { background: radial-gradient(700px 480px at 20% 0%, rgba(255,255,255,.6), transparent 60%), radial-gradient(600px 500px at 100% 100%, rgba(80,140,115,.14), transparent 60%), #dfeae4; background-attachment: fixed; }
+  :root[data-theme="maehwa"] { background: radial-gradient(3px 3px at 14% 12%, rgba(199,72,106,.35), transparent), radial-gradient(2.5px 2.5px at 78% 20%, rgba(199,72,106,.3), transparent), radial-gradient(3.5px 3.5px at 88% 64%, rgba(199,72,106,.25), transparent), radial-gradient(2px 2px at 30% 80%, rgba(199,72,106,.3), transparent), radial-gradient(2px 2px at 55% 45%, rgba(150,160,180,.35), transparent), #eef0f3; background-attachment: fixed; }
+  :root[data-theme="danpung"] { background: radial-gradient(700px 420px at 100% 0%, rgba(181,69,43,.16), transparent 60%), linear-gradient(180deg, #ecdcc0 0%, #e9d6b8 45%, #e2c9a2 100%); background-attachment: fixed; }
+  :root[data-theme="jagae"] { background: radial-gradient(900px 520px at 6% -6%, rgba(240,143,192,.16), transparent 62%), radial-gradient(800px 520px at 100% 10%, rgba(80,220,210,.13), transparent 60%), radial-gradient(700px 500px at 50% 110%, rgba(150,130,255,.12), transparent 60%), #131014; background-attachment: fixed; }
+  :root[data-theme="jangwon"] { background: radial-gradient(800px 460px at 50% -10%, rgba(242,193,78,.22), transparent 60%), linear-gradient(180deg, #3e1016 0%, #3a0f14 50%, #300c11 100%); background-attachment: fixed; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme]) { background: radial-gradient(700px 420px at 12% -6%, rgba(255,252,240,.75), transparent 60%), repeating-linear-gradient(103deg, rgba(120,100,60,.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(17deg, rgba(120,100,60,.03) 0 1px, transparent 1px 11px), #ebe4d3; background-attachment: fixed; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { background: radial-gradient(520px 380px at 88% 6%, rgba(255,255,255,.05), transparent 65%), radial-gradient(640px 460px at 0% 100%, rgba(140,195,176,.06), transparent 60%), #17191b; background-attachment: fixed; } }
+  body { background: transparent !important; }
+  /* 무늬가 비치도록 카드를 살짝 투명하게 */
+  .card {
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -261,7 +420,7 @@
     font-family: inherit; font-size: 15px; cursor: pointer;
     border: 1px solid transparent; border-radius: 10px;
     padding: 12px 16px; min-height: 44px;
-    background: var(--accent); color: #fff;
+    background: var(--accent); color: var(--on-accent);
     touch-action: manipulation; user-select: none;
   }
   button { transition: transform .15s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
@@ -411,7 +570,7 @@
     flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
     border: 2px solid var(--line); margin-top: 2px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #fff;
+    font-size: 12px; color: var(--on-accent);
   }
   li.done .dot { background: var(--accent); border-color: var(--accent); }
   li.now .dot { border-color: var(--accent); border-style: dashed; }
@@ -465,6 +624,7 @@
   .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; }
   .switch .t { font-size: 14px; }
   .switch .d { font-size: 12px; color: var(--muted); }
+  .switch button { flex: 0 0 auto; white-space: nowrap; }
 
   .theme-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .theme-opt {
@@ -512,14 +672,9 @@
     gap: 18px; padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
     text-align: center;
   }
-  .breath {
-    width: 190px; height: 190px; border-radius: 50%;
-    background: var(--accent-weak); border: 2px solid var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--accent-text); font-size: 17px; font-weight: 700;
-    transform: scale(.62);
-    transition: transform 4s linear;
-  }
+  /* 호흡: 먹으로 원(원상)을 그리며 들이쉬고, 먹이 번져 흩어질 때 내쉰다.
+     숨 한 번마다 아래 매화 가지에 꽃이 한 송이씩 핀다 (4분 = 24송이). */
+  .breath-cv { display: block; width: 100%; max-width: 560px; flex: 1 1 auto; min-height: 0; }
   .breath-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .breath-msg { font-size: 14px; color: var(--muted); max-width: 300px; }
 
@@ -622,9 +777,12 @@
   .w-resist { font-size: 16px; font-weight: 700; padding: 15px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
   .w-actions .btn-row button, .promo .btn-row button, .w-play { display: inline-flex; align-items: center; justify-content: center; }
   .w-play .ic { width: 13px; height: 13px; margin-right: 4px; }
+  .w-play.off { opacity: .6; }
+  .vol-row { display: flex; align-items: center; gap: 12px; font-size: 14px; margin: 4px 0 2px; }
+  .vol-row input { flex: 1 1 auto; accent-color: var(--accent); min-height: 32px; }
   .w-actions .btn-row button { border-radius: 14px; }
 
-  /* ---- 승급 인트로 오버레이 ---- */
+  /* ---- 승급 화면 오버레이 ---- */
   .promo {
     position: fixed; inset: 0; z-index: 70;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -724,6 +882,68 @@
   ul.ranks li.locked .rk-ic.px-frame::before { display: none; }
   @media (prefers-reduced-motion: reduce) { .px-frame, .px-frame::before { animation: none !important; } }
 
+
+  /* ================= AI티 덜어내기 =================
+     흔한 생성형 UI 습관을 걷어 낸다: 똑같이 둥근 카드마다 같은 그림자, 반투명 유리 효과,
+     장식용 그라데이션, 글자 그라데이션, 색을 옅게 깐 알약 칩, 아이콘 상자, 자간 넓힌 머리글.
+     대신 '한지 장부'처럼: 종이 한 장(작은 모서리) 위에 가는 괘선, 색은 먹처럼 글자에만. */
+  :root { --r-sheet: 8px; }
+  .card, .w-big, .w-rank, .wgrid-tiles {
+    border-radius: var(--r-sheet);
+    box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--panel);
+  }
+  /* 계급 위젯: 옅은 대각선 그라데이션 대신 종이 그대로 */
+  .w-rank { background: var(--panel); border-color: var(--line); }
+  /* 진행 막대: 그라데이션 없이 한 색 */
+  .rank-next .bar > i, .w-rank .bar > i { background: var(--rank-c); }
+  .bar { border-radius: 2px; }
+  .bar > i { border-radius: 0; }
+  /* 글자 그라데이션 → 한 색 먹글씨 */
+  .rank-name, .promo-n {
+    background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    color: var(--rank-c);
+  }
+  /* 알약 칩 → 그냥 글자 */
+  .rank-grp, .rank-pill {
+    background: none; border: 0; padding: 0; border-radius: 0; letter-spacing: 0;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+  }
+  .tl-title .tl-rank, .tl-title .tl-rank.got {
+    background: none; border: 0; padding: 0; border-radius: 0; margin-left: 8px;
+    font-size: 12px; font-weight: 700; color: var(--rc); vertical-align: 0;
+  }
+  .tl-title .tl-rank.got::before { content: '✓ '; }
+  /* 음악 버튼: 색 칩 대신 평범한 테두리 버튼 */
+  .w-play {
+    background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
+  }
+  .w-play:not(.off) { color: var(--text); }
+  /* 숫자 네 칸: 아이콘 상자 달린 카드 네 장 → 괘선으로 나눈 장부 한 장 */
+  .wgrid-tiles { gap: 0; border: 1px solid var(--line); overflow: hidden; }
+  .w-tile { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 14px 16px; }
+  .w-tile:nth-child(odd) { border-right: 1px solid var(--line); }
+  .w-tile:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .w-tile .w-ic { display: none; }
+  .w-tile .k { font-size: 12px; }
+  .w-tile .v { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: -.5px; margin-top: 2px; }
+  /* 계급표: 현재 줄의 옅은 그라데이션 띠 → 바탕색 한 톤 */
+  ul.ranks li.cur { background: color-mix(in srgb, var(--rc) 7%, var(--panel)); }
+  .rk-head { letter-spacing: 0; font-size: 12px; }
+  .rk-now { background: none; color: var(--rc); padding: 0; border-radius: 0; font-size: 12px; }
+  /* 승급 화면: 자간 넓힌 머리글·끝없이 퍼지는 빛 고리 정리 */
+  .promo-t { letter-spacing: 0; font-size: 14px; }
+  .promo.go .promo-ic { animation: promoIn .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .promo-ic { box-shadow: none; }
+  /* 둥근 정도에 위계: 종이 8px, 버튼 6px, 입력칸 6px */
+  button { border-radius: 6px; }
+  .w-resist, .w-actions .btn-row button { border-radius: 6px; }
+  input[type=text], input[type=number], input[type=datetime-local], textarea, select { border-radius: 6px; }
+  .theme-opt { border-radius: 6px; }
+  .theme-opt[aria-pressed="true"] { box-shadow: none; border-width: 2px; }
+  .badge { border-radius: 4px; }
+  .log-ic { border-radius: 50%; }
 
   @media (max-width: 340px) {
     .w-big .days-num { font-size: 56px; }
@@ -931,16 +1151,16 @@
 
     <div class="card">
       <div class="card-body">
-        <h2>승급 인트로 음악</h2>
+        <h2>배경음악</h2>
         <div class="switch" style="margin-bottom:8px">
           <div>
-            <div class="t">승급할 때 계급 음악 재생</div>
-            <div class="d">계급마다 다른 인트로가 나옵니다. 높은 계급일수록 웅장해집니다.</div>
+            <div class="t">내 계급의 배경음악 재생</div>
+            <div class="d">계급마다 다른 곡이 계속 흐릅니다. 높은 계급일수록 웅장해집니다.</div>
           </div>
           <button class="ghost sm" id="btnSound">켜짐</button>
         </div>
-        <button class="subtle block" id="btnSoundTest">현재 계급 인트로 듣기</button>
-        <p class="hint">계급 탭에서 계급을 누르면 그 계급의 인트로를 미리 들을 수 있습니다. 무음 모드에서는 소리가 나지 않을 수 있습니다.</p>
+        <label class="vol-row"><span>음량</span><input type="range" id="bgmVol" min="0" max="100" step="5" aria-label="배경음악 음량"></label>
+        <p class="hint">계급 탭에서 계급을 누르면 그 계급의 곡을 미리 들을 수 있고, 창을 닫으면 내 계급 곡으로 돌아옵니다. 앱을 내리면 음악이 멈춥니다. 무음 모드에서는 소리가 나지 않을 수 있습니다.</p>
       </div>
     </div>
 
@@ -948,7 +1168,7 @@
       <div class="card-body">
         <h2>화면 테마</h2>
         <div class="theme-row" id="themeRow"></div>
-        <p class="hint">시스템은 기기의 밝게/어둡게 설정을 따라갑니다.</p>
+        <p class="hint">시스템은 기기 설정에 따라 밝을 때 한지, 어두울 때 먹으로 바뀝니다.</p>
       </div>
     </div>
 
@@ -965,7 +1185,7 @@
       </div>
     </div>
 
-    <p class="hint" style="text-align:center">noSmoke · 오프라인에서도 동작합니다</p>
+    <p class="hint" style="text-align:center">noSmoke는 오프라인에서도 동작합니다</p>
   </section>
 
 </div>
@@ -996,9 +1216,9 @@
 <div id="toast"></div>
 
 <div class="overlay" id="breathOverlay" hidden>
-  <div class="breath" id="breathCircle">준비</div>
-  <div class="breath-count" id="breathCount"></div>
-  <p class="breath-msg">원이 커질 때 코로 들이쉬고, 작아질 때 입으로 천천히 내쉬세요.<br>충동은 파도처럼 왔다가 지나갑니다.</p>
+  <canvas class="breath-cv" id="breathCanvas" role="img" aria-label="숨에 맞춰 먹으로 원을 그리고, 숨 한 번마다 매화가 한 송이씩 피는 그림"></canvas>
+  <div class="breath-count" id="breathCount" aria-live="polite"></div>
+  <p class="breath-msg">붓이 원을 그리는 동안 코로 들이쉬고, 먹이 번져 흩어질 때 입으로 천천히 내쉬세요.<br>숨 한 번에 매화가 한 송이씩 핍니다.</p>
   <button class="ghost" id="btnBreathStop">그만하기</button>
 </div>
 
@@ -1010,9 +1230,8 @@
   <div class="promo-t" id="promoTitle">신분 상승</div>
   <div class="promo-n" id="promoName"></div>
   <p class="promo-d" id="promoDesc"></p>
-  <p class="promo-tap" id="promoTap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 화면을 누르면 인트로 음악이 나옵니다</p>
+  <p class="promo-tap" id="promoTap" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 화면을 누르면 음악이 나옵니다</p>
   <div class="btn-row">
-    <button class="ghost" id="btnPromoPlay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>다시 듣기</button>
     <button id="btnPromoClose">확인</button>
   </div>
 </div>
@@ -1032,8 +1251,9 @@
     goalAmount: 0,
     bestStreak: 0,        // 최고 연속 금연 시간(ms)
     notify: false,
-    sound: true,          // 승급 인트로 음악
-    theme: 'auto',      // auto | light | dark | colorful
+    sound: true,          // 계급별 배경음악
+    vol: 0.6,             // 배경음악 음량 0~1
+    theme: 'auto',      // auto | hanji | meok | dancheong | dalbit | baekja | cheongja | maehwa | danpung | jagae | jangwon
     seenMilestones: [],   // 알림을 이미 보낸 단계 id
     rankSeen: null,       // 마지막으로 알린 계급 index
     logs: []              // {t, type:'resist'|'smoke'|'note'|'restart', memo, count}
@@ -1085,12 +1305,22 @@
 
   /* ================= 테마 ================= */
   var THEMES = [
-    { id: 'auto',     t: '시스템', sw: ['#f5f6f8', '#14161a', '#2dd4bf'] },
-    { id: 'light',    t: '밝게',   sw: ['#ffffff', '#e2e5ea', '#0f766e'] },
-    { id: 'dark',     t: '어둡게', sw: ['#14161a', '#1d2026', '#2dd4bf'] },
-    { id: 'colorful', t: '컬러풀', sw: ['#1a0f36', '#ff5fa2', '#ffc31f'] }
+    { id: 'auto', t: '시스템', sw: ['#ebe4d3', '#17191b', '#2f4b7c'] },
+    { id: 'hanji', t: '한지', sw: ['#ebe4d3', '#f8f4ea', '#2f4b7c'] },
+    { id: 'meok', t: '먹', sw: ['#17191b', '#212427', '#8cc3b0'] },
+    { id: 'dancheong', t: '단청', sw: ['#0f3b39', '#16504c', '#e2543c'] },
+    { id: 'dalbit', t: '달빛 궁궐', sw: ['#141a33', '#1d2547', '#e6c06a'] },
+    { id: 'baekja', t: '백자', sw: ['#f4f5f2', '#ffffff', '#2a5caa'] },
+    { id: 'cheongja', t: '청자', sw: ['#dfeae4', '#f1f6f3', '#2c3a35'] },
+    { id: 'maehwa', t: '매화 설경', sw: ['#eef0f3', '#ffffff', '#c7486a'] },
+    { id: 'danpung', t: '가을 단풍', sw: ['#e9d6b8', '#f6ecdc', '#b5452b'] },
+    { id: 'jagae', t: '비단 자개', sw: ['#131014', '#1e1920', '#f08fc0'] },
+    { id: 'jangwon', t: '장원급제', sw: ['#3a0f14', '#4c161c', '#f2c14e'] }
   ];
+  /* 예전 테마 값 이어받기 */
+  var THEME_OLD = { light: 'hanji', dark: 'meok', colorful: 'jagae' };
   function themeId() {
+    if (THEME_OLD[S.theme]) S.theme = THEME_OLD[S.theme];
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === S.theme) return S.theme;
     return 'auto';
   }
@@ -1287,7 +1517,7 @@
     var head =
       '<div class="rank-ic' + tierCls(r) + '" style="color:var(--r' + i + 'a)">' + rankIcon(r, 48, i) + '</div>' +
       '<div class="rank-meta">' +
-      '<div class="rank-grp">' + RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계 / ' + RANKS.length + '</div>' +
+      '<div class="rank-grp">' + RANK_GROUPS[r.g] + ' ' + (i + 1) + '품계 (전체 ' + RANKS.length + '품계)</div>' +
       '<div class="rank-name">' + r.name + '</div>' +
       '<div class="rank-day">' + (S.startedAt
         ? (elapsed() < DAY ? '금연 ' + fmtDur(elapsed()) + ' 경과' : '금연 ' + Math.floor(elapsed() / DAY) + '일째')
@@ -1308,14 +1538,15 @@
            '<div class="bar"><i style="width:' + p.toFixed(1) + '%"></i></div>';
     }
 
-    /* 홈 위젯용: 계급장 + 이름 + 인트로 재생 버튼, 아래에 진행 바 */
+    /* 홈 위젯용: 계급장 + 이름 + 배경음악 켜기/끄기, 아래에 진행 바 */
     var homeHead =
       '<div class="rank-ic' + tierCls(r) + '" style="color:var(--r' + i + 'a)">' + rankIcon(r, 48, i) + '</div>' +
       '<div class="rank-meta">' +
       '<div class="rank-name">' + r.name + '</div>' +
-      '<div class="rank-day">' + RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계 / ' + RANKS.length + '</div>' +
+      '<div class="rank-day">' + RANK_GROUPS[r.g] + ' ' + (i + 1) + '품계 (전체 ' + RANKS.length + '품계)</div>' +
       '</div>' +
-      '<button class="w-play" type="button" data-play="' + i + '" aria-label="' + r.name + ' 인트로 듣기">' + icon('play') + '인트로</button>';
+      '<button class="w-play' + (S.sound ? '' : ' off') + '" type="button" data-music aria-pressed="' + (S.sound ? 'true' : 'false') +
+      '" aria-label="배경음악 ' + (S.sound ? '끄기' : '켜기') + '">' + icon('music') + (S.sound ? '음악' : '꺼짐') + '</button>';
     var homeNext;
     if (!S.startedAt) {
       homeNext = '<div class="bar"><i style="width:0%"></i></div>' +
@@ -1742,85 +1973,195 @@
   };
 
   /* ================= 호흡 타이머 ================= */
-  var breath = { timer: null, tick: null, phase: 0, left: 0 };
+  /* --- 호흡: 원상(먹 원)과 매화 가지 --- */
+  /* 들숨 4초, 날숨 6초: 1분에 6번. 천천히 쉬는 호흡 연구에서 가장 많이 검증된 속도이고,
+     숨 참기 없이 날숨을 조금 더 길게 둔다. 4분이면 24번 쉰다 */
+  var BR_PH = [['들이쉬고', 4], ['내쉬고', 6]], BR_CYC = 10, BR_LEN = 240;
+  /* 매화 가지 (가지 상자 안에서 0~1 좌표). 첫 점에서 끝 점으로 갈수록 가늘어진다 */
+  var BR_BRANCH = [
+    [[0, .97], [.18, .78], [.35, .70], [.52, .52], [.70, .45], [.88, .28], [1, .22]],
+    [[.18, .78], [.22, .52], [.30, .34]],
+    [[.35, .70], [.43, .84], [.46, .90]],
+    [[.52, .52], [.55, .26], [.61, .11]],
+    [[.70, .45], [.80, .62]],
+    [[.88, .28], [.90, .09]]
+  ];
+  /* 꽃 자리: 숨 쉰 차례대로 줄기에서 가지 끝으로 */
+  var BR_FLOWERS = [[.06, .91], [.10, .85], [.16, .79], [.20, .64], [.23, .50], [.27, .40], [.31, .33], [.29, .73],
+    [.39, .77], [.42, .83], [.46, .89], [.41, .64], [.47, .57], [.54, .38], [.56, .26], [.59, .17], [.61, .12],
+    [.62, .48], [.74, .50], [.78, .58], [.80, .63], [.80, .37], [.89, .15], [.97, .23]];
+  var breath = { raf: 0, tick: null, t0: 0, left: 0, lastI: -1, motes: [], w: 0, h: 0, dpr: 1 };
+  function breathPhase(t) {
+    var c = Math.floor(t / BR_CYC), r = t - c * BR_CYC, i = 0;
+    while (i < BR_PH.length - 1 && r >= BR_PH[i][1]) { r -= BR_PH[i][1]; i++; }
+    return { c: c, i: i, u: Math.min(1, r / BR_PH[i][1]), left: BR_PH[i][1] - r };
+  }
+  function breathSize() {
+    var cv = $('breathCanvas'), r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    breath.dpr = d; breath.w = r.width; breath.h = r.height;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  }
   function startBreath() {
-    var ov = $('breathOverlay');
-    ov.hidden = false;
-    breath.left = 240; // 4분
-    breath.phase = 0;
-    step();
-    breath.tick = setInterval(function () {
-      breath.left--;
-      $('breathCount').textContent = '남은 시간 ' + pad(Math.floor(breath.left / 60)) + ':' + pad(breath.left % 60);
-      if (breath.left <= 0) { stopBreath(); toast('잘 넘겼습니다. 충동이 지나갔습니다.'); }
-    }, 1000);
+    $('breathOverlay').hidden = false;
+    breathSize();
+    breath.t0 = performance.now(); breath.left = BR_LEN; breath.lastI = -1; breath.motes = [];
     $('breathCount').textContent = '남은 시간 04:00';
-    function step() {
-      var c = $('breathCircle');
-      var phases = [
-        { txt: '들이쉬기', scale: 1, sec: 4 },
-        { txt: '멈추기', scale: 1, sec: 2 },
-        { txt: '내쉬기', scale: .62, sec: 6 },
-        { txt: '멈추기', scale: .62, sec: 2 }
-      ];
-      var p = phases[breath.phase % phases.length];
-      c.style.transitionDuration = p.sec + 's';
-      c.style.transform = 'scale(' + p.scale + ')';
-      c.textContent = p.txt;
-      breath.phase++;
-      breath.timer = setTimeout(step, p.sec * 1000);
-    }
+    clearInterval(breath.tick);
+    breath.tick = setInterval(function () {
+      breath.left = Math.max(0, BR_LEN - Math.floor((performance.now() - breath.t0) / 1000));
+      var n = Math.min(BR_FLOWERS.length, Math.floor(((performance.now() - breath.t0) / 1000 + 1) / BR_CYC));
+      $('breathCount').textContent = '남은 시간 ' + pad(Math.floor(breath.left / 60)) + ':' + pad(breath.left % 60) +
+        (n ? ', 매화 ' + n + '송이' : '');
+      if (breath.left <= 0) { stopBreath(); toast('매화가 다 피었습니다. 충동이 지나갔습니다.'); }
+    }, 250);
+    cancelAnimationFrame(breath.raf);
+    breath.raf = requestAnimationFrame(breathDraw);
   }
   function stopBreath() {
-    clearTimeout(breath.timer); clearInterval(breath.tick);
+    cancelAnimationFrame(breath.raf); clearInterval(breath.tick);
     $('breathOverlay').hidden = true;
-    $('breathCircle').style.transitionDuration = '';
-    $('breathCircle').style.transform = 'scale(.62)';
   }
+  /* 숨을 들이쉴 때 풍경 소리 한 번 (배경음악이 켜져 있을 때만) */
+  function breathChime(hi) {
+    if (!S.sound || !AU.ctx || AU.ctx.state !== 'running') return;
+    try { bell({ ctx: AU.ctx, dry: AU.master, wet: AU.rev }, AU.ctx.currentTime + 0.02, hi ? 784 : 659.25, 0.05); } catch (e) {}
+  }
+  function breathDraw(now) {
+    var cv = $('breathCanvas'), g = cv.getContext('2d'), d = breath.dpr, W = breath.w, H = breath.h;
+    if (!W || !H) { breathSize(); W = breath.w; H = breath.h; }
+    var t = (now - breath.t0) / 1000, ph = breathPhase(t), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var css = getComputedStyle(document.documentElement);
+    var ink = css.getPropertyValue('--text').trim() || '#2a2620', seal = css.getPropertyValue('--seal').trim() || '#b3261e';
+    var muted = css.getPropertyValue('--muted').trim() || '#74695a';
+    var key = ph.c * 4 + ph.i;
+    if (key !== breath.lastI) { if (ph.i === 0 && t < BR_LEN) breathChime(ph.c % 2); breath.lastI = key; }
+
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+
+    /* 원상: 들이쉬는 4초 동안 붓이 한 바퀴 돈다 */
+    var cx = W / 2, cy = H * 0.38, R = Math.min(W * 0.3, H * 0.24), prog = 1, alpha = 1, grow = 1;
+    if (ph.i === 0) prog = ph.u * (2 - ph.u);                    // 붓이 처음엔 빠르고 끝에서 느려진다
+    else { alpha = 1 - ph.u * 0.92; grow = 1 + 0.16 * ph.u; }      // 내쉬는 동안 번지며 옅어진다
+    var rnd = seeded(ph.c * 131 + 7), jit = [];
+    for (var j = 0; j <= 96; j++) jit.push(rnd());
+    var a0 = -Math.PI * 0.55, span = Math.PI * 2 * 0.93, N = Math.floor(96 * prog);
+    function pt(j, off) {
+      var th = a0 + span * j / 96, rr = R * grow * (1 + (jit[j] - .5) * 0.018) + (off || 0);
+      return [cx + Math.cos(th) * rr, cy + Math.sin(th) * rr];
+    }
+    /* 겹치는 반투명 조각이 구슬처럼 보이지 않게, 원은 따로 그린 뒤 통째로 흐리게 얹는다 */
+    var off = breath.off || (breath.off = document.createElement('canvas'));
+    if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; }
+    var main = g; g = off.getContext('2d');
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = ink;
+    for (j = 0; j < N; j++) {
+      var k = j / 96, w = R * 0.12 * (0.22 + 0.78 * Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.04 + .03)), .55));
+      var p1 = pt(j), p2 = pt(j + 1);
+      g.globalAlpha = 1;
+      g.lineWidth = w;
+      g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke();
+      /* 마른 붓 자국: 끝으로 갈수록 가는 결이 갈라진다 */
+      if (k > 0.6) {
+        g.lineWidth = Math.max(0.6, w * 0.18);
+        for (var q = -1; q <= 1; q += 2) {
+          if (jit[(j * 7 + q + 96) % 97] < 0.35) continue;
+          var o1 = pt(j, q * w * 0.62), o2 = pt(j + 1, q * w * 0.62);
+          g.globalAlpha = 0.45;
+          g.beginPath(); g.moveTo(o1[0], o1[1]); g.lineTo(o2[0], o2[1]); g.stroke();
+        }
+      }
+    }
+    g = main;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha * 0.92; g.drawImage(off, 0, 0);
+    g.setTransform(d, 0, 0, d, 0, 0);
+    /* 내쉬는 숨: 먹 입자가 바깥으로 번져 흩어진다 */
+    if (ph.i === 1 && !still) {
+      for (j = 0; j < 3; j++) {
+        var th = a0 + span * Math.random(), sp = 14 + Math.random() * 26;
+        breath.motes.push({ x: cx + Math.cos(th) * R * grow, y: cy + Math.sin(th) * R * grow,
+          vx: Math.cos(th) * sp, vy: Math.sin(th) * sp - 6, r: 0.8 + Math.random() * 2.2, life: 1 });
+      }
+    }
+    var dt = 1 / 60;
+    breath.motes = breath.motes.filter(function (m) {
+      m.x += m.vx * dt; m.y += m.vy * dt; m.life -= dt / 1.8;
+      if (m.life <= 0) return false;
+      g.globalAlpha = m.life * 0.5; g.fillStyle = ink;
+      g.beginPath(); g.arc(m.x, m.y, m.r * (1.6 - m.life * 0.6), 0, Math.PI * 2); g.fill();
+      return true;
+    });
+
+    /* 원 안의 글: 지금 할 일과 남은 초 */
+    g.globalAlpha = 1; g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    var serif = getComputedStyle(document.body).getPropertyValue('--serif') || 'serif';
+    g.font = '700 ' + Math.round(R * 0.24) + 'px ' + serif;
+    g.fillText(t < BR_LEN ? BR_PH[ph.i][0] : '다 피었습니다', cx, cy - R * 0.05);
+    g.fillStyle = muted; g.font = '500 ' + Math.round(R * 0.13) + 'px ' + serif;
+    if (t < BR_LEN) g.fillText(Math.ceil(ph.left) + '초', cx, cy + R * 0.24);
+
+    /* 매화 가지 */
+    var bx = W * 0.06, bw = W * 0.88, by = H * 0.68, bh = H * 0.29;
+    function P(p) { return [bx + p[0] * bw, by + p[1] * bh]; }
+    g.strokeStyle = ink;
+    BR_BRANCH.forEach(function (line, li) {
+      var w0 = li ? 4 : 9, w1 = li ? 1.2 : 2;
+      for (var s = 0; s < line.length - 1; s++) {
+        var A = P(line[s]), B = P(line[s + 1]), f0 = s / (line.length - 1), f1 = (s + 1) / (line.length - 1);
+        var mx = (A[0] + B[0]) / 2 + (B[1] - A[1]) * 0.12, my = (A[1] + B[1]) / 2 - (B[0] - A[0]) * 0.12;
+        g.globalAlpha = 0.85;
+        g.lineWidth = w0 + (w1 - w0) * (f0 + f1) / 2;
+        g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx, my, B[0], B[1]); g.stroke();
+      }
+    });
+    /* 꽃: i번째 숨을 다 내쉬면 i번째 꽃이 핀다 */
+    for (var i = 0; i < BR_FLOWERS.length; i++) {
+      var open = Math.max(0, Math.min(1, (t - (i * BR_CYC + 9)) / 1.2));
+      var c = P(BR_FLOWERS[i]), fr = Math.min(9, W * 0.018) + 1;
+      if (open <= 0) {                                          // 아직은 꽃봉오리
+        g.globalAlpha = 0.55; g.fillStyle = seal;
+        g.beginPath(); g.arc(c[0], c[1], fr * 0.28, 0, Math.PI * 2); g.fill();
+        continue;
+      }
+      var e = still ? 1 : 1 - Math.pow(1 - open, 3), rot = i * 1.3;
+      g.fillStyle = seal;
+      for (var pk = 0; pk < 5; pk++) {
+        var an = rot + pk * Math.PI * 2 / 5;
+        g.globalAlpha = 0.78;
+        g.beginPath(); g.arc(c[0] + Math.cos(an) * fr * 0.55 * e, c[1] + Math.sin(an) * fr * 0.55 * e, fr * 0.5 * e, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1; g.fillStyle = '#f2c94c';
+      g.beginPath(); g.arc(c[0], c[1], fr * 0.2 * e, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+    breath.raf = requestAnimationFrame(breathDraw);
+  }
+  window.addEventListener('resize', function () { if (!$('breathOverlay').hidden) breathSize(); });
   $('btnBreath').onclick = startBreath;
   $('btnBreathTop').onclick = startBreath;
   $('btnBreathStop').onclick = stopBreath;
 
-  /* ================= 승급 인트로 음악 =================
+  /* ================= 계급별 배경음악 =================
      외부 음원 없이 Web Audio로 즉석 합성한다(오프라인 동작).
-     신분이 오를수록 편성이 커진다.
-       천민: 가야금풍 뜯는 소리 한 줄
-       평민: + 북 장단
-       중인: + 종소리, 화음
-       양반: + 현악 패드, 금관, 상승 효과음
-       관료: + 팀파니 롤, 금관 팡파르, 심벌
-       왕가: + 징, 옥타브 금관, 전체 합주
-     선율은 5음 음계(궁·상·각·치·우) 위에서 계급마다 따로 지었다. */
+     계급마다 16마디 곡(A B A C)을 지어 끝없이 되풀이한다.
+     모든 곡이 같은 틀이다: 실로폰이 8분음표로 통통 튀는 선율 + 1·3박 '쿵' 2·4박 '짝' 반주.
+     노비 곡은 직접 지었고, 나머지는 노비 곡에서 뽑은 마디 모양을 계급별 씨앗값으로 엮는다.
+     신분이 오를수록 악기가 하나씩 늘어난다.
+       천민: 실로폰과 쿵-짝
+       평민: + 가야금이 아래에서 선율을 따라 뜯음, 장구 채편
+       중인: + 종소리 반짝임
+       양반: + 대금이 선율을 감싸고 현악 화음
+       관료: + 금관이 마디 첫 박을 짚고 심벌
+       왕가: + 징, 전체 합주
+     선율은 5음 음계(궁·상·각·치·우) 위에서 움직인다. */
   var PENTA = [0, 2, 4, 7, 9];
-  /* 계급별 [음계 도수, 박] - 마지막 음은 길게 끈다 */
-  var MOTIFS = [
-    [[-1, .5], [0, .5], [2, 1], [1, .5], [-1, 1.5]],                                         // 노비
-    [[0, .5], [1, .5], [2, .5], [4, 1.5]],                                                    // 면천
-    [[0, .5], [2, .5], [1, .5], [3, .5], [4, 1.5]],                                           // 상민
-    [[2, .5], [3, .25], [4, .25], [5, .5], [4, .5], [5, 1.5]],                                // 양인
-    [[0, .25], [2, .25], [4, .5], [3, .5], [5, .5], [4, .5], [7, 1.5]],                       // 부농
-    [[4, .5], [3, .5], [4, .5], [5, .5], [7, 1.5]],                                           // 서리
-    [[0, .5], [4, .5], [3, .25], [4, .25], [6, .5], [7, 1.5]],                                // 향리
-    [[2, .25], [3, .25], [4, .5], [5, .25], [6, .25], [7, .5], [9, 1.5]],                     // 역관
-    [[5, .5], [4, .25], [5, .25], [7, .5], [6, .5], [7, .5], [10, 2]],                        // 의원
-    [[0, .75], [2, .25], [4, .5], [5, .5], [7, 2]],                                           // 유생
-    [[4, .5], [5, .5], [7, .75], [6, .25], [7, .5], [9, 2]],                                  // 생원
-    [[2, .5], [4, .5], [5, .5], [7, .5], [9, .5], [7, .5], [10, 2]],                          // 진사
-    [[5, .5], [7, .5], [9, .5], [10, .25], [9, .25], [10, .5], [12, 2]],                      // 현감
-    [[0, .33], [0, .33], [0, .34], [4, 1], [2, .5], [5, 2]],                                  // 군수
-    [[2, .33], [2, .33], [2, .34], [5, 1], [4, .5], [7, 2]],                                  // 부사
-    [[0, .25], [2, .25], [4, .5], [4, .33], [4, .33], [4, .34], [7, 1], [9, 2]],              // 목사
-    [[4, .33], [4, .33], [4, .34], [7, .75], [6, .25], [7, .5], [9, .5], [10, 2.5]],          // 관찰사
-    [[0, .5], [4, .5], [7, .5], [9, .33], [9, .33], [9, .34], [10, 1], [12, 2.5]],            // 판서
-    [[5, .33], [5, .33], [5, .34], [9, 1], [7, .5], [10, .5], [12, .5], [14, 2.5]],           // 정승
-    [[0, .33], [0, .33], [0, .34], [5, 1], [4, .5], [5, .5], [7, .5],
-     [9, .33], [9, .33], [9, .34], [10, 1], [12, 3]]                                          // 임금
-  ];
   /* 계급별 조(으뜸음 반음 이동) - 같은 신분 안에서도 조금씩 올라간다 */
   var KEYS = [-3, 0, -2, 0, 2, -3, -1, 0, 2, -5, -3, -2, 0, -5, -3, -2, 0, 2, 3, -5];
-  var TEMPO = [100, 112, 118, 112, 120, 104];   // 신분별 BPM
 
-  var AU = { ctx: null, master: null, rev: null, bus: null, noise: null, timer: null };
+  var AU = { ctx: null, master: null, rev: null, noise: null };
 
   function audioCtx() {
     if (AU.ctx) return AU.ctx;
@@ -1860,23 +2201,10 @@
       var b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050);
       b.connect(ctx.destination); b.start(0);
     } catch (e) {}
+    if (typeof ensureBgm === 'function') ensureBgm();
   }
   document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
   document.addEventListener('touchend', unlockAudio, { capture: true, passive: true });
-
-  function stopIntro(fade) {
-    clearTimeout(AU.timer);
-    var bus = AU.bus;
-    AU.bus = null;
-    if (!bus || !AU.ctx) return;
-    var t = AU.ctx.currentTime, f = fade || 0.25;
-    try {
-      bus.dry.gain.cancelScheduledValues(t);
-      bus.dry.gain.setValueAtTime(bus.dry.gain.value, t);
-      bus.dry.gain.linearRampToValueAtTime(0, t + f);
-    } catch (e) {}
-    setTimeout(function () { try { bus.dry.disconnect(); bus.wet.disconnect(); } catch (e) {} }, f * 1000 + 100);
-  }
 
   /* --- 악기 --- */
   function out(P, node, send) {
@@ -1942,6 +2270,67 @@
       o.connect(lp); o.start(t); o.stop(end + 0.05);
     }
     lp.connect(g); out(P, g, 0.45);
+  }
+  /* 대금풍 피리: 사인파 + 숨소리, 늦게 들어오는 떨림 */
+  function flute(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), o = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+    var lfo = c.createOscillator(), lg = c.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    o2.type = 'triangle'; o2.frequency.value = f * 2; g2.gain.value = 0.12;
+    lfo.frequency.value = 5.2;
+    lg.gain.setValueAtTime(0, t);
+    lg.gain.linearRampToValueAtTime(f * 0.008, t + Math.min(0.5, dur * 0.6));
+    lfo.connect(lg); lg.connect(o.frequency);
+    var end = t + dur + 0.25;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.07);
+    g.gain.linearRampToValueAtTime(v * 0.85, t + Math.max(0.08, dur));
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    o.connect(g); o2.connect(g2); g2.connect(g); out(P, g, 0.6);
+    o.start(t); o2.start(t); lfo.start(t); o.stop(end); o2.stop(end); lfo.stop(end);
+    noiseHit(P, t, v * 0.25, 'bandpass', Math.min(8000, f * 3), 0.12);
+  }
+  /* 실로폰풍: 짧게 톡 튀고 금방 사라지는 사인파 묶음 */
+  function toy(P, t, f, dur, v) {
+    var c = P.ctx, k = Math.max(1, dur / 0.3), parts = [[1, 1, .35], [2.01, .25, .15], [4, .18, .08]];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], o = c.createOscillator(), g = c.createGain(), len = p[2] * k;
+      o.type = 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * p[1], t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); out(P, g, 0.35); o.start(t); o.stop(t + len + 0.05);
+    }
+  }
+  /* 스피카토 현악: 활을 튕기듯 짧게 끊는 첼로·비올라 */
+  function spic(P, t, f, v) {
+    var c = P.ctx, g = c.createGain(), lp = c.createBiquadFilter(), end = t + 0.16;
+    lp.type = 'lowpass'; lp.Q.value = 1; lp.frequency.value = Math.min(4000, f * 7);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    var det = [-6, 6];
+    for (var i = 0; i < det.length; i++) {
+      var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det[i];
+      o.connect(lp); o.start(t); o.stop(end + 0.02);
+    }
+    lp.connect(g); out(P, g, 0.3);
+  }
+  /* 피아노: 배음이 높을수록 빨리 사라지고, 낮은 음일수록 오래 울린다. dur가 지나면 댐퍼로 끊는다 */
+  function piano(P, t, f, dur, v) {
+    var c = P.ctx, decay = Math.max(0.6, Math.min(3.5, 2.2 * Math.sqrt(262 / f)));
+    var parts = [[1, 1], [2, .45], [3, .2], [4.03, .1]], cut = t + dur + 0.25;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], o = c.createOscillator(), g = c.createGain();
+      var end = Math.min(t + decay / (1 + i * 0.7), cut);
+      o.type = i === 0 ? 'triangle' : 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * p[1], t + 0.003);
+      g.gain.exponentialRampToValueAtTime(v * p[1] * 0.35, t + Math.min(0.18, (end - t) * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, end);
+      o.connect(g); out(P, g, 0.45); o.start(t); o.stop(end + 0.02);
+    }
+    noiseHit(P, t, v * 0.12, 'bandpass', Math.min(7000, f * 4), 0.02);
   }
   /* 현악 패드 */
   function strings(P, t, f, dur, v) {
@@ -2020,108 +2409,753 @@
     s.connect(f); f.connect(g); out(P, g, 0.5); s.start(t); s.stop(t + dur + 0.1);
   }
 
-  /* --- 작곡: 계급 index -> 재생, 길이(초) 반환 --- */
-  function playIntro(i) {
-    if (!S.sound) return 0;
-    var ctx = audioCtx();
-    if (!ctx || !RANKS[i]) return 0;
-    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
-    stopIntro(0.08);
+  /* --- 작곡 --- */
+  /* 신분별 편성. drums는 8분음표마다: d 북, s 장구 채편, k 가벼운 딱 소리 */
+  var BGM_STYLE = [
+    { bpm: 108, drums: ['d', 'k', '', 'k', 'd', 'k', '', 'k'], lv: .22 },
+    { bpm: 112, dbl: 'pluck', drums: ['d', 'k', 's', 'k', 'd', 'k', 's', 'k'], lv: .21 },
+    { bpm: 116, dbl: 'pluck', bells: 2, drums: ['d', 'k', 's', 'k', 'd', 'd', 's', 'k'], lv: .2 },
+    { bpm: 104, dbl: 'flute', pad: true, bells: 1, drums: ['d', '', 'k', '', 'd', '', 's', ''], lv: .2 },
+    { bpm: 112, dbl: 'flute', pad: true, bells: 1, stab: true, drums: ['d', 'k', 's', 'k', 'd', 'd', 's', 'k'], cym: true, lv: .19 },
+    { bpm: 100, dbl: 'flute', pad: true, bells: 2, stab: true, drums: ['d', 'k', 's', 'k', 'd', 'k', 's', 'd'], cym: true, gong: true, lv: .19 }
+  ];
+  /* 한 마디 선율 모양: 8분음표 8칸, 마디 저음에서 5음 도수로 몇 칸 위인지. R은 쉼표 */
+  var SHAPES = [
+    [0, 2, 3, 2, 3, 5, 3, 'R'], [5, 3, 2, 3, 2, 1, 0, 'R'], [0, 1, 2, 3, 4, 3, 2, 1], [3, 2, 3, 5, 3, 2, 0, 'R'],
+    [0, 2, 0, 3, 0, 4, 3, 2], [2, 3, 4, 3, 2, 'R', 2, 3], [5, 4, 3, 4, 5, 6, 5, 3], [0, 0, 2, 2, 3, 3, 2, 'R'],
+    [4, 5, 4, 3, 2, 3, 2, 1], [0, 3, 2, 3, 5, 3, 2, 'R'], [2, 1, 0, 1, 2, 3, 2, 'R'], [3, 3, 5, 3, 2, 2, 0, 'R']
+  ];
+  /* 마침 마디 (으뜸음 기준): 온마침, 반마침 */
+  var CADENCE = [[2, 1, 2, 3, 0, '=', '=', 'R'], [2, 1, 2, '=', 3, '=', '=', 'R']];
+  /* A B A C 각 마디의 저음 (으뜸음에서 5음 도수로 몇 칸) */
+  var PROG = [[0, -1, -2, 0], [-1, 0, -2, -2], [0, -1, -2, 0], [-1, -2, -1, 0]];
+  var SONG_ORDER = [0, 1, 0, 2];
 
-    var dry = ctx.createGain(), wet = ctx.createGain();
-    dry.connect(AU.master); wet.connect(AU.rev);
-    AU.bus = { dry: dry, wet: wet };
-    var P = { ctx: ctx, dry: dry, wet: wet };
-
-    var g = RANKS[i].g, motif = MOTIFS[i], spb = 60 / TEMPO[g];
-    var root = semi(261.63, KEYS[i]);              // 다(C4) 기준
-    var t = ctx.currentTime + 0.06;
-
-    /* 도입부 */
-    if (g === 1) { drum(P, t, 0.9); snare(P, t + spb * 0.5, 0.25); t += spb; }
-    if (g === 2) {
-      for (var a = 0; a < 8; a++) bell(P, t + a * 0.06, hz(root * 2, a), 0.12);
-      drum(P, t + 0.5, 0.8); t += 0.75;
+  /* 직접 지은 곡. 마디마다 8분음표 8칸: 숫자는 5음 도수, '-'는 쉼표, '='는 앞 음을 늘임 */
+  var CUSTOM_SONGS = {
+    /* 노비: 실로폰이 통통 튀는 8분음표 동요풍, 쿵-짝 반주 */
+    0: {
+      key: 0,
+      st: { bpm: 112, drums: ['d', 'k', '', 'k', 'd', 'k', '', 'k'], lv: .22 },
+      ph: [
+        ['0 2 3 2 3 5 3 -', '4 3 2 3 2 1 0 -', '0 2 3 5 4 3 4 5', '3 2 1 2 0 = = -'],
+        ['5 4 5 6 5 4 3 -', '2 3 4 3 2 - 2 3', '4 5 4 3 2 3 2 1', '2 1 2 = 3 = = -'],
+        ['3 2 3 5 3 2 0 -', '1 2 3 2 1 - 1 2', '5 4 3 4 5 6 5 3', '2 1 2 3 0 = = -']
+      ]
     }
-    if (g === 3) {
-      riser(P, t, spb * 2, 0.35);
-      strings(P, t, root / 2, spb * 2, 0.08);
-      t += spb * 2;
+  };
+  /* 면천: 라단조 오케스트라. 첼로·비올라가 16분음표로 쉬지 않고 몰아가고,
+     팀파니가 박을 짚는다. (호른·바이올린 선율, 현악 화음, 콘트라베이스는 꺼 둠)
+     화음: [저음(으뜸음에서 반음 수), 화음 구성음] */
+  var ORCH_CH = { i: [0, [0, 3, 7]], III: [3, [3, 7, 10]], iv: [5, [5, 8, 0]], V: [7, [7, 11, 2]], VI: [8, [8, 0, 3]] };
+  /* 양인: 라흐마니노프 피아노 협주곡 3번 1악장 첫 부분 느낌 (새로 지은 곡).
+     라단조. 오케스트라가 여린 8분음표 맥박과 낮은 지속음을 깔고(도입 2마디),
+     피아노가 두 손 한 옥타브 차이로 좁은 음역을 차례로 오르내리는 소박한 선율을 노래한다.
+     화음: [저음(라에서 반음 수), 구성음] */
+  var RACH_CH = {
+    i: [0, [0, 3, 7]], iv: [-7, [5, 8, 0]], V: [-5, [7, 11, 2]], V7: [-5, [7, 11, 2, 5]], VI: [-2, [10, 0, 3]]
+  };
+  /* 마디마다 [화음, 선율]. 선율은 [시작 박, 길이(박), 라(D4)에서 반음 수] */
+  var RACH_A = [
+    ['i',  [[0, 1, 0], [1, .5, 2], [1.5, .5, 3], [2, 1, 2], [3, 1, 0]]],
+    ['i',  [[0, 1, -1], [1, .5, 0], [1.5, .5, 2], [2, 2, 3]]],
+    ['iv', [[0, 1, 5], [1, .5, 3], [1.5, .5, 2], [2, 1, 3], [3, 1, 7]]],
+    ['V',  [[0, 1, 5], [1, 1, 3], [2, 2, 2]]]
+  ];
+  var RACH = {
+    key: 2, bpm: 126,
+    bars: [['i', []], ['i', []]].concat(RACH_A, [
+      ['i',  [[0, 1, 3], [1, .5, 5], [1.5, .5, 7], [2, 1, 5], [3, 1, 3]]],
+      ['iv', [[0, 1, 2], [1, 1, 3], [2, 2, 5]]],
+      ['VI', [[0, 1, 8], [1, .5, 7], [1.5, .5, 5], [2, 1, 3], [3, 1, 2]]],
+      ['i',  [[0, 4, 0]]]
+    ], RACH_A, [
+      ['i',  [[0, 1, 7], [1, .5, 8], [1.5, .5, 7], [2, 1, 5], [3, 1, 3]]],
+      ['iv', [[0, 1, 2], [1, .5, 3], [1.5, .5, 5], [2, 2, 7]]],
+      ['V7', [[0, 1, 5], [1, .5, 3], [1.5, .5, 2], [2, 1, 0], [3, 1, -1]]],
+      ['i',  [[0, 4, 0]]]
+    ])
+  };
+  var ORCH_SONGS = {
+    1: {
+      key: 2, bpm: 96,
+      prog: [['i', 'VI', 'iv', 'V'], ['VI', 'III', 'iv', 'V'], ['i', 'iv', 'V', 'i']],
+      /* 선율: 마디마다 [시작 박, 길이(박), 으뜸음에서 반음 수] */
+      mel: [
+        [[[0, 2, 7], [2, 1, 5], [3, 1, 3]], [[0, 3, 3], [3, 1, 0]], [[0, 2, -2], [2, 2, -5]], [[0, 3, -3], [3, 1, -1]]],
+        [[[0, 2, 12], [2, 1, 10], [3, 1, 8]], [[0, 3, 7], [3, 1, 10]], [[0, 2, 10], [2, 2, 8]], [[0, 4, 7]]],
+        [[[0, 2, 12], [2, 1, 10], [3, 1, 8]], [[0, 2, 7], [2, 2, 5]], [[0, 2, 4], [2, 2, -1]], [[0, 4, 0]]]
+      ]
     }
-    if (g === 4) {
-      roll(P, t, 1.3, 0.9, 95);
-      riser(P, t + 0.2, 1.1, 0.3);
-      brass(P, t + 0.5, root / 2, 0.8, 0.14);
-      t += 1.3;
-    }
-    if (g === 5) {
-      gong(P, t, 1);
-      strings(P, t, root / 2, 2.2, 0.1);
-      strings(P, t, semi(root, 7) / 2, 2.2, 0.08);
-      roll(P, t + 0.9, 1.4, 1, 85);
-      riser(P, t + 1, 1.3, 0.35);
-      brass(P, t + 1.3, root / 2, 1, 0.12);
-      brass(P, t + 1.3, semi(root, 7) / 2, 1, 0.1);
-      t += 2.3;
-    }
-    /* 첫 박 강타 */
-    if (g >= 3) { drum(P, t, 1, 120); cymbal(P, t, g >= 4 ? 0.35 : 0.2, 1.6); }
-
-    /* 선율 */
-    var start = t, beat = 0;
-    for (var k = 0; k < motif.length; k++) {
-      var deg = motif[k][0], dur = motif[k][1] * spb, last = k === motif.length - 1;
-      var f = hz(root, deg), hold = last ? dur + spb : dur * 0.92;
-      if (g <= 1) pluck(P, t, f, hold, last ? 0.32 : 0.28);
-      else if (g === 2) { pluck(P, t, f, hold, 0.24); bell(P, t, f * 2, 0.07); }
-      else if (g === 3) { brass(P, t, f, hold, 0.13); strings(P, t, f * 2, hold, 0.035); }
-      else if (g === 4) { brass(P, t, f, hold, 0.15); brass(P, t, f / 2, hold, 0.08); }
-      else { brass(P, t, f, hold, 0.15); brass(P, t, f / 2, hold, 0.09); strings(P, t, f * 2, hold, 0.04); }
-      /* 셋잇단 같은 짧은 음에는 작은북을 얹는다 */
-      if (g >= 4 && motif[k][1] < 0.5) snare(P, t, 0.22);
-      t += dur;
-    }
-    var finalT = t - motif[motif.length - 1][1] * spb, end = t + spb;
-
-    /* 장단: 박마다 북, 2·4박 채편 */
-    if (g >= 1) {
-      for (var b = start; b < finalT - 0.01; b += spb) {
-        drum(P, b, g >= 4 ? 0.7 : 0.45, g >= 4 ? 110 : 150);
-        if (beat % 2 === 1) snare(P, b, g >= 4 ? 0.3 : 0.18);
-        beat++;
+  };
+  function parseBars(bars) {
+    return bars.map(function (str) {
+      var tk = str.split(' '), notes = [];
+      for (var k = 0; k < tk.length; k++) {
+        if (tk[k] === '-') continue;
+        if (tk[k] === '=') { if (notes.length) notes[notes.length - 1][1]++; continue; }
+        notes.push([k, 1, Number(tk[k])]);
       }
-    }
-
-    /* 마지막 화음 */
-    var fdur = end - finalT;
-    var chord = [0, 4, 7];                          // 장3화음 (5음 음계 안의 궁·각·치)
-    if (g === 0) {
-      pluck(P, finalT, root / 2, fdur, 0.18);
-    } else if (g === 1) {
-      pluck(P, finalT, root / 2, fdur, 0.2); pluck(P, finalT + 0.03, semi(root, 7) / 2, fdur, 0.16);
-      drum(P, finalT, 0.9);
-    } else if (g === 2) {
-      for (var c2 = 0; c2 < 3; c2++) strings(P, finalT, semi(root, chord[c2]), fdur, 0.05);
-      pluck(P, finalT, root / 2, fdur, 0.2); bell(P, finalT, root * 4, 0.14); drum(P, finalT, 0.9);
-    } else {
-      var lvl = g === 3 ? 0.05 : 0.07;
-      for (var c3 = 0; c3 < 3; c3++) {
-        strings(P, finalT, semi(root, chord[c3]), fdur, lvl);
-        if (g >= 4) brass(P, finalT, semi(root, chord[c3]), fdur * 0.85, 0.08);
-      }
-      strings(P, finalT, root / 2, fdur, lvl);
-      drum(P, finalT, 1, 100); cymbal(P, finalT, g >= 4 ? 0.4 : 0.25, 2.6);
-      if (g >= 4) { drum(P, finalT + spb * 0.5, 0.7, 90); }
-      if (g === 5) {
-        gong(P, finalT, 0.9);
-        for (var r2 = 0; r2 < 6; r2++) bell(P, finalT + r2 * 0.08, hz(root * 2, 5 + r2), 0.1);
-      }
-    }
-
-    var total = end - ctx.currentTime + 1.5;
-    AU.timer = setTimeout(function () { stopIntro(0.6); }, (total + 1) * 1000);
-    return total;
+      return notes;
+    });
   }
+  function seeded(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeSong(i) {
+    if (i === 0) return { render: 'kpop', bar: 1 };   // 노비: 미리 녹음한 비프음 곡
+    if (i === 3) {
+      var rspb = 60 / RACH.bpm;
+      return { rach: RACH, spb: rspb, bar: rspb * 4, root: semi(261.63, RACH.key) };
+    }
+    var os = ORCH_SONGS[i];
+    if (os) {
+      var ospb = 60 / os.bpm;
+      return { orch: os, spb: ospb, bar: ospb * 4, root: semi(261.63, os.key) };
+    }
+    var cs = CUSTOM_SONGS[i], st, spb, ph;
+    if (cs) {
+      st = cs.st; spb = 60 / st.bpm; ph = cs.ph.map(parseBars);
+      return { st: st, spb: spb, bar: spb * 4, root: semi(261.63, cs.key), ph: ph };
+    }
+    var r = RANKS[i], rnd = seeded(i * 7919 + 17), first = 0;
+    st = BGM_STYLE[r.g];
+    while (RANKS[first].g !== r.g) first++;
+    spb = 60 / (st.bpm + (i - first) * 2);          // 같은 신분 안에서도 조금씩 빨라진다
+    ph = [];
+    for (var p = 0; p < 3; p++) {                    // 0:A 1:B(반마침) 2:C(온마침)
+      var prog = PROG[p === 2 ? 3 : p], bars = [];
+      for (var b = 0; b < 4; b++) {
+        var tk;
+        if (b === 3) tk = CADENCE[p === 1 ? 1 : 0];
+        else {
+          var sh = SHAPES[Math.floor(rnd() * SHAPES.length)], base = prog[b] < 0 ? prog[b] + 5 : prog[b];
+          tk = sh.map(function (o) { if (o === 'R') return o; var d = base + o; return d > 8 ? d - 5 : d; });
+        }
+        bars.push(tk.map(function (x) { return x === 'R' ? '-' : String(x); }).join(' '));
+      }
+      ph.push(parseBars(bars));
+    }
+    return { st: st, spb: spb, bar: spb * 4, root: semi(261.63, KEYS[i]), ph: ph };
+  }
+
+  /* 마디 하나를 시각 t에 예약한다. n: 곡 처음부터 센 마디 번호 */
+  function orchBar(song, n, t) {
+    var P = BGM.P, os = song.orch, pos = Math.floor(n / 4) % 4, b = n % 4, ph = SONG_ORDER[pos];
+    var spb = song.spb, root = song.root, ch = ORCH_CH[os.prog[ph][b]], r = ch[0], k;
+    var norm = function (x) { return ((x % 12) + 12) % 12; };
+    /* 첼로·비올라 16분음표 오스티나토: 근음-5도-옥타브-5도, 박마다 첫 음에 힘 */
+    var pat = [0, 7, 12, 7];
+    for (k = 0; k < 16; k++) spic(P, t + k * spb / 4, semi(root / 2, r + pat[k % 4]), k % 4 === 0 ? 0.09 : 0.055);
+    /* 콘트라베이스는 뺐다. 되살리려면 os.bass를 true로 */
+    if (os.bass) {
+      strings(P, t, semi(root / 4, r), song.bar - 0.1, 0.05);
+      strings(P, t, semi(root / 2, r), song.bar - 0.1, 0.025);
+    }
+    /* 현악 화음은 뺐다. 되살리려면 os.pad를 true로 */
+    if (os.pad) for (k = 0; k < 3; k++) strings(P, t, semi(root, norm(ch[1][k])), song.bar - 0.15, 0.013);
+    /* 선율(호른·바이올린)은 뺐다. 되살리려면 os.melody를 true로 */
+    if (os.melody) {
+      var mel = os.mel[ph][b];
+      for (k = 0; k < mel.length; k++) {
+        var m = mel[k], tt = t + m[0] * spb, d = m[1] * spb, f = semi(root, m[2]);
+        brass(P, tt, f, d * 0.95, 0.05);
+        strings(P, tt, f * 2, d * 0.95, 0.03);
+      }
+    }
+    /* 팀파니: 1·3박, 프레이즈 끝 마디 마지막 박은 롤 */
+    drum(P, t, 0.55, 90);
+    drum(P, t + spb * 2, 0.35, 90);
+    if (b === 3) roll(P, t + spb * 3, spb * 0.95, 0.45, 90);
+    if (n % 16 === 0) cymbal(P, t, 0.1, 2.6);
+  }
+
+  function rachBar(song, n, t) {
+    var P = BGM.P, R = song.rach, idx = n % R.bars.length, bar = R.bars[idx];
+    var spb = song.spb, e8 = spb / 2, root = song.root, k;
+    var ch = RACH_CH[bar[0]], bass = ch[0], tones = ch[1], mel = bar[1];
+    var norm = function (x) { return ((x % 12) + 12) % 12; };
+    /* 바순·첼로의 낮은 지속음 */
+    strings(P, t, semi(root / 4, bass), song.bar - 0.1, 0.03);
+    strings(P, t, semi(root / 2, bass), song.bar - 0.1, 0.015);
+    /* 비올라·호른의 여린 8분음표 맥박: 근음과 5도를 번갈아 */
+    for (k = 0; k < 8; k++) spic(P, t + k * e8, semi(root / 2, k % 2 ? bass + 7 : bass + 12), k % 2 ? 0.02 : 0.028);
+    /* 팀파니: 두 마디마다 아주 여리게 */
+    if (idx % 2 === 0) drum(P, t, 0.18, 75);
+    /* 도입 두 마디: 호른이 여리게 화음을 깐다 */
+    if (idx < 2) for (k = 0; k < 3; k++) brass(P, t, semi(root / 2, norm(tones[k]) + 12), song.bar - 0.2, 0.02);
+    /* 피아노: 두 손이 한 옥타브 차이로 같은 선율 */
+    for (k = 0; k < mel.length; k++) {
+      var m = mel[k], tt = t + m[0] * spb, d = m[1] * spb, f = semi(root, m[2]);
+      piano(P, tt, f, d, 0.1);
+      piano(P, tt, f / 2, d, 0.08);
+    }
+  }
+
+  /* === 노비: 잔잔하고 귀여운 K팝 ===
+     음을 그때그때 내지 않고, 곡 한 바퀴를 미리 음원(스테레오)으로 녹음해 두고 반복 재생한다.
+     녹음할 때 믹싱을 같이 한다: 킥에 맞춰 반주가 숨 쉬는 사이드체인, 공간 잔향, 리드 딜레이,
+     따뜻한 포화(새츄레이션), 버스 컴프레서. 그래서 기계음이 아니라 만들어진 음원처럼 들린다.
+     F장조 92bpm. 벌스(I V vi IV ×2) → 후렴(IV V iii vi / IV V vi Vsus). */
+  var KP = {
+    bpm: 92,
+    /* b: 베이스(F2에서 반음 수), ep: 전자피아노 화음(F3에서 반음 수) */
+    ch: {
+      I: { b: 0, ep: [4, 7, 11, 14] }, V: { b: -5, ep: [2, 7, 11, 14] }, vi: { b: -3, ep: [4, 7, 9, 12] },
+      IV: { b: -7, ep: [5, 9, 12, 16] }, iii: { b: -8, ep: [4, 7, 11, 14] }, Vs: { b: -5, ep: [2, 7, 12, 14] }
+    },
+    prog: ['I', 'V', 'vi', 'IV', 'I', 'V', 'vi', 'IV', 'IV', 'V', 'iii', 'vi', 'IV', 'V', 'vi', 'Vs'],
+    /* 선율: 마디마다 [16분음표 칸, 길이(칸), F4에서 반음 수] */
+    mel: [
+      [[0, 2, 7], [2, 2, 9], [4, 2, 7], [6, 4, 4], [12, 2, 2], [14, 2, 4]],
+      [[0, 4, 2], [6, 2, 4], [8, 6, 2]],
+      [[0, 2, 9], [2, 2, 7], [4, 2, 9], [6, 2, 12], [8, 4, 9], [12, 2, 7], [14, 2, 4]],
+      [[0, 6, 5], [8, 2, 4], [10, 2, 5], [12, 4, 7]],
+      [[0, 2, 7], [2, 2, 9], [4, 2, 7], [6, 4, 4], [12, 2, 7], [14, 2, 9]],
+      [[0, 4, 11], [6, 2, 9], [8, 6, 7]],
+      [[0, 2, 9], [2, 2, 12], [4, 2, 9], [6, 2, 7], [8, 2, 4], [10, 2, 2], [12, 4, 4]],
+      [[0, 8, 5], [12, 2, 7], [14, 2, 9]],
+      [[0, 3, 12], [3, 3, 12], [6, 2, 9], [8, 2, 7], [10, 2, 9], [12, 4, 12]],
+      [[0, 3, 14], [3, 3, 12], [6, 2, 11], [8, 4, 7], [14, 2, 7]],
+      [[0, 3, 11], [3, 3, 12], [6, 2, 11], [8, 2, 7], [10, 2, 4], [12, 4, 7]],
+      [[0, 6, 9], [8, 2, 7], [10, 2, 9], [12, 2, 12], [14, 2, 14]],
+      [[0, 3, 16], [3, 3, 14], [6, 2, 12], [8, 2, 9], [10, 2, 12], [12, 4, 14]],
+      [[0, 3, 14], [3, 3, 12], [6, 2, 11], [8, 4, 12], [14, 2, 9]],
+      [[0, 4, 9], [4, 2, 7], [6, 2, 4], [8, 4, 5], [12, 4, 4]],
+      [[0, 6, 7], [8, 2, 4], [10, 2, 2], [12, 4, 4]]
+    ]
+  };
+  /* 전자피아노(로즈풍): FM 합성. 치는 순간 밝았다가 둥글게 가라앉는다 */
+  function kpEp(P, t, f, dur, v) {
+    var c = P.ctx, o = c.createOscillator(), m = c.createOscillator(), mg = c.createGain(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = f; m.type = 'sine'; m.frequency.value = f;
+    mg.gain.setValueAtTime(f * 1.4, t); mg.gain.exponentialRampToValueAtTime(f * 0.12, t + 0.7);
+    m.connect(mg); mg.connect(o.frequency);
+    var end = t + dur + 0.3;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(v * 0.45, t + Math.min(dur, 0.9) + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    o.connect(g); out(P, g, 0.35);
+    var tn = c.createOscillator(), tg = c.createGain();         // 쇳소리 '틱'
+    tn.type = 'sine'; tn.frequency.value = f * 7.1;
+    tg.gain.setValueAtTime(v * 0.08, t); tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    tn.connect(tg); out(P, tg, 0.2);
+    o.start(t); m.start(t); tn.start(t); o.stop(end); m.stop(end); tn.stop(t + 0.08);
+  }
+  /* 글로켄슈필(오르골풍) 리드 */
+  function kpGlock(P, t, f, dur, v) {
+    var c = P.ctx, k = Math.max(0.7, Math.min(1.6, dur / 0.33)), parts = [[1, 1, .9], [2.0, .16, .32], [3.01, .08, .16], [5.2, .03, .08]];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], o = c.createOscillator(), g = c.createGain(), len = p[2] * k;
+      o.type = 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * p[1], t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); out(P, g, 0.5); o.start(t); o.stop(t + len + 0.02);
+    }
+  }
+  /* 허밍 목소리('우'): 톱니파를 두 포먼트 필터에 통과시키고 살짝 떨어 준다 */
+  function kpVox(P, t, f, dur, v) {
+    var c = P.ctx, o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(f * 0.97, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06);
+    lfo.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.01, t + Math.max(0.15, dur));
+    lfo.connect(lg); lg.connect(o.frequency);
+    var fm = [[350, 7, 1], [900, 9, .45], [2500, 10, .12]];
+    for (var i = 0; i < fm.length; i++) {
+      var bp = c.createBiquadFilter(), bg = c.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = fm[i][0]; bp.Q.value = fm[i][1]; bg.gain.value = fm[i][2];
+      o.connect(bp); bp.connect(bg); bg.connect(g);
+    }
+    var end = t + dur + 0.18;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.05);
+    g.gain.setValueAtTime(v, t + Math.max(0.06, dur - 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    out(P, g, 0.6);
+    o.start(t); lfo.start(t); o.stop(end); lfo.stop(end);
+  }
+  /* 패드: 어긋난 톱니파 셋, 필터로 부드럽게 */
+  function kpPad(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), lp = c.createBiquadFilter(), end = t + dur + 0.5;
+    lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = 0.3;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.4);
+    g.gain.setValueAtTime(v, t + dur);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    [-14, 0, 13].forEach(function (d) {
+      var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = d;
+      o.connect(lp); o.start(t); o.stop(end + 0.02);
+    });
+    lp.connect(g); out(P, g, 0.7);
+  }
+  /* 베이스: 둥근 사인 + 작은 배음 (휴대폰 스피커에서도 들리도록) */
+  function kpBass(P, t, f, dur, v) {
+    var c = P.ctx, g = c.createGain(), o = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain(), lp = c.createBiquadFilter();
+    o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2; g2.gain.value = 0.35;
+    lp.type = 'lowpass'; lp.frequency.value = 700;
+    var end = t + dur + 0.06;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(v * 0.6, t + 0.25);
+    g.gain.setValueAtTime(v * 0.6, t + Math.max(0.26, dur - 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    o.connect(g); o2.connect(g2); g2.connect(lp); lp.connect(g); out(P, g, 0);
+    o.start(t); o2.start(t); o.stop(end); o2.stop(end);
+  }
+  function kpKick(P, t, v) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+    o.connect(g); out(P, g, 0); o.start(t); o.stop(t + 0.4);
+    noiseHit(P, t, v * 0.12, 'highpass', 3000, 0.012);
+  }
+  /* 핑거스냅 + 손뼉 (짧게 세 번 겹쳐 친다) */
+  function kpSnap(P, t, v) {
+    noiseHit(P, t, v, 'bandpass', 2600, 0.07);
+    noiseHit(P, t + 0.011, v * 0.7, 'bandpass', 1500, 0.09);
+    noiseHit(P, t + 0.022, v * 0.55, 'bandpass', 1200, 0.16);
+  }
+  /* 앞의 bar16 칸 위치를 그루브 있게: 짝수 아닌 16분음표를 살짝 늦춘다 */
+  function kpStep(t, s16, k) { return t + k * s16 + (k % 2 ? s16 * 0.14 : 0); }
+  /* 킥에 맞춰 반주 버스 음량을 잠깐 눌렀다 놓는다 */
+  function duck(gs, t) {
+    gs.forEach(function (g) { g.gain.setValueAtTime(0.45, t); g.gain.setTargetAtTime(1, t + 0.02, 0.09); });
+  }
+
+  /* 곡 한 바퀴를 녹음한다. done(AudioBuffer) */
+  function renderKpop(sr, done) {
+    var spb = 60 / KP.bpm, bar = spb * 4, s16 = spb / 4, bars = KP.prog.length, loop = bar * bars, tail = 3;
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OC) { done(null); return; }
+    var len = Math.ceil((loop + tail) * sr), oc;
+    try { oc = new OC(2, len, sr); } catch (e) { done(null); return; }
+
+    /* 마스터: 포화 → 고역 정리 → 버스 컴프레서 */
+    var sum = oc.createGain(), sat = oc.createWaveShaper(), lp = oc.createBiquadFilter(), comp = oc.createDynamicsCompressor();
+    var curve = new Float32Array(1024);
+    for (var i = 0; i < 1024; i++) { var x = i / 511.5 - 1; curve[i] = Math.tanh(x * 1.6) / Math.tanh(1.6); }
+    sat.curve = curve; try { sat.oversample = '2x'; } catch (e) {}
+    lp.type = 'lowpass'; lp.frequency.value = 15000;
+    comp.threshold.value = -20; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2; comp.knee.value = 10;
+    sum.gain.value = 0.8;
+    sum.connect(sat); sat.connect(lp); lp.connect(comp); comp.connect(oc.destination);
+
+    /* 공간 잔향 (좌우가 조금씩 다르게) */
+    var rl = Math.floor(sr * 1.9), ir = oc.createBuffer(2, rl, sr);
+    for (var cc = 0; cc < 2; cc++) {
+      var d = ir.getChannelData(cc);
+      for (var j = 0; j < rl; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / rl, 3.2) * (j < sr * 0.012 ? j / (sr * 0.012) : 1);
+    }
+    var conv = oc.createConvolver(); conv.buffer = ir;
+    var rvRet = oc.createGain(); rvRet.gain.value = 0.28;
+    var rvIn = oc.createGain(); rvIn.gain.value = 1;
+    var hp = oc.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+    rvIn.connect(hp); hp.connect(conv); conv.connect(rvRet); rvRet.connect(sum);
+
+    /* 리드용 딜레이: 점8분음표, 오른쪽으로 */
+    var dl = oc.createDelay(1), fb = oc.createGain(), dRet = oc.createGain(), dlp = oc.createBiquadFilter();
+    dl.delayTime.value = spb * 0.75; fb.gain.value = 0.28; dRet.gain.value = 0.22;
+    dlp.type = 'lowpass'; dlp.frequency.value = 3500;
+    dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(dRet);
+
+    function pan(node, p) {
+      if (!oc.createStereoPanner) { node.connect(sum); return; }
+      var sp = oc.createStereoPanner(); sp.pan.value = p; node.connect(sp); sp.connect(sum);
+    }
+    function bus(gain, p, delaySend) {
+      var g = oc.createGain(); g.gain.value = gain;
+      var sc = oc.createGain();             // 사이드체인용
+      g.connect(sc); pan(sc, p);
+      if (delaySend) { var ds = oc.createGain(); ds.gain.value = delaySend; g.connect(ds); ds.connect(dl); }
+      return { P: { ctx: oc, dry: g, wet: rvIn }, sc: sc };
+    }
+    var drums = bus(1, 0), bass = bus(1, 0), keys = bus(1, -0.22), pad = bus(1, 0.05),
+        arp = bus(1, 0.38), lead = bus(1, 0.06, 0.6), vox = bus(1, -0.08, 0.3);
+    pan(dRet, 0.45);
+    var ducked = [bass.sc, keys.sc, pad.sc, arp.sc];
+
+    var F2 = 87.307, F3 = F2 * 2, F4 = F2 * 4;
+    for (var b = 0; b < bars; b++) {
+      var t = b * bar, ch = KP.ch[KP.prog[b]], chorus = b >= 8, k, st;
+      /* 드럼 */
+      var kicks = chorus ? [0, 6, 10] : [0, 7, 10];
+      if (b === 15) kicks = [0, 6];
+      if (b === 0) kicks = [0, 10];
+      for (k = 0; k < kicks.length; k++) {
+        st = kpStep(t, s16, kicks[k]);
+        kpKick(drums.P, st, chorus ? 0.55 : 0.45);
+        duck(ducked, st);
+      }
+      kpSnap(drums.P, kpStep(t, s16, 4), chorus ? 0.16 : 0.12);
+      kpSnap(drums.P, kpStep(t, s16, 12), chorus ? 0.16 : 0.12);
+      for (k = 0; k < 16; k++) {
+        if (!chorus && k % 2) { noiseHit(drums.P, kpStep(t, s16, k), 0.012, 'bandpass', 7000, 0.05); continue; }
+        var hv = k % 4 === 0 ? 0.03 : (k % 2 ? 0.014 : 0.022);
+        if (chorus && k === 14) noiseHit(drums.P, kpStep(t, s16, k), 0.022, 'highpass', 7500, 0.22);
+        else noiseHit(drums.P, kpStep(t, s16, k), hv, 'highpass', 8500, 0.035);
+      }
+      if (b === 7) {                                   /* 후렴으로 넘어가는 작은 필인 */
+        riser(drums.P, t + spb * 2, spb * 2, 0.025);
+        [13, 14, 15].forEach(function (s, q) { kpSnap(drums.P, kpStep(t, s16, s), 0.05 + q * 0.03); });
+      }
+      if (b === 8) cymbal(drums.P, t, 0.035, 1.8);
+
+      /* 베이스 */
+      var bp = chorus ? [[0, 3], [3, 3], [6, 2], [8, 4], [12, 2], [14, 2]] : [[0, 5], [6, 2], [10, 5]];
+      for (k = 0; k < bp.length; k++) {
+        var oct = chorus && k === bp.length - 1 ? 12 : 0;
+        kpBass(bass.P, kpStep(t, s16, bp[k][0]), semi(F2, ch.b + oct), bp[k][1] * s16 * 0.9, 0.32);
+      }
+      /* 전자피아노 */
+      var er = chorus ? [[0, 3], [3, 3], [6, 4], [10, 2], [12, 4]] : [[0, 5], [6, 3], [10, 5]];
+      for (k = 0; k < er.length; k++) {
+        for (var q = 0; q < ch.ep.length; q++) {
+          kpEp(keys.P, kpStep(t, s16, er[k][0]) + q * 0.004, semi(F3, ch.ep[q]), er[k][1] * s16 * 0.95, k === 0 ? 0.05 : 0.038);
+        }
+      }
+      /* 패드: 후렴, 그리고 두 번째 벌스에 여리게 */
+      if (chorus || b >= 4) {
+        for (q = 0; q < 3; q++) kpPad(pad.P, t, semi(F3, ch.ep[q]), bar - 0.1, chorus ? 0.016 : 0.009);
+      }
+      /* 반짝이는 아르페지오: 후렴만, 8분음표 */
+      if (chorus) {
+        var ap = [0, 1, 2, 3, 2, 3, 1, 2];
+        for (k = 0; k < 8; k++) kpGlock(arp.P, kpStep(t, s16, k * 2), semi(F4, ch.ep[ap[k]]), s16 * 2, 0.022);
+      }
+      /* 선율: 글로켄슈필(한 옥타브 위) + 후렴엔 허밍 목소리 */
+      var mel = KP.mel[b];
+      for (k = 0; k < mel.length; k++) {
+        var m = mel[k], mt = kpStep(t, s16, m[0]), md = m[1] * s16, mf = semi(F4, m[2]);
+        kpGlock(lead.P, mt, mf * 2, md, chorus ? 0.075 : 0.07);
+        kpEp(lead.P, mt, mf, md * 0.9, 0.035);
+        if (chorus) kpVox(vox.P, mt, mf, md * 0.92, 0.05);
+      }
+    }
+
+    var finish = function (buf) {
+      if (!buf) { done(null); return; }
+      /* 끝에 남은 잔향 꼬리를 앞머리에 겹쳐 이음매 없이 반복되게 한다 */
+      var L = Math.floor(loop * sr), T = buf.length - L, out2 = (AU.ctx || oc).createBuffer(2, L, sr), sq = 0, pk = 0;
+      for (var c2 = 0; c2 < 2; c2++) {
+        var src = buf.getChannelData(c2), dst = out2.getChannelData(c2);
+        dst.set(src.subarray(0, L));
+        for (var z = 0; z < T && z < L; z++) dst[z] += src[L + z];
+        for (z = 0; z < L; z++) { sq += dst[z] * dst[z]; if (Math.abs(dst[z]) > pk) pk = Math.abs(dst[z]); }
+      }
+      /* 음량을 일정하게 맞춘다 (평균 약 -26dB, 꼭대기는 넘지 않게) */
+      var rms = Math.sqrt(sq / (2 * L)), gain = rms > 0 ? Math.min(0.05 / rms, 0.95 / pk) : 1;
+      for (c2 = 0; c2 < 2; c2++) { var dd = out2.getChannelData(c2); for (z = 0; z < L; z++) dd[z] *= gain; }
+      done(out2);
+    };
+    try {
+      var pr = oc.startRendering();
+      if (pr && pr.then) pr.then(finish, function () { done(null); });
+      else oc.oncomplete = function (e) { finish(e.renderedBuffer); };
+    } catch (e) { done(null); }
+  }
+  /* === 노비: 귀여운 비프음(8비트 게임기) 곡 ===
+     옛 게임기처럼 네모파(펄스파) 두 줄, 세모파 베이스, 잡음 드럼 네 채널만 쓴다.
+     선율·화음은 귀여운 동요풍으로 따로 지었다 (CHIP).
+     한 바퀴를 미리 녹음해 두고 반복한다 (renderKpop과 같은 방식). */
+  /* 노비 비프음 곡 악보: 다장조 128bpm, A A' B A'' 16마디 동요풍.
+     '솔솔 미도 레미 솔미'처럼 같은 음을 두 번 콩콩 찍고, 3도·5도로 뛰고, 쉼표로 숨을 끊어 통통 튄다.
+     b: 베이스(C2에서 반음 수), t: 화음(C4에서 반음 수) */
+  var CHIP = {
+    bpm: 128,
+    ch: {
+      I: { b: 0, t: [0, 4, 7, 12] }, vi: { b: -3, t: [-3, 0, 4, 9] }, IV: { b: 5, t: [5, 9, 12, 17] },
+      V: { b: 7, t: [7, 11, 14, 19] }, V7: { b: 7, t: [7, 11, 14, 17] }
+    },
+    prog: ['I', 'vi', 'IV', 'V', 'I', 'vi', 'IV', 'V', 'IV', 'V', 'I', 'vi', 'IV', 'V7', 'I', 'I'],
+    /* 선율: [16분음표 칸, 길이(칸), C5에서 반음 수] */
+    mel: [
+      [[0, 1, 7], [2, 1, 7], [4, 2, 4], [6, 2, 0], [8, 1, 2], [10, 1, 4], [12, 2, 7], [14, 1, 4]],
+      [[0, 2, 9], [2, 1, 7], [4, 2, 4], [8, 1, 9], [10, 1, 12], [12, 3, 9]],
+      [[0, 1, 5], [2, 1, 5], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 2, 5], [14, 1, 4]],
+      [[0, 2, 2], [2, 2, 4], [4, 2, 2], [6, 2, -1], [8, 4, -5], [14, 1, -1]],
+      [[0, 1, 7], [2, 1, 7], [4, 2, 4], [6, 2, 0], [8, 1, 2], [10, 1, 4], [12, 1, 7], [13, 1, 9], [14, 2, 12]],
+      [[0, 2, 12], [2, 1, 11], [3, 1, 12], [4, 2, 9], [8, 1, 4], [10, 1, 7], [12, 3, 9]],
+      [[0, 1, 9], [2, 1, 9], [4, 1, 5], [6, 1, 9], [8, 2, 12], [10, 2, 14], [12, 3, 12]],
+      [[0, 1, 14], [2, 1, 11], [4, 1, 7], [6, 1, 11], [8, 5, 14]],
+      [[0, 1, 17], [1, 1, 16], [2, 2, 17], [4, 2, 12], [6, 2, 9], [8, 1, 17], [9, 1, 16], [10, 2, 17], [12, 3, 12]],
+      [[0, 1, 14], [1, 1, 12], [2, 2, 14], [4, 2, 11], [6, 2, 7], [8, 1, 14], [9, 1, 12], [10, 2, 14], [12, 3, 19]],
+      [[0, 2, 16], [2, 2, 12], [4, 2, 7], [6, 2, 12], [8, 2, 16], [10, 2, 19], [12, 3, 16]],
+      [[0, 2, 16], [2, 2, 12], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 3, 4]],
+      [[0, 1, 5], [2, 1, 5], [4, 2, 9], [6, 2, 12], [8, 1, 9], [10, 1, 7], [12, 2, 5], [14, 1, 4]],
+      [[0, 2, 2], [2, 1, 4], [4, 1, 5], [6, 2, 7], [8, 1, 11], [10, 1, 14], [12, 3, 17]],
+      [[0, 3, 16], [4, 2, 12], [6, 2, 7], [8, 1, 4], [10, 1, 7], [12, 3, 12]],
+      [[0, 1, 12], [2, 1, 7], [4, 1, 4], [6, 1, 0], [8, 1, 4], [10, 1, 7], [12, 2, 12]]
+    ]
+  };
+  var CHIP_WAVES = null;
+  /* 폭(duty)이 다른 펄스파: 12.5%는 가늘고 귀엽게, 25%는 또렷하게, 50%는 둥글게 */
+  function chipWave(c, duty) {
+    if (!CHIP_WAVES || CHIP_WAVES.ctx !== c) CHIP_WAVES = { ctx: c };
+    if (CHIP_WAVES[duty]) return CHIP_WAVES[duty];
+    var n = 40, re = new Float32Array(n), im = new Float32Array(n);
+    for (var k = 1; k < n; k++) {
+      var a = 2 / (k * Math.PI) * Math.sin(k * Math.PI * duty);
+      re[k] = a * Math.cos(k * Math.PI * duty); im[k] = a * Math.sin(k * Math.PI * duty);
+    }
+    return (CHIP_WAVES[duty] = c.createPeriodicWave(re, im));
+  }
+  /* 비프음 하나: 바로 켜지고, 살짝 줄었다가, 짧게 끊긴다. 긴 음엔 늦게 떨림을 준다 */
+  function beep(P, t, f, dur, v, duty, scoop) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain(), end = t + Math.max(0.03, dur);
+    o.setPeriodicWave(chipWave(c, duty || 0.25)); o.frequency.value = f;
+    if (scoop) { o.frequency.setValueAtTime(f * 0.89, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.035); }
+    if (dur > 0.35) {
+      var l = c.createOscillator(), lg = c.createGain();
+      l.frequency.value = 6; lg.gain.setValueAtTime(0, t); lg.gain.setValueAtTime(0, t + 0.18);
+      lg.gain.linearRampToValueAtTime(f * 0.012, t + 0.35);
+      l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(end + 0.03);
+    }
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t + 0.003);
+    g.gain.linearRampToValueAtTime(v * 0.7, t + Math.min(0.09, dur * 0.5));
+    g.gain.setValueAtTime(v * 0.7, end - 0.012);
+    g.gain.linearRampToValueAtTime(0.0001, end);
+    o.connect(g); out(P, g, 0.15); o.start(t); o.stop(end + 0.02);
+  }
+  /* 세모파 베이스 (게임기 베이스는 세모파) */
+  function chipTri(P, t, f, dur, v) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain(), end = t + dur;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.004);
+    g.gain.setValueAtTime(v, end - 0.015); g.gain.linearRampToValueAtTime(0.0001, end);
+    o.connect(g); out(P, g, 0); o.start(t); o.stop(end + 0.02);
+  }
+  /* 잡음 드럼: 킥은 세모파가 뚝 떨어지는 '뿅', 스네어는 '칙', 하이햇은 '츠' */
+  function chipKick(P, t, v) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.09);
+    g.gain.setValueAtTime(v, t); g.gain.linearRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g); out(P, g, 0); o.start(t); o.stop(t + 0.14);
+  }
+  function renderChip(sr, done) {
+    var bpm = CHIP.bpm, spb = 60 / bpm, bar = spb * 4, s16 = spb / 4, bars = CHIP.prog.length, loop = bar * bars, tail = 1.5;
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OC) { done(null); return; }
+    var len = Math.ceil((loop + tail) * sr), oc;
+    try { oc = new OC(2, len, sr); } catch (e) { done(null); return; }
+
+    /* 비프음은 날카로우니 고역을 살짝 깎아 조용하고 동글하게 */
+    var sum = oc.createGain(), lp = oc.createBiquadFilter(), comp = oc.createDynamicsCompressor();
+    lp.type = 'lowpass'; lp.frequency.value = 7000; lp.Q.value = 0.3;
+    comp.threshold.value = -18; comp.ratio.value = 2.5; comp.attack.value = 0.005; comp.release.value = 0.15;
+    sum.gain.value = 0.8; sum.connect(lp); lp.connect(comp); comp.connect(oc.destination);
+    var rl = Math.floor(sr * 0.9), ir = oc.createBuffer(2, rl, sr);
+    for (var cc = 0; cc < 2; cc++) { var d = ir.getChannelData(cc); for (var j = 0; j < rl; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / rl, 4); }
+    var conv = oc.createConvolver(); conv.buffer = ir;
+    var rvIn = oc.createGain(), rvRet = oc.createGain(); rvRet.gain.value = 0.2;
+    rvIn.connect(conv); conv.connect(rvRet); rvRet.connect(sum);
+    function chan(p) {
+      var g = oc.createGain();
+      if (oc.createStereoPanner) { var sp = oc.createStereoPanner(); sp.pan.value = p; g.connect(sp); sp.connect(sum); }
+      else g.connect(sum);
+      return { ctx: oc, dry: g, wet: rvIn };
+    }
+    var lead = chan(0.1), echo = chan(-0.35), harm = chan(0.3), bass = chan(0), drums = chan(0);
+
+    var C2 = 65.406, C4 = C2 * 4, C5 = C2 * 8;
+    for (var b = 0; b < bars; b++) {
+      var t = b * bar, ch = CHIP.ch[CHIP.prog[b]], sec = b < 8 ? 'A' : (b < 12 ? 'B' : 'A'), k;
+      /* 베이스: 쿵-짝 동요 반주처럼 근음, 5도, 옥타브, 5도를 4분음표로 콩콩 */
+      [0, 7, 12, 7].forEach(function (iv, q) { chipTri(bass, t + q * spb, semi(C2, ch.b + iv + 12), spb * 0.45, 0.36); });
+      /* 화음: A는 엇박에 '뿅뿅', B는 빠르게 반짝이는 아르페지오 */
+      if (sec === 'B') {
+        for (k = 0; k < 16; k++) beep(harm, t + k * s16, semi(C4, ch.t[[0, 1, 2, 3, 2, 1][k % 6]] + 12), s16 * 0.6, 0.03, 0.125);
+      } else {
+        [2, 6, 10, 14].forEach(function (st) {
+          for (var q = 1; q < 4; q++) beep(harm, t + st * s16, semi(C4, ch.t[q]), s16 * 0.7, 0.026, 0.5);
+        });
+      }
+      /* 선율: 짧게 톡톡 끊어 치고, 두 칸 이상인 음은 아래에서 살짝 끌어올리는 꾸밈음 */
+      var mel = CHIP.mel[b];
+      for (k = 0; k < mel.length; k++) {
+        var m = mel[k], mt = t + m[0] * s16, md = (m[1] === 1 ? 0.55 : 0.85) * m[1] * s16, mf = semi(C5, m[2]);
+        beep(lead, mt, mf, md, 0.085, 0.25, m[1] >= 2);
+        beep(echo, mt + s16 * 3, mf, md, 0.028, 0.125);
+      }
+      /* 반짝 효과음: 각 단락 첫 박에 높은 '띵' */
+      if (b % 4 === 0) beep(echo, t, semi(C5, ch.t[0] + 24 - 12), 0.12, 0.04, 0.5);
+      /* 드럼: 쿵-칙, 하이햇은 8분음표 (B는 16분음표로 신나게) */
+      chipKick(drums, t, 0.4); chipKick(drums, t + 8 * s16, 0.32);
+      [4, 12].forEach(function (st) { noiseHit(drums, t + st * s16, 0.09, 'bandpass', 3400, 0.06); });
+      for (k = 0; k < 16; k += sec === 'B' ? 1 : 2) noiseHit(drums, t + k * s16, k % 4 === 0 ? 0.032 : 0.018, 'highpass', 9000, 0.02);
+      if (b === 7 || b === 15) [13, 14, 15].forEach(function (st, q) { noiseHit(drums, t + st * s16, 0.05 + q * 0.02, 'bandpass', 2800, 0.05); });
+    }
+
+    var finish = function (buf) {
+      if (!buf) { done(null); return; }
+      var L = Math.floor(loop * sr), T = buf.length - L, out2 = (AU.ctx || oc).createBuffer(2, L, sr), sq = 0, pk = 0;
+      for (var c2 = 0; c2 < 2; c2++) {
+        var src = buf.getChannelData(c2), dst = out2.getChannelData(c2);
+        dst.set(src.subarray(0, L));
+        for (var z = 0; z < T && z < L; z++) dst[z] += src[L + z];
+        for (z = 0; z < L; z++) { sq += dst[z] * dst[z]; if (Math.abs(dst[z]) > pk) pk = Math.abs(dst[z]); }
+      }
+      var rms = Math.sqrt(sq / (2 * L)), gain = rms > 0 ? Math.min(0.05 / rms, 0.95 / pk) : 1;
+      for (c2 = 0; c2 < 2; c2++) { var dd = out2.getChannelData(c2); for (z = 0; z < L; z++) dd[z] *= gain; }
+      done(out2);
+    };
+    try {
+      var pr = oc.startRendering();
+      if (pr && pr.then) pr.then(finish, function () { done(null); });
+      else oc.oncomplete = function (e) { finish(e.renderedBuffer); };
+    } catch (e) { done(null); }
+  }
+  /* 녹음은 한 번만 하고 재사용 */
+  var KP_BUF = { buf: null, busy: false, wait: [] };
+  function kpopBuffer(cb) {
+    if (KP_BUF.buf) { cb(KP_BUF.buf); return; }
+    KP_BUF.wait.push(cb);
+    if (KP_BUF.busy) return;
+    KP_BUF.busy = true;
+    renderChip(AU.ctx.sampleRate, function (buf) {   // 비프음 곡 (K팝 곡은 renderKpop)
+      KP_BUF.busy = false; KP_BUF.buf = buf;
+      var w = KP_BUF.wait; KP_BUF.wait = [];
+      w.forEach(function (f) { f(buf); });
+    });
+  }
+
+  function bgmBar(song, n, t) {
+    if (song.rach) { rachBar(song, n, t); return; }
+    if (song.orch) { orchBar(song, n, t); return; }
+    var st = song.st, P = BGM.P, pos = Math.floor(n / 4) % 4, b = n % 4;
+    var notes = song.ph[SONG_ORDER[pos]][b], spb = song.spb, e8 = spb / 2, root = song.root, lv = st.lv;
+    var bd = PROG[pos][b], k;
+
+    /* 1·3박 저음 '쿵', 2·4박 화음 '짝' */
+    for (k = 0; k < 4; k++) {
+      var tb = t + k * spb;
+      if (k % 2 === 0) pluck(P, tb, hz(root / 2, bd + (k === 2 ? 3 : 0)), spb * 0.6, 0.16);
+      else { toy(P, tb, hz(root, bd + 2), 0.15, 0.05); toy(P, tb, hz(root, bd + 3), 0.15, 0.045); }
+    }
+    /* 현악 화음 */
+    if (st.pad) {
+      var ch = [bd, bd + 2, bd + 3];
+      for (k = 0; k < 3; k++) strings(P, t, hz(root, ch[k]), song.bar - 0.2, 0.014);
+    }
+    /* 금관이 첫 박을 짧게 짚는다 */
+    if (st.stab) { brass(P, t, hz(root, bd), 0.14, 0.05); brass(P, t, hz(root, bd + 2), 0.14, 0.04); }
+    /* 종소리: 2면 엇박마다 반짝, 1이면 마디 첫 박에 한 번 */
+    if (st.bells === 2) {
+      var arp = [0, 2, 3, 5];
+      for (k = 0; k < 4; k++) bell(P, t + k * spb + e8, hz(root * 2, bd + arp[k]), 0.02);
+    } else if (st.bells === 1 && b === 0) {
+      bell(P, t, hz(root * 2, bd + 5), 0.035);
+    }
+    /* 선율: 실로폰. 평민·중인은 가야금, 양반 이상은 대금이 아래에서 같이 간다 */
+    for (k = 0; k < notes.length; k++) {
+      var nt = notes[k], tt = t + nt[0] * e8, d = nt[1] * e8, f = hz(root, nt[2]);
+      toy(P, tt, f * 2, d, lv);
+      if (st.dbl === 'pluck') pluck(P, tt, f, d * 0.9, lv * 0.4);
+      else if (st.dbl === 'flute') flute(P, tt, f, d * 0.95, lv * 0.3);
+    }
+    /* 장단 */
+    for (k = 0; k < st.drums.length; k++) {
+      var h = st.drums[k], th = t + k * e8;
+      if (h === 'd') drum(P, th, 0.3, 150);
+      else if (h === 's') snare(P, th, 0.1);
+      else if (h === 'k') noiseHit(P, th, 0.05, 'highpass', 5000, 0.04);
+    }
+    if (st.cym && b === 0 && pos === 0) cymbal(P, t, 0.12, 2.4);
+    if (st.gong && n % 16 === 0) gong(P, t, 0.45);
+  }
+
+  /* --- 재생 제어 ---
+     0.25초마다 앞으로 0.8초 안에 시작할 마디를 미리 예약한다. */
+  var BGM = { rank: -1, song: null, P: null, g: [], next: 0, n: 0, timer: null, src: null };
+  var BGM_GAIN = 3;   // 배경음악 버스 증폭 (악기 음량은 인트로보다 작게 잡혀 있다)
+  function bgmVol() { var v = Number(S.vol); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.6; }
+  function playBgm(i) {
+    if (!S.sound || document.hidden) return;
+    var ctx = audioCtx();
+    if (!ctx || !RANKS[i]) return;
+    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+    if (BGM.rank === i && BGM.song) return;
+    stopBgm(0.8);
+    var t = ctx.currentTime;
+    var dry = ctx.createGain(), wet = ctx.createGain(), gd = ctx.createGain(), gw = ctx.createGain();
+    dry.connect(gd); gd.connect(AU.master);
+    wet.connect(gw); gw.connect(AU.rev);
+    [gd, gw].forEach(function (g) {
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(bgmVol() * BGM_GAIN, t + 1.5);
+    });
+    BGM.rank = i; BGM.song = makeSong(i); BGM.P = { ctx: ctx, dry: dry, wet: wet }; BGM.g = [gd, gw];
+    BGM.next = t + 0.1; BGM.n = 0;
+    if (BGM.song.render) { startRendered(BGM.song); return; }
+    bgmTick();
+    BGM.timer = setInterval(bgmTick, 250);
+  }
+  /* 녹음해 둔 곡을 받아 끝없이 반복 재생한다 (녹음이 끝난 그 시각부터 다시 서서히 키운다) */
+  function startRendered(song) {
+    kpopBuffer(function (buf) {
+      if (!buf || BGM.song !== song || !BGM.P) return;
+      var ctx = AU.ctx, t = ctx.currentTime + 0.05, s = ctx.createBufferSource(), gd = BGM.g[0];
+      s.buffer = buf; s.loop = true;
+      s.connect(BGM.P.dry);                     // 잔향은 이미 녹음에 들어 있다
+      gd.gain.cancelScheduledValues(t);
+      gd.gain.setValueAtTime(0, t);
+      gd.gain.linearRampToValueAtTime(bgmVol() * BGM_GAIN, t + 1.5);
+      s.start(t);
+      BGM.src = s;
+    });
+  }
+  function bgmTick() {
+    var ctx = AU.ctx, song = BGM.song;
+    if (!ctx || !song || song.render) return;
+    /* 화면이 멈췄다 돌아와 예약이 밀렸으면 지금부터 다시 맞춘다 */
+    if (BGM.next < ctx.currentTime) BGM.next = ctx.currentTime + 0.05;
+    while (BGM.next < ctx.currentTime + 0.8) {
+      bgmBar(song, BGM.n, BGM.next);
+      BGM.next += song.bar; BGM.n++;
+    }
+  }
+  function stopBgm(fade) {
+    clearInterval(BGM.timer);
+    var gs = BGM.g, ctx = AU.ctx, f = fade || 0.4, src = BGM.src;
+    BGM.rank = -1; BGM.song = null; BGM.P = null; BGM.g = []; BGM.timer = null; BGM.src = null;
+    if (!ctx || !gs.length) return;
+    var t = ctx.currentTime;
+    if (src) { try { src.stop(t + f + 0.1); } catch (e) {} }
+    gs.forEach(function (g) {
+      try {
+        g.gain.cancelScheduledValues(t);
+        g.gain.setValueAtTime(g.gain.value, t);
+        g.gain.linearRampToValueAtTime(0, t + f);
+      } catch (e) {}
+    });
+    setTimeout(function () { gs.forEach(function (g) { try { g.disconnect(); } catch (e) {} }); }, f * 1000 + 3000);
+  }
+  function setBgmVol() {
+    if (!AU.ctx) return;
+    var t = AU.ctx.currentTime;
+    BGM.g.forEach(function (g) {
+      g.gain.cancelScheduledValues(t);
+      g.gain.setTargetAtTime(bgmVol() * BGM_GAIN, t, 0.08);
+    });
+  }
+  /* 지금 들려야 할 음악: 계급 화면이 떠 있으면 그 계급, 아니면 내 계급 */
+  function ensureBgm() {
+    if (!S.sound || document.hidden || BGM.song) return;
+    playBgm($('promo').hidden ? rankIndex() : promoRank);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopBgm(0.2); else ensureBgm();
+  });
 
   /* --- 승급 화면 --- */
   /* mode: 'new' 승급 / 'launch' 앱 실행 / 'view' 미리 듣기 */
@@ -2134,30 +3168,26 @@
     box.style.setProperty('--rank-c', 'var(--r' + i + 'a)');
     $('promoIc').innerHTML = rankIcon(r, 120, i);
     $('promoIc').className = 'promo-ic' + tierCls(r);
-    var grade = RANK_GROUPS[r.g] + ' · ' + (i + 1) + '품계';
+    var grade = RANK_GROUPS[r.g] + ' ' + (i + 1) + '품계';
     $('promoTitle').textContent =
       mode === 'new' ? '신 분 상 승' :
-      mode === 'launch' && S.startedAt ? '금연 ' + (elapsed() < DAY ? fmtDur(elapsed()) : Math.floor(elapsed() / DAY) + '일째') + ' · ' + grade :
+      mode === 'launch' && S.startedAt ? '금연 ' + (elapsed() < DAY ? fmtDur(elapsed()) : Math.floor(elapsed() / DAY) + '일째') + ', ' + grade :
       grade;
     $('promoName').textContent = r.name;
     $('promoDesc').textContent = r.desc;
     box.hidden = false;
     box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
     playRankFx(i);
-    $('btnPromoPlay').hidden = !S.sound;
     setPending(false);
-    var ctx = S.sound ? audioCtx() : null;
-    if (!ctx) return;
-    if (ctx.state === 'running') { playIntro(i); return; }
+    if (!S.sound) return;
+    playBgm(i);
+    var ctx = audioCtx();
+    if (!ctx || ctx.state === 'running') return;
     /* 브라우저는 사용자가 화면을 누르기 전에는 소리를 막는다.
-       재생을 시도해 보고, 막히면 팝업을 처음 누를 때 재생한다. */
+       재생을 시도해 보고, 막히면 화면을 처음 누를 때 소리가 난다. */
     setPending(true);
     try {
-      ctx.resume().then(function () {
-        if (promoPending && !box.hidden && promoRank === i && ctx.state === 'running') {
-          setPending(false); playIntro(i);
-        }
-      }).catch(function () {});
+      ctx.resume().then(function () { if (ctx.state === 'running') setPending(false); }).catch(function () {});
     } catch (e) {}
   }
   /* --- 승급 효과: pixelfx (vendor/pixelfx.js, MIT) ---
@@ -2236,24 +3266,23 @@
   }
 
   function setPending(on) { promoPending = on; $('promoTap').hidden = !on; }
-  function closePromo() { $('promo').hidden = true; setPending(false); stopIntro(0.4); }
-  /* 소리가 막혀 있던 팝업: 아무 곳이나 처음 누르면 재생 (확인 버튼은 그냥 닫기) */
-  $('promo').addEventListener('click', function (ev) {
-    if (!promoPending || ev.target.closest('#btnPromoClose, #btnPromoPlay')) return;
-    unlockAudio(); setPending(false); playIntro(promoRank);
+  function closePromo() {
+    $('promo').hidden = true; setPending(false);
+    if (S.sound) playBgm(rankIndex());       // 미리 듣던 계급이면 내 계급 음악으로 돌아온다
+  }
+  /* 소리가 막혀 있던 화면: 아무 곳이나 처음 누르면 재생 */
+  $('promo').addEventListener('click', function () {
+    if (!promoPending) return;
+    unlockAudio(); setPending(false);
   });
-  $('btnPromoPlay').onclick = function () {
-    unlockAudio(); setPending(false); playIntro(promoRank);
-  };
   $('btnPromoClose').onclick = closePromo;
 
-  /* 홈 계급 위젯: ▶ 인트로 / 그 외는 계급 탭으로 */
+  /* 홈 계급 위젯: 음악 켜기/끄기 / 그 외는 계급 탭으로 */
   $('rankCard').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-play]');
-    if (b) { unlockAudio(); showPromo(Number(b.getAttribute('data-play')), 'view'); return; }
+    if (ev.target.closest('[data-music]')) { toggleSound(); return; }
     showTab('rank');
   });
-  /* 계급표: 누르면 그 계급 인트로 미리 듣기 */
+  /* 계급표: 누르면 그 계급 배경음악 미리 듣기 */
   $('rankList').addEventListener('click', function (ev) {
     var li = ev.target.closest('li[data-rank]');
     if (!li) return;
@@ -2266,15 +3295,15 @@
     b.textContent = S.sound ? '켜짐' : '꺼짐';
     b.className = S.sound ? 'sm' : 'ghost sm';
   }
-  $('btnSound').onclick = function () {
-    S.sound = !S.sound; save(); updateSoundBtn();
-    if (!S.sound) stopIntro(0.2);
-    toast(S.sound ? '승급 음악을 켰습니다.' : '승급 음악을 껐습니다.');
-  };
-  $('btnSoundTest').onclick = function () {
-    if (!S.sound) { toast('승급 음악이 꺼져 있습니다.'); return; }
-    unlockAudio(); showPromo(rankIndex(), 'view');
-  };
+  function toggleSound() {
+    S.sound = !S.sound; save(); updateSoundBtn(); renderRank();
+    if (S.sound) { unlockAudio(); ensureBgm(); } else stopBgm(0.5);
+    toast(S.sound ? '배경음악을 켰습니다.' : '배경음악을 껐습니다.');
+  }
+  $('btnSound').onclick = toggleSound;
+  $('bgmVol').value = Math.round(bgmVol() * 100);
+  $('bgmVol').addEventListener('input', function () { S.vol = Number(this.value) / 100; setBgmVol(); });
+  $('bgmVol').addEventListener('change', save);
 
   /* ================= 탭 ================= */
   var tabs = document.querySelectorAll('nav.tabs button');
@@ -2307,10 +3336,17 @@
   };
   window.addEventListener('appinstalled', function () { $('installBar').hidden = true; });
 
+  /* 로컬 개발 서버에서는 오프라인 캐시를 쓰지 않는다 (고친 내용이 바로 보이도록) */
+  var LOCAL_DEV = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
+    if (LOCAL_DEV) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    } else {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
   }
 
   /* ================= 시작 ================= */
@@ -2327,7 +3363,7 @@
     renderCounter();
   }, 1000);
 
-  /* 앱 실행 첫 화면: 현재 계급 팝업 + 인트로.
+  /* 앱 실행 첫 화면: 현재 계급 팝업 + 배경음악.
      실행하자마자 승급이 확인되어 '신분 상승' 팝업이 이미 떴다면 그것을 그대로 둔다. */
   if ($('promo').hidden) showPromo(rankIndex(), 'launch');
 
