@@ -808,6 +808,147 @@
     font-size: 13px; color: var(--muted-2); pointer-events: none;
   }
 
+  /* ---- 미니게임: 담배 꺾기 ---- */
+  .game { justify-content: flex-start; gap: 14px; overflow-y: auto; overscroll-behavior: contain; }   /* 규칙을 펼치면 아래로 스크롤 */
+  .game-head { width: 100%; max-width: 360px; display: flex; align-items: baseline; justify-content: space-between; }
+  .game-head h2 { margin: 0; font-family: var(--serif); font-size: 22px; }
+  .game-stat { display: flex; gap: 14px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-text); }
+  .game-board {
+    width: min(100%, 360px); aspect-ratio: 1; display: grid; gap: 8px;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  }
+  .game-cell {
+    position: relative; overflow: hidden; min-height: 0; padding: 0;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+    box-shadow: inset 0 -10px 0 -6px color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .game-cell:active { transform: none; }
+  .game-cell svg { position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; image-rendering: pixelated; transform: translateY(110%); }
+  .game-cell.up svg { transform: none; transition: transform .12s ease-out; }
+  .game-cell.hit { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+  .game-cell.miss { background: color-mix(in srgb, var(--danger) 16%, var(--panel)); }
+  .game-cell .pop {
+    position: absolute; left: 0; right: 0; top: 6%; text-align: center; font-weight: 700; font-size: 15px;
+    pointer-events: none; animation: gamePop .6s ease-out both;
+  }
+  .game-cell .pop.plus { color: var(--accent-text); }
+  .game-cell .pop.minus { color: var(--danger); }
+  @keyframes gamePop { from { transform: translateY(8px); opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
+  .game-panel { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; }
+  .game-panel[hidden] { display: none; }
+  .game-msg { margin: 0; font-size: 14px; color: var(--muted-2); text-wrap: balance; word-break: keep-all; }
+  .game-msg strong { color: var(--text); font-size: 17px; }
+  .game-panel .btn-row button { width: 100%; min-height: 48px; }
+  @media (prefers-reduced-motion: reduce) {
+    .game-cell.up svg { transition: none; }
+    .game-cell .pop { animation-duration: .01s; }
+  }
+  /* 놀이 소리: 배경음악·효과음 따로 켜고 끄기 */
+  .game-sound { width: 100%; max-width: 360px; display: flex; justify-content: flex-end; gap: 6px; margin-bottom: -6px; }
+  .game-sound button.sm { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+  .game-sound button[aria-pressed="false"] { color: var(--muted-2); text-decoration: line-through; }
+  /* 놀이 고르기 탭 */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .game-tabs { width: 100%; max-width: 360px; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .game-tab {
+    background: transparent; color: var(--muted-2); border: 0; border-radius: 0;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+    font-family: var(--serif); font-size: 18px; font-weight: 700; min-height: 48px;
+  }
+  .game-tab[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent-text); }
+  .game-tab:active { transform: none; }
+  .game-sec { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .game-sec[hidden] { display: none; }
+  .game-head { justify-content: flex-end; }
+  /* 포커 */
+  #secPoker .game-head { justify-content: space-between; }
+  .pk-note { font-size: 13px; color: var(--muted-2); }
+  .pk-hand { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .pk-card {
+    position: relative; aspect-ratio: 5 / 7; min-height: 0; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fbf8f1; color: #1d1b18;
+    font-family: var(--serif); font-weight: 700; line-height: 1;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .06);
+  }
+  .pk-card .rk { font-size: clamp(18px, 6vw, 26px); }
+  .pk-card .st { font-size: clamp(16px, 5vw, 22px); }
+  .pk-card.red { color: #c0281e; }
+  .pk-card.back {
+    background: repeating-linear-gradient(45deg, #2f4b7c 0 4px, #3c5c94 4px 8px);
+    border-color: #2f4b7c;
+  }
+  .pk-card.swap { border: 2px dashed var(--danger); transform: translateY(6px); opacity: .55; }   /* 바꿀 카드: 내려앉고 흐려짐 */
+  .pk-card .hold {
+    position: absolute; left: 0; right: 0; bottom: -24px; font-family: inherit;
+    font-size: 12px; font-weight: 700; color: var(--accent-text); visibility: hidden;
+  }
+  .pk-card.swap .hold { visibility: visible; color: var(--danger); }
+  .pk-card.win { border: 2px solid var(--seal); }
+  .pk-card:active { transform: none; }
+  .pk-card:disabled { opacity: 1; cursor: default; }   /* 결과 화면에서도 카드가 흐려지지 않게 */
+  .pk-card.swap:active { transform: translateY(6px); }
+  #pkMsg { min-height: 42px; margin: 0; }
+  .pk-side { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  /* 판돈: 두 패 사이 한가운데, 크게 */
+  .pk-pot {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 8px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+  }
+  .pk-pot-k { font-size: 14px; font-weight: 700; color: var(--muted-2); }
+  .pk-pot strong {
+    font-family: var(--serif); font-size: 34px; font-weight: 900; line-height: 1.1; letter-spacing: -.5px;
+    color: var(--accent-text); font-variant-numeric: tabular-nums;
+  }
+  .pk-pot.idle strong { color: var(--muted-2); }
+  .pk-pot.bump strong { animation: pkBump .35s ease-out; }
+  @keyframes pkBump { 40% { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .pk-pot.bump strong { animation: none; } }
+  .pk-mine { font-size: 12px; font-weight: 600; color: var(--muted-2); margin-right: 6px; }
+  .pk-who { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted-2); }
+  .pk-res { font-weight: 700; color: var(--text); }
+  .pk-res.win { color: var(--seal); }
+  .pk-hand.opp .pk-card { aspect-ratio: 5 / 6; }
+  .pk-hand.opp .pk-card .rk { font-size: clamp(16px, 5vw, 22px); }
+  .pk-hand.opp .pk-card .st { font-size: clamp(14px, 4.4vw, 19px); }
+  .pk-card.drawn::after {
+    content: '새 패'; position: absolute; top: 3px; right: 3px; font-family: var(--sans, inherit);
+    font-size: 9px; font-weight: 700; color: var(--muted-2);
+  }
+  #pkHand { margin-bottom: 26px; }
+  /* 카드 움직임: 나눠 줄 때 위에서 날아와 놓이고, 패를 펼칠 때 한 장씩 뒤집힌다 */
+  .pk-hand { perspective: 600px; }
+  .pk-card.pk-in { animation: pkIn .32s cubic-bezier(.2, .9, .3, 1.1) backwards; }
+  .pk-card.pk-flip { animation: pkFlip .34s ease-out backwards; }
+  @keyframes pkIn {
+    from { transform: translate(var(--pk-dx, 0px), -90px) rotate(-14deg) scale(.6); opacity: 0; }
+    60% { opacity: 1; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes pkFlip {
+    from { transform: rotateY(90deg) scale(1.04); }
+    to { transform: none; }
+  }
+  /* 결과 글씨와 버튼은 카드를 다 뒤집은 뒤에 나타난다 (결과가 미리 보이지 않게) */
+  .pk-late { animation: pkLate .25s ease-out backwards; }
+  @keyframes pkLate { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  @media (prefers-reduced-motion: reduce) { .pk-card.pk-in, .pk-card.pk-flip, .pk-late { animation: none; } }
+  .pk-card.back.drawn::after { color: rgba(255, 255, 255, .85); }
+  #secPoker .btn-row { width: 100%; display: flex; gap: 8px; }
+  #secPoker .btn-row button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 10px 6px; }
+  #secPoker .btn-row button.ghost { flex: 0 0 76px; }
+  .pk-rules { margin: 6px 0 10px; padding-left: 18px; text-align: left; line-height: 1.55; word-break: keep-all; }
+  .pk-rules b { color: var(--text); }
+  .pk-pay { width: 100%; font-size: 13px; color: var(--muted-2); }
+  .pk-pay summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: underline; }
+  .pk-odds-t { margin: 0 0 4px; text-align: left; font-weight: 700; color: var(--text); }
+  .pk-odds { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; text-align: left; }
+  .pk-odds li { padding: 3px 0; border-bottom: 1px solid var(--line); word-break: keep-all; }
+  .pk-odds li:first-child { grid-column: 1 / -1; }
+  .pk-odds b { color: var(--text); font-variant-numeric: tabular-nums; }
+  /* 상단 버튼이 셋이라 좁은 화면에서는 조금 좁게 */
+  @media (max-width: 400px) { .top-btns button.sm { padding: 8px 10px; } }
+
   @media (max-width: 340px) {
     .w-big .days-num { font-size: 56px; }
     .seal { width: 38px; height: 38px; font-size: 12px; }
@@ -826,6 +967,7 @@
     </div>
     <div class="top-btns">
       <button class="ghost sm" id="btnBreathTop">호흡하기</button>
+      <button class="ghost sm" id="btnGameTop" type="button" aria-label="미니게임: 담배 꺾기, 컴퓨터와 포커">놀이</button>
       <button class="ghost sm top-music" id="btnMusicTop" type="button" aria-pressed="true" aria-label="배경음악 끄기">음악</button>
     </div>
   </header>
@@ -1090,6 +1232,62 @@
   <button class="ghost" id="btnBreathStop">그만하기</button>
 </div>
 
+<!-- 미니게임: 담배 꺾기 · 포커 -->
+<div class="overlay game" id="gameOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+  <h2 class="vh" id="gameTitle">놀이</h2>
+  <div class="game-sound" role="group" aria-label="놀이 소리">
+    <button type="button" class="ghost sm" id="btnGmBgm" aria-pressed="true">배경음악 켜짐</button>
+    <button type="button" class="ghost sm" id="btnGmSfx" aria-pressed="true">효과음 켜짐</button>
+  </div>
+  <div class="game-tabs">
+    <button type="button" class="game-tab" id="tabCig" aria-pressed="true">담배 꺾기</button>
+    <button type="button" class="game-tab" id="tabPoker" aria-pressed="false">포커</button>
+  </div>
+  <section class="game-sec" id="secCig">
+    <div class="game-head">
+      <div class="game-stat" aria-live="polite"><span id="gameTime">30초</span><span id="gameScore">0개비</span></div>
+    </div>
+    <div class="game-board" id="gameBoard"></div>
+    <div class="game-panel" id="gamePanel">
+      <p class="game-msg" id="gameMsg"></p>
+      <div class="btn-row">
+        <button id="btnGameStart">시작</button>
+      </div>
+    </div>
+  </section>
+  <section class="game-sec" id="secPoker" hidden>
+    <div class="game-head">
+      <span class="pk-note">참가비 1,000원 · 벳 1,000원</span>
+      <div class="game-stat"><span class="pk-mine">내 돈</span><span id="pkCoins">10,000원</span></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-who"><span>뱅커 · 김 첨지</span><span class="pk-res" id="pkOppRes"></span></div>
+      <div class="pk-hand opp" id="pkOpp"></div>
+    </div>
+    <div class="pk-pot" id="pkPotBox" aria-live="polite">
+      <span class="pk-pot-k">판돈</span><strong id="pkPot">0원</strong>
+    </div>
+    <div class="pk-side">
+      <div class="pk-who"><span>내 패</span><span class="pk-res" id="pkMeRes"></span></div>
+      <div class="pk-hand" id="pkHand"></div>
+    </div>
+    <p class="game-msg" id="pkMsg" aria-live="polite"></p>
+    <div class="btn-row pk-btns" id="pkBtns"></div>
+    <details class="pk-pay">
+      <summary>규칙과 족보 보기</summary>
+      <ul class="pk-rules">
+        <li><b>순서</b> : 참가비 1,000원 → 배팅 → 카드 바꾸기(1번) → 배팅 → 승부</li>
+        <li><b>배팅</b> : 체크(넘김) · 벳(1,000원) · 콜(맞춤) · 레이즈(+1,000원) · 다이(포기)</li>
+        <li><b>상금</b> : 이기면 판돈 × 족보 배수 (상대가 다이하면 1배)</li>
+        <li><b>김 첨지</b> : 뱅커, 이겨도 1배</li>
+      </ul>
+      <p class="pk-odds-t">족보 (높은 순, 이기면 판돈 ×)</p>
+      <ul class="pk-odds" id="pkPay"></ul>
+    </details>
+  </section>
+  <button class="ghost" id="btnGameStop">그만하기</button>
+</div>
+
 <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoName">
   <div class="promo-stage">
     <div class="promo-ic" id="promoIc"></div>
@@ -1127,6 +1325,9 @@
     theme: 'auto',      // auto(시스템) | hanji
     seenMilestones: [],   // 알림을 이미 보낸 단계 id
     rankSeen: null,       // 마지막으로 알린 계급 index
+    gameBest: 0,          // 미니게임 '담배 꺾기' 최고 점수
+    sfx: true,            // 미니게임 효과음 (배경음악과 따로)
+    pokerCoins: 10000,    // 미니게임 '포커' 놀이 돈 (실제 돈이 아님, 10,000원으로 시작)
     logs: []              // {t, type:'resist'|'smoke'|'note'|'restart', memo, count}
   };
   var S = load();
@@ -2047,6 +2248,620 @@
   if ($('btnBreath')) $('btnBreath').onclick = startBreath;
   $('btnBreathTop').onclick = startBreath;
   $('btnBreathStop').onclick = stopBreath;
+
+  /* ================= 미니게임: 담배 꺾기 =================
+     30초 동안 아홉 칸에서 담배가 솟아오른다. 누르면 꺾인다(+1).
+     물잔·사과는 몸에 좋은 것이라 누르면 안 된다(-2). 갈수록 빨라진다. */
+  var GAME_LEN = 30;
+  var G_PIX = {
+    /* 16x16 픽셀 그림: [색, x, y, 너비, 높이] */
+    cig: [['#c9c2b4', 2, 8, 12, 3], ['#ffffff', 6, 8, 7, 2], ['#d98a3a', 2, 8, 4, 2], ['#b8651f', 3, 8, 1, 2],
+          ['#e0402a', 13, 8, 1, 2], ['#ffb020', 13, 8, 1, 1], ['#9a948a', 13, 5, 1, 2], ['#b9b3a8', 12, 3, 1, 2], ['#d2cdc4', 13, 1, 1, 2]],
+    broken: [['#c9c2b4', 1, 10, 6, 3], ['#d98a3a', 1, 10, 4, 2], ['#ffffff', 5, 10, 2, 2],
+             ['#c9c2b4', 9, 6, 6, 3], ['#ffffff', 9, 6, 5, 2], ['#7a746a', 14, 6, 1, 2],
+             ['#8c867c', 7, 12, 1, 1], ['#8c867c', 8, 13, 2, 1], ['#a8a299', 10, 12, 1, 1]],
+    water: [['#7aa7c7', 4, 3, 8, 1], ['#7aa7c7', 4, 3, 1, 11], ['#7aa7c7', 11, 3, 1, 11], ['#7aa7c7', 5, 13, 6, 1],
+            ['#5ab0f0', 5, 6, 6, 7], ['#9fd3f7', 5, 6, 6, 1], ['#ffffff', 6, 8, 1, 3]],
+    apple: [['#5a3a1a', 8, 1, 1, 3], ['#3fa34d', 9, 2, 3, 2], ['#d8342c', 4, 4, 8, 9], ['#d8342c', 3, 6, 10, 5],
+            ['#a82420', 5, 12, 6, 2], ['#ff8a7a', 5, 6, 2, 2]]
+  };
+  function gSvg(k) {
+    return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' +
+      G_PIX[k].map(function (r) { return '<rect fill="' + r[0] + '" x="' + r[1] + '" y="' + r[2] + '" width="' + r[3] + '" height="' + r[4] + '"/>'; }).join('') +
+      '</svg>';
+  }
+  var game = { on: false, score: 0, t0: 0, timer: null, spawn: null, cells: [] };
+  function gameBuild() {
+    var b = $('gameBoard');
+    if (game.cells.length) return;
+    for (var i = 0; i < 9; i++) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'game-cell'; c.setAttribute('aria-label', (i + 1) + '번 칸: 비어 있음');
+      c.dataset.i = i;
+      c.addEventListener('pointerdown', gameTap);
+      c.addEventListener('click', function (e) { if (e.detail === 0) gameTap.call(this, e); });   // 키보드 Enter
+      b.appendChild(c);
+      game.cells.push({ el: c, kind: null, until: 0, hideT: null });
+    }
+  }
+  function gameClear(cell) {
+    clearTimeout(cell.hideT);
+    cell.kind = null; cell.el.classList.remove('up');
+    cell.el.setAttribute('aria-label', (Number(cell.el.dataset.i) + 1) + '번 칸: 비어 있음');
+    var el = cell.el;
+    setTimeout(function () { if (!game.cells[el.dataset.i].kind) { el.innerHTML = ''; el.className = 'game-cell'; } }, 160);
+  }
+  function gameShow(cell, kind, ms) {
+    clearTimeout(cell.hideT);
+    cell.kind = kind; cell.el.className = 'game-cell';
+    cell.el.innerHTML = gSvg(kind);
+    cell.el.setAttribute('aria-label', (Number(cell.el.dataset.i) + 1) + '번 칸: ' + (kind === 'cig' ? '담배' : kind === 'water' ? '물잔' : '사과'));
+    void cell.el.offsetWidth; cell.el.classList.add('up');
+    cell.hideT = setTimeout(function () { if (cell.kind === kind) gameClear(cell); }, ms);
+  }
+  function gamePop(cell, txt, cls) {
+    var p = document.createElement('span');
+    p.className = 'pop ' + cls; p.textContent = txt;
+    cell.el.appendChild(p);
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 650);
+  }
+  function gameBeep(f, len, type) {
+    if (!S.sfx) return;
+    var ctx = audioCtx();
+    if (!ctx || ctx.state !== 'running') return;
+    try {
+      var o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime;
+      o.type = type || 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.5, t + len);
+      v.gain.setValueAtTime(0.08, t); v.gain.exponentialRampToValueAtTime(0.001, t + len);
+      o.connect(v); v.connect(AU.master); o.start(t); o.stop(t + len + 0.02);
+    } catch (e) {}
+  }
+  function gameTap(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!game.on) return;
+    var cell = game.cells[this.dataset.i];
+    if (!cell.kind) return;
+    if (cell.kind === 'cig') {
+      game.score++;
+      clearTimeout(cell.hideT); cell.kind = 'broken';
+      cell.el.innerHTML = gSvg('broken'); cell.el.classList.add('up', 'hit');
+      gamePop(cell, '+1', 'plus'); gameBeep(520, 0.09); buzz(15);
+      cell.hideT = setTimeout(function () { gameClear(cell); }, 260);
+    } else if (cell.kind === 'water' || cell.kind === 'apple') {
+      game.score = Math.max(0, game.score - 2);
+      cell.el.classList.add('miss');
+      gamePop(cell, '-2', 'minus'); gameBeep(160, 0.2, 'sawtooth'); buzz([30, 40, 30]);
+      clearTimeout(cell.hideT); cell.kind = 'gone';
+      cell.hideT = setTimeout(function () { gameClear(cell); }, 300);
+    }
+    $('gameScore').textContent = game.score + '개비';
+  }
+  function gameTick() {
+    if (!game.on) return;
+    var t = (performance.now() - game.t0) / 1000, left = Math.max(0, Math.ceil(GAME_LEN - t));
+    $('gameTime').textContent = left + '초';
+    if (t >= GAME_LEN) { gameEnd(); return; }
+    var k = t / GAME_LEN;                                  // 0 → 1: 갈수록 빨라진다
+    var free = game.cells.filter(function (c) { return !c.kind; });
+    var n = k > 0.6 && Math.random() < 0.35 ? 2 : 1;
+    for (var j = 0; j < n && free.length; j++) {
+      var c = free.splice(Math.floor(Math.random() * free.length), 1)[0];
+      var r = Math.random();
+      gameShow(c, r < 0.72 ? 'cig' : r < 0.86 ? 'water' : 'apple', Math.round(1150 - 500 * k));
+    }
+    game.spawn = setTimeout(gameTick, Math.round(780 - 380 * k));
+  }
+  function gameMsgHtml() {
+    var best = Number(S.gameBest) || 0;
+    if (!game.played) {
+      return '솟아오르는 <strong>담배</strong>를 눌러 꺾으세요. 물잔과 사과는 몸에 좋은 것이니 누르지 마세요(−2).<br>최고 기록 ' + best + '개비';
+    }
+    var sc = game.score, rec = game.newBest;
+    var say = sc >= 30 ? '손이 담배보다 빠릅니다.' : sc >= 20 ? '충동을 단단히 꺾었습니다.' : sc >= 10 ? '한 판 사이에 충동이 조금 물러났습니다.' : '천천히 해도 됩니다. 꺾는 동안 30초가 지났습니다.';
+    return '<strong>' + sc + '개비를 꺾었습니다' + (rec ? ' · 새 최고 기록' : '') + '</strong><br>' + say +
+      ' 충동은 보통 3~5분이면 지나갑니다.<br>최고 기록 ' + best + '개비';
+  }
+  function gameReady() {
+    game.on = false;
+    clearTimeout(game.spawn);
+    game.cells.forEach(gameClear);
+    $('gameTime').textContent = GAME_LEN + '초';
+    $('gameScore').textContent = game.score + '개비';
+    $('gameMsg').innerHTML = gameMsgHtml();
+    $('btnGameStart').textContent = game.played ? '한 판 더' : '시작';
+    $('gamePanel').hidden = false;
+  }
+  function gameStart() {
+    unlockAudio();
+    game.on = true; game.score = 0; game.newBest = false; game.t0 = performance.now();
+    $('gameScore').textContent = '0개비';
+    $('gamePanel').hidden = true;
+    game.cells[4].el.focus({ preventScroll: true });
+    clearTimeout(game.spawn);
+    game.spawn = setTimeout(gameTick, 400);
+    clearInterval(game.timer);
+    game.timer = setInterval(function () {
+      if (!game.on) return;
+      var t = (performance.now() - game.t0) / 1000;
+      $('gameTime').textContent = Math.max(0, Math.ceil(GAME_LEN - t)) + '초';
+      if (t >= GAME_LEN) gameEnd();
+    }, 200);
+  }
+  function gameEnd() {
+    if (!game.on) return;
+    game.on = false; game.played = true;
+    clearInterval(game.timer); clearTimeout(game.spawn);
+    if (game.score > (Number(S.gameBest) || 0)) { S.gameBest = game.score; game.newBest = true; save(); }
+    gameBeep(660, 0.25, 'triangle');
+    gameReady();
+    $('btnGameStart').focus();
+  }
+  function openGame() {
+    gameBuild();
+    game.played = false; game.score = 0;
+    updateGameSoundBtns();
+    $('gameOverlay').hidden = false;
+    gameReady();
+    if (!$('secPoker').hidden) pkRender();
+    ($('secPoker').hidden ? $('btnGameStart') : ($('pkBtns').querySelector('button') || $('tabPoker'))).focus();
+  }
+  function closeGame() {
+    game.on = false;
+    clearInterval(game.timer); clearTimeout(game.spawn);
+    game.cells.forEach(gameClear);
+    $('gameOverlay').hidden = true;
+    $('btnGameTop').focus();
+  }
+  /* ---- 놀이 고르기 ---- */
+  function gameTab(which) {
+    if (which !== 'cig' && game.on) {        // 담배 꺾기 중에 바꾸면 그 판은 그만
+      game.on = false; clearInterval(game.timer); clearTimeout(game.spawn);
+      game.cells.forEach(gameClear); gameReady();
+    }
+    $('tabCig').setAttribute('aria-pressed', which === 'cig' ? 'true' : 'false');
+    $('tabPoker').setAttribute('aria-pressed', which === 'poker' ? 'true' : 'false');
+    $('secCig').hidden = which !== 'cig';
+    $('secPoker').hidden = which !== 'poker';
+    if (which === 'poker') pkRender();
+  }
+  $('tabCig').onclick = function () { gameTab('cig'); };
+  $('tabPoker').onclick = function () { gameTab('poker'); };
+
+  /* ================= 미니게임: 포커 (뱅커 '김 첨지') =================
+     김 첨지는 뱅커: 함께 배팅하지만 이겨도 판돈만 가져가고, 내 배수 상금은 김 첨지가 내준다.
+     파이브 카드 드로. 둘 다 참가비 1,000원을 내고 다섯 장씩 받는다.
+     첫 배팅 → 카드 바꾸기(한 번) → 두 번째 배팅 → 쇼다운. 배팅은 1,000원 단위 고정이고
+     한 배팅에 벳·레이즈는 합쳐 두 번까지라, 한 판에 잃을 수 있는 돈은 많아야 5,000원이다.
+     놀이 돈은 10,000원으로 시작한다 (실제 돈과는 관계없음). */
+  var PK_ANTE = 1000, PK_BET = 1000, PK_CAP = 2, PK_START = 10000;
+  var PK_W = nf(PK_BET) + '원';
+  /* 족보 배수: 패를 펼쳐 이기면 판돈에 이 배수를 곱해 받는다 (다이로 이기면 판돈만).
+     번호는 PK_NAMES 순서. 하이카드 1배, 풀하우스 7배, 스트레이트 플러시 15배는 사이 값으로 정했다. */
+  var PK_MULT = [1, 1, 2, 3, 4, 5, 7, 10, 15], PK_ROYAL = 20;
+  function pkMult(sc) { return sc[0] === 8 && sc[1] === 12 ? PK_ROYAL : PK_MULT[sc[0]]; }
+  var PK_NAMES = ['하이카드', '원페어', '투페어', '트리플', '스트레이트', '플러시', '풀하우스', '포카드', '스트레이트 플러시'];
+  var PK_RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+  var PK_SUITS = [['♠', 0], ['♥', 1], ['♦', 1], ['♣', 0]];
+  /* stage: idle → bet1 → draw → bet2 → done
+     toCall: 내가 맞춰야 할 돈, bets: 이번 배팅에서 나온 벳·레이즈 수, allin: 내 돈이 바닥나 더 걸 수 없음 */
+  var pk = { stage: 'idle', deck: [], hand: [], opp: [], swap: [], drawn: [], oppDrawn: [],
+    pot: 0, toCall: 0, bets: 0, allin: false, oppSay: '', me: null, op: null, outcome: null, end: '' };
+  function pkCoins() {
+    /* 예전 단위(100원 시작·20원 배팅)로 저장된 놀이 돈은 새 단위로 처음부터 */
+    if (S.pokerUnit !== PK_BET) { S.pokerCoins = PK_START; S.pokerUnit = PK_BET; }
+    var c = Number(S.pokerCoins); return isFinite(c) ? c : PK_START;
+  }
+  function pkPay(n) { S.pokerCoins = pkCoins() - n; pk.pot += n; if (pkCoins() <= 0) pk.allin = true; }
+  function pkShuffle() {
+    var d = [], i, j, t;
+    for (i = 0; i < 52; i++) d.push({ r: i % 13, s: Math.floor(i / 13) });
+    for (i = d.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = d[i]; d[i] = d[j]; d[j] = t; }
+    return d;
+  }
+  /* 패 점수: [족보 번호, 비교할 숫자들...] — 앞에서부터 큰 쪽이 이긴다 */
+  function pkScore(h) {
+    var cnt = {}, i;
+    h.forEach(function (c) { cnt[c.r] = (cnt[c.r] || 0) + 1; });
+    var g = Object.keys(cnt).map(function (k) { return [cnt[k], Number(k)]; })
+      .sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; });
+    var flush = h.every(function (c) { return c.s === h[0].s; });
+    var rs = g.map(function (x) { return x[1]; });           // 많이 겹친 순, 같으면 높은 순
+    var straight = false, high = rs[0];
+    if (g.length === 5) {
+      if (rs[0] - rs[4] === 4) straight = true;
+      else if (rs.join(',') === '12,3,2,1,0') { straight = true; high = 3; }   // A-2-3-4-5
+    }
+    if (straight && flush) return [8, high];
+    if (g[0][0] === 4) return [7].concat(rs);
+    if (g[0][0] === 3 && g[1][0] === 2) return [6].concat(rs);
+    if (flush) return [5].concat(rs);
+    if (straight) return [4, high];
+    if (g[0][0] === 3) return [3].concat(rs);
+    if (g[0][0] === 2 && g[1][0] === 2) return [2].concat(rs);
+    if (g[0][0] === 2) return [1].concat(rs);
+    return [0].concat(rs);
+  }
+  function pkCmp(a, b) {
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var x = a[i] || 0, y = b[i] || 0;
+      if (x !== y) return x > y ? 1 : -1;
+    }
+    return 0;
+  }
+  function pkName(sc) {
+    if (sc[0] === 8 && sc[1] === 12) return '로열 스트레이트 플러시';
+    var n = PK_NAMES[sc[0]];
+    if (sc[0] === 0) return PK_RANKS[sc[1]] + ' 하이카드';
+    if (sc[0] === 1) return PK_RANKS[sc[1]] + ' 원페어';
+    return n;
+  }
+  /* 김 첨지의 카드 고르기: 짝이 있으면 짝을, 같은 무늬 넷이나 이어지는 넷이면 그 넷을,
+     아니면 높은 카드 한두 장만 남기고 나머지를 바꾼다. 남길 카드 위치를 돌려준다. */
+  function pkOppKeep(h) {
+    var sc = pkScore(h), i, all = [0, 1, 2, 3, 4];
+    if (sc[0] >= 4) return all;                                         // 스트레이트 이상은 그대로
+    var cnt = {};
+    h.forEach(function (c) { cnt[c.r] = (cnt[c.r] || 0) + 1; });
+    if (sc[0] >= 1) return all.filter(function (k) { return cnt[h[k].r] >= 2; });
+    for (var s = 0; s < 4; s++) {                                       // 같은 무늬 넷
+      var fs = all.filter(function (k) { return h[k].s === s; });
+      if (fs.length === 4) return fs;
+    }
+    for (i = 0; i < 5; i++) {                                           // 이어지는 넷 (한 칸 빈 것 포함)
+      var four = all.filter(function (k) { return k !== i; });
+      var r4 = four.map(function (k) { return h[k].r; }).sort(function (a, b) { return a - b; });
+      var uniq = r4.every(function (v, j) { return j === 0 || v !== r4[j - 1]; });
+      if (uniq && r4[3] - r4[0] <= 4) return four;
+    }
+    var order = all.slice().sort(function (a, b) { return h[b].r - h[a].r; });
+    if (h[order[1]].r >= 9) return order.slice(0, 2);                  // J 이상 두 장
+    return order.slice(0, 1);
+  }
+  /* ---- 포커 효과음 ----
+     카드 스치는 소리(나눠 주기·바꾸기), 뒤집는 소리, 칩 소리, 이겼을 때·졌을 때 소리.
+     배경음악이 켜져 있을 때만 난다. delay(초) 뒤에 울린다. */
+  var pkNoise = null;
+  function pkBus() {
+    if (!S.sfx) return null;
+    var ctx = audioCtx();
+    if (!ctx || ctx.state !== 'running') return null;
+    if (!pkNoise) {
+      pkNoise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.4), ctx.sampleRate);
+      var d = pkNoise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var bus = ctx.createGain();
+    bus.gain.value = 0.5 + 0.5 * bgmVol();
+    bus.connect(AU.master);
+    setTimeout(function () { try { bus.disconnect(); } catch (e) {} }, 6000);
+    return { ctx: ctx, dry: bus, wet: AU.rev, t: ctx.currentTime + 0.02 };
+  }
+  function pkNoiseHit(P, t, type, f0, f1, len, v) {
+    var c = P.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = pkNoise; f.type = type; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f); f.connect(g); g.connect(P.dry);
+    s.start(t, Math.random() * 0.2); s.stop(t + len + 0.02);
+  }
+  function pkTone(P, t, f, len, v, type) {
+    var c = P.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(P.dry); o.start(t); o.stop(t + len + 0.02);
+  }
+  var PK_SFX = {
+    /* 카드가 탁자 위로 미끄러지는 '스윽' */
+    deal: function (P, t) { pkNoiseHit(P, t, 'bandpass', 3200, 900, 0.11, 0.22); pkNoiseHit(P, t + 0.07, 'highpass', 4000, 2500, 0.03, 0.08); },
+    /* 카드를 뒤집는 '탁' */
+    flip: function (P, t) { pkNoiseHit(P, t, 'highpass', 2500, 1800, 0.045, 0.28); pkTone(P, t, 1400, 0.05, 0.05, 'sine'); },
+    /* 칩(엽전) 놓는 '찰랑' */
+    chip: function (P, t) { pkTone(P, t, 2637, 0.12, 0.06, 'sine'); pkTone(P, t + 0.045, 3520, 0.1, 0.045, 'sine'); pkNoiseHit(P, t, 'highpass', 6000, 5000, 0.03, 0.05); },
+    /* 고르기·풀기 */
+    pick: function (P, t, on) { pkTone(P, t, on ? 520 : 760, 0.06, 0.06); },
+    /* 이김: 올라가는 아르페지오와 종. 배수가 크면 금관과 종을 더 길게 */
+    win: function (P, t, mult) {
+      var notes = mult >= 3 ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568] : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function (f, k) { pkTone(P, t + k * 0.08, f, 0.28, 0.07); });
+      var top = t + notes.length * 0.08;
+      bell(P, top, 1046.5, 0.06);
+      if (mult >= 3) {
+        brass(P, top, 523.25, 0.8, 0.05); brass(P, top, 659.25, 0.8, 0.035); brass(P, top, 783.99, 0.8, 0.035);
+        for (var k = 0; k < Math.min(6, mult); k++) PK_SFX.chip(P, top + 0.25 + k * 0.07);
+      } else {
+        PK_SFX.chip(P, top + 0.15); PK_SFX.chip(P, top + 0.24);
+      }
+    },
+    /* 짐: 힘 빠지게 내려가는 '빠밤빠밤~' */
+    lose: function (P, t) {
+      var c = P.ctx, lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 1100; lp.connect(P.dry);
+      [392, 369.99, 349.23, 329.63].forEach(function (f, k) {
+        var o = c.createOscillator(), g = c.createGain(), st = t + k * 0.32, len = k === 3 ? 0.9 : 0.28;
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f, st);
+        if (k === 3) o.frequency.linearRampToValueAtTime(f * 0.94, st + len);
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.06, st + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + len);
+        o.connect(g); g.connect(lp); o.start(st); o.stop(st + len + 0.02);
+      });
+    },
+    /* 비김 */
+    tie: function (P, t) { pkTone(P, t, 659.25, 0.2, 0.06); pkTone(P, t + 0.16, 659.25, 0.3, 0.05); }
+  };
+  function pkSfx(name, delay, arg) {
+    var P = pkBus();
+    if (!P || !PK_SFX[name]) return;
+    try { PK_SFX[name](P, P.t + (delay || 0), arg); } catch (e) {}
+  }
+  function pkA() { return pk.anim || (pk.anim = {}); }
+  /* 새로 그린 카드에 움직임과 소리를 붙인다 (pk.anim에 쌓아 둔 일을 한 번에) */
+  function pkAnimate() {
+    var A = pk.anim || {}, me = $('pkHand').children, op = $('pkOpp').children, t = 0, D = 0.09, i, k;
+    pk.anim = null;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(el, delay, cls, dx) {
+      if (!el || still) return;
+      el.classList.add(cls); el.style.animationDelay = delay.toFixed(2) + 's';
+      if (dx !== undefined) el.style.setProperty('--pk-dx', dx + 'px');
+    }
+    if (A.chip) { for (k = 0; k < A.chip; k++) pkSfx('chip', k * 0.08); t = A.chip * 0.08; }
+    if (A.deal) {                                        // 한 장씩 번갈아: 나, 김 첨지, 나, 김 첨지 …
+      for (i = 0; i < 5; i++) {
+        go(me[i], t + 2 * i * D, 'pk-in', (2 - i) * 30); pkSfx('deal', t + 2 * i * D);
+        go(op[i], t + (2 * i + 1) * D, 'pk-in', (2 - i) * 30); pkSfx('deal', t + (2 * i + 1) * D);
+      }
+      t += 10 * D;
+    }
+    if (A.draw) {                                        // 바꾼 카드만 새로 날아온다
+      [[me, A.draw[0]], [op, A.draw[1]]].forEach(function (x) {
+        (x[1] || []).forEach(function (on, j) { if (on) { go(x[0][j], t, 'pk-in', 0); pkSfx('deal', t); t += D; } });
+      });
+    }
+    if (A.flip) {                                        // 쇼다운: 김 첨지 패를 한 장씩 뒤집는다
+      t += 0.2;
+      for (i = 0; i < 5; i++) { go(op[i], t, 'pk-flip'); pkSfx('flip', t); t += 0.13; }
+    }
+    if (A.end) {
+      var e = A.end;
+      if (t > 0 && !still) ['pkMsg', 'pkMeRes', 'pkOppRes', 'pkBtns'].forEach(function (id) {
+        var el = $(id); el.classList.remove('pk-late'); void el.offsetWidth;
+        el.classList.add('pk-late'); el.style.animationDelay = (t + 0.05).toFixed(2) + 's';
+      });
+      pkSfx(e.who === 1 ? 'win' : e.who === -1 ? 'lose' : 'tie', t + 0.15, e.mult);
+      if (e.who === 1) setTimeout(function () { buzz(e.mult >= 3 ? [30, 60, 30, 60, 60] : 25); }, (t + 0.15) * 1000);
+    }
+  }
+  function pkCardBtn(c, i, opts) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pk-card'; b.dataset.i = i;
+    if (!c || opts.hidden) {
+      b.className += ' back'; b.disabled = true; b.setAttribute('aria-label', '뒤집힌 카드');
+      if (opts.drawn) b.className += ' drawn';
+      return b;
+    }
+    var su = PK_SUITS[c.s];
+    if (su[1]) b.className += ' red';
+    if (opts.swap) b.className += ' swap';
+    if (opts.win) b.className += ' win';
+    if (opts.drawn) b.className += ' drawn';
+    b.innerHTML = '<span class="rk">' + PK_RANKS[c.r] + '</span><span class="st">' + su[0] + '</span>' + (opts.mine ? '<span class="hold">바꿈</span>' : '');
+    b.setAttribute('aria-label', PK_RANKS[c.r] + ' ' + ['스페이드', '하트', '다이아몬드', '클로버'][c.s] + (opts.swap ? ', 바꿀 카드로 고름' : ''));
+    if (opts.mine) { b.setAttribute('aria-pressed', opts.swap ? 'true' : 'false'); b.onclick = pkToggle; }
+    if (!opts.active) b.disabled = true;
+    return b;
+  }
+  /* 족보를 이루는 카드 위치 (펼쳤을 때 붉은 테두리) */
+  function pkWinCards(h, sc) {
+    if (!sc || sc[0] === 0) return [];
+    if (sc[0] >= 4 && sc[0] !== 7) return [0, 1, 2, 3, 4];
+    var cnt = {}, out = [];
+    h.forEach(function (c) { cnt[c.r] = (cnt[c.r] || 0) + 1; });
+    h.forEach(function (c, i) { if (cnt[c.r] >= 2) out.push(i); });
+    return out;
+  }
+  /* ---- 김 첨지의 배팅 판단 ----
+     패 힘: 2 강함, 1 보통, 0 약함. 바꾸기 전에는 짝과 '한 장만 오면 되는' 패도 보통으로 본다. */
+  function pkOppPower() {
+    var sc = pkScore(pk.opp);
+    if (pk.stage === 'bet1') {
+      if (sc[0] >= 2 || (sc[0] === 1 && sc[1] >= 9)) return 2;
+      if (sc[0] === 1 || pkOppKeep(pk.opp).length === 4) return 1;
+      return 0;
+    }
+    if (sc[0] >= 3 || (sc[0] === 2 && sc[1] >= 7)) return 2;
+    if (sc[0] === 2 || (sc[0] === 1 && sc[1] >= 7)) return 1;
+    return 0;
+  }
+  /* 내가 체크했을 때: 'check' 또는 'bet' */
+  function pkOppOpen() {
+    if (pk.allin) return 'check';
+    var p = pkOppPower(), r = Math.random();
+    if (p === 2) return r < 0.8 ? 'bet' : 'check';
+    if (p === 1) return r < 0.3 ? 'bet' : 'check';
+    return r < 0.1 ? 'bet' : 'check';                 // 가끔은 허세
+  }
+  /* 내가 벳·레이즈했을 때: 'fold' | 'call' | 'raise' */
+  function pkOppFace() {
+    var p = pkOppPower(), r = Math.random(), canRaise = pk.bets < PK_CAP && !pk.allin;
+    if (p === 2) return canRaise && r < 0.55 ? 'raise' : 'call';
+    if (p === 1) return r < (pk.stage === 'bet1' ? 0.97 : 0.88) ? 'call' : 'fold';
+    if (pk.stage === 'bet1') return r < 0.75 ? 'call' : 'fold';   // 바꾸기 전엔 싸게 따라온다
+    /* 바꾼 뒤 약한 패: 벳만 하면 늘 물러서지 않도록, 높은 카드면 가끔 따라와 허세를 확인한다 */
+    return r < (pkScore(pk.opp)[1] >= 10 ? 0.4 : 0.25) ? 'call' : 'fold';
+  }
+  function pkWin(who, how) {                          // who: 1 나, -1 김 첨지, 0 비김
+    pk.outcome = who; pk.end = how;
+    pk.mult = who === 1 && how === 'show' ? pkMult(pk.me) : 1;
+    pk.won = who === 1 ? pk.pot * pk.mult : 0;
+    if (who === 1) S.pokerCoins = pkCoins() + pk.won;
+    else if (who === 0) S.pokerCoins = pkCoins() + pk.pot / 2;
+    pkA().end = { who: who, mult: pk.mult };           // 소리는 카드를 다 뒤집은 뒤 (pkAnimate)
+    pk.stage = 'done'; pk.swap = [];
+    save();
+  }
+  function pkShowdown() {
+    pk.me = pkScore(pk.hand); pk.op = pkScore(pk.opp);
+    pkA().flip = true;
+    pkWin(pkCmp(pk.me, pk.op), 'show');
+  }
+  /* 배팅 한 바퀴가 끝나면 다음 단계로 */
+  function pkRoundEnd() {
+    pk.toCall = 0; pk.bets = 0;
+    if (pk.stage === 'bet1') { pk.stage = 'draw'; pk.oppSay = pk.oppSay || '체크'; }
+    else pkShowdown();
+  }
+  /* 김 첨지 차례: 내가 연 뒤(체크 또는 벳/레이즈) */
+  function pkOppAct(after) {
+    if (after === 'check') {
+      var o = pkOppOpen();
+      if (o === 'bet') { pk.pot += PK_BET; pk.toCall = PK_BET; pk.bets = 1; pk.oppSay = '벳 ' + PK_W; pkA().chip = (pkA().chip || 0) + 1; }
+      else { pk.oppSay = '체크'; pkRoundEnd(); }
+      return;
+    }
+    var f = pkOppFace(), need = pk.oppOwe;
+    if (f === 'fold') { pk.oppSay = '다이'; pkWin(1, 'fold'); return; }
+    pk.pot += need;
+    if (f === 'raise') { pk.pot += PK_BET; pk.toCall = PK_BET; pk.bets++; pk.oppSay = '레이즈 +' + PK_W; pkA().chip = (pkA().chip || 0) + 2; return; }
+    pk.oppSay = '콜'; pkA().chip = (pkA().chip || 0) + 1; pkRoundEnd();
+  }
+  function pkAct(a) {
+    unlockAudio();
+    var coins = pkCoins();
+    if (a === 'deal') {
+      if (coins < PK_ANTE) { S.pokerCoins = PK_START; save(); pk.stage = 'idle'; pk.hand = []; pk.opp = []; pkRender(); return; }
+      pk.deck = pkShuffle(); pk.hand = pk.deck.splice(0, 5); pk.opp = pk.deck.splice(0, 5);
+      pk.swap = []; pk.drawn = []; pk.oppDrawn = []; pk.me = pk.op = null; pk.outcome = null; pk.end = '';
+      pk.pot = 0; pk.allin = false; pk.toCall = 0; pk.bets = 0; pk.oppSay = '';
+      pkPay(PK_ANTE); pk.pot += PK_ANTE;               // 참가비: 나와 김 첨지가 같은 돈을 낸다
+      pk.stage = 'bet1';
+      pkA().chip = 1; pkA().deal = true;
+    } else if (a === 'check') {
+      pkOppAct('check');
+    } else if (a === 'bet') {
+      pkA().chip = 1; pkPay(PK_BET); pk.bets = 1; pk.oppOwe = PK_BET; pkOppAct('bet');
+    } else if (a === 'call') {
+      var pay = Math.min(pk.toCall, coins);
+      if (pay < pk.toCall) pk.pot -= pk.toCall - pay;  // 다 못 맞추면(올인) 김 첨지가 더 낸 만큼 돌려받는다
+      pkA().chip = (pkA().chip || 0) + 1; pkPay(pay); pkRoundEnd();
+    } else if (a === 'raise') {
+      pkA().chip = 2; pkPay(pk.toCall + PK_BET); pk.bets++; pk.oppOwe = PK_BET; pk.toCall = 0; pkOppAct('raise');
+    } else if (a === 'fold') {
+      pkWin(-1, 'fold');
+    } else if (a === 'draw') {
+      var i;
+      for (i = 0; i < 5; i++) if (pk.swap[i]) { pk.hand[i] = pk.deck.pop(); pk.drawn[i] = true; }
+      var keep = pkOppKeep(pk.opp);
+      for (i = 0; i < 5; i++) if (keep.indexOf(i) < 0) { pk.opp[i] = pk.deck.pop(); pk.oppDrawn[i] = true; }
+      var oc = pk.oppDrawn.filter(Boolean).length;
+      pk.oppSay = oc ? oc + '장 바꿈' : '안 바꿈';
+      pkA().draw = [pk.drawn.slice(), pk.oppDrawn.slice()];
+      pk.swap = []; pk.stage = 'bet2';
+      if (pk.allin) { pkOppAct('check'); }            // 더 걸 돈이 없으면 바로 패를 펼친다
+    }
+    if (pk.stage === 'bet2' && pk.allin && pk.toCall === 0 && a !== 'deal') pkShowdown();
+    pkRender();
+    var first = $('pkBtns').querySelector('button:not(.ghost)') || $('pkBtns').querySelector('button');
+    if (first && a !== 'toggle') first.focus({ preventScroll: true });
+  }
+  function pkButtons() {
+    var st = pk.stage, coins = pkCoins(), out = [];
+    var B = function (a, t, cls, dis) { out.push('<button type="button" data-a="' + a + '"' + (cls ? ' class="' + cls + '"' : '') + (dis ? ' disabled' : '') + '>' + t + '</button>'); };
+    if (st === 'bet1' || st === 'bet2') {
+      if (pk.toCall > 0) {
+        B('fold', '다이', 'ghost');
+        B('call', coins < pk.toCall ? '올인 콜 ' + nf(coins) + '원' : '콜 ' + nf(pk.toCall) + '원');
+        if (pk.bets < PK_CAP && coins >= pk.toCall + PK_BET) B('raise', '레이즈 +' + PK_W, 'subtle');
+      } else {
+        B('check', '체크', 'subtle');
+        B('bet', '벳 ' + PK_W, '', pk.allin || coins < PK_BET);
+      }
+    } else if (st === 'draw') {
+      var n = pk.swap.filter(Boolean).length;
+      B('draw', n ? n + '장 바꾸기' : '바꾸지 않기');
+    } else {
+      B('deal', coins < PK_ANTE ? nf(PK_START) + '원으로 다시 시작' : '참가비 ' + nf(PK_ANTE) + '원 내고 ' + (st === 'done' ? '한 판 더' : '패 받기'));
+    }
+    $('pkBtns').innerHTML = out.join('');
+  }
+  $('pkBtns').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-a]') : null;
+    if (b && !b.disabled) pkAct(b.dataset.a);
+  });
+  function pkRender() {
+    var coins = pkCoins(), stage = pk.stage, done = stage === 'done', show = done && pk.end === 'show', i;
+    $('pkCoins').textContent = nf(coins) + '원';
+    var potTxt = stage === 'idle' ? '0원' : nf(pk.pot) + '원', potBox = $('pkPotBox');
+    if ($('pkPot').textContent !== potTxt) {
+      $('pkPot').textContent = potTxt;
+      if (stage !== 'idle') { potBox.classList.remove('bump'); void potBox.offsetWidth; potBox.classList.add('bump'); }
+    }
+    potBox.classList.toggle('idle', stage === 'idle');
+    var me = $('pkHand'), op = $('pkOpp');
+    me.innerHTML = ''; op.innerHTML = '';
+    var meWin = show ? pkWinCards(pk.hand, pk.me) : [], opWin = show ? pkWinCards(pk.opp, pk.op) : [];
+    for (i = 0; i < 5; i++) {
+      me.appendChild(pkCardBtn(pk.hand[i], i, { mine: true, swap: stage === 'draw' && pk.swap[i], active: stage === 'draw',
+        win: meWin.indexOf(i) >= 0, drawn: (stage === 'bet2' || done) && pk.drawn[i] }));
+      op.appendChild(pkCardBtn(pk.opp[i], i, { hidden: !show, win: opWin.indexOf(i) >= 0,
+        drawn: (stage === 'bet2' || done) && pk.oppDrawn[i] }));
+    }
+    $('pkMeRes').textContent = show ? pkName(pk.me) : (pk.hand.length && stage !== 'idle' ? pkName(pkScore(pk.hand)) : '');
+    $('pkOppRes').textContent = show ? pkName(pk.op) : pk.oppSay;
+    $('pkMeRes').className = 'pk-res' + (done && pk.outcome === 1 ? ' win' : '');
+    $('pkOppRes').className = 'pk-res' + (done && pk.outcome === -1 ? ' win' : '');
+    var msg = $('pkMsg'), t = '';
+    if (stage === 'bet1' || stage === 'bet2') {
+      t = (stage === 'bet1' ? '첫 배팅입니다. ' : '두 번째 배팅입니다. ') +
+        (pk.toCall > 0 ? '김 첨지가 ' + nf(pk.toCall) + '원을 더 걸었습니다. 콜하거나, 레이즈하거나, 다이하세요.'
+          : '체크하거나 ' + PK_W + '을 벳하세요.');
+      if (pk.allin) t += ' (내 놀이 돈을 다 걸었습니다)';
+    } else if (stage === 'draw') {
+      t = '바꿀 카드를 누르세요. 고른 카드만 한 번 새 카드로 바꿉니다. 고르지 않으면 그대로 갑니다.';
+    } else if (done) {
+      var p = nf(pk.pot) + '원';
+      if (pk.end === 'fold') t = pk.outcome === 1 ? '<strong>김 첨지가 다이했습니다</strong> · 판돈 ' + p + '을 가져옵니다.'
+        : '<strong>다이했습니다</strong> · 판돈 ' + p + '은 김 첨지 몫입니다. 물러설 줄 아는 것도 실력입니다.';
+      else t = pk.outcome === 1 ? (pk.mult > 1
+          ? '<strong>이겼습니다 · ' + pkName(pk.me).replace(/^\S+ (?=원페어)/, '') + ' ' + pk.mult + '배</strong><br>판돈 ' + p + ' × ' + pk.mult + ' = ' + nf(pk.won) + '원을 받습니다.'
+          : '<strong>이겼습니다</strong> · 판돈 ' + p + '을 가져옵니다.')
+        : pk.outcome === -1 ? '<strong>졌습니다</strong> · 판돈 ' + p + '은 김 첨지 몫입니다. 담배 한 갑보다는 싼 손해입니다.'
+        : '<strong>비겼습니다</strong> · 판돈을 반씩 나눕니다.';
+    } else {
+      t = '주막의 뱅커 김 첨지와 한 판 붙습니다. 김 첨지는 이겨도 배수 없이 판돈만 가져갑니다. 참가비 ' + nf(PK_ANTE) + '원을 내고, 배팅은 ' + PK_W + ' 단위로 합니다. (놀이 돈이며 실제 돈이 아닙니다)';
+    }
+    if ((stage === 'idle' || done) && coins < PK_ANTE) t += '<br>놀이 돈이 ' + nf(PK_ANTE) + '원보다 적습니다. 담배도 포커도, 잃은 건 털고 다시 시작하면 됩니다.';
+    msg.innerHTML = t;
+    pkButtons();
+    pkAnimate();
+    var tb = $('pkPay');
+    if (!tb.children.length) {
+      var rows = [['로열 스트레이트 플러시', PK_ROYAL]];
+      for (var q = PK_NAMES.length - 1; q >= 0; q--) rows.push([PK_NAMES[q], PK_MULT[q]]);
+      tb.innerHTML = rows.map(function (r) {
+        return '<li>' + r[0] + ' : <b>' + r[1] + '배</b></li>';
+      }).join('');
+    }
+  }
+  function pkToggle() {
+    if (pk.stage !== 'draw') return;
+    var i = Number(this.dataset.i);
+    pk.swap[i] = !pk.swap[i];
+    pkSfx('pick', 0, pk.swap[i]);
+    pkRender();
+    var el = $('pkHand').children[i]; if (el) el.focus({ preventScroll: true });
+  }
+
+  $('btnGameTop').onclick = openGame;
+  $('btnGameStart').onclick = gameStart;
+  $('btnGameStop').onclick = closeGame;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('gameOverlay').hidden) closeGame(); });
+  /* 앱을 내리면 판을 멈춘다 */
+  document.addEventListener('visibilitychange', function () { if (document.hidden && game.on) gameEnd(); });
 
   /* ================= 계급별 배경음악 =================
      외부 음원 없이 Web Audio로 즉석 합성한다(오프라인 동작).
@@ -3323,6 +4138,19 @@
     toast(S.sound ? '배경음악을 켰습니다.' : '배경음악을 껐습니다.');
   }
   $('btnSound').onclick = toggleSound;
+  /* 놀이 화면의 소리 버튼: 배경음악은 앱 전체 설정과 같고, 효과음은 따로 저장한다 */
+  function updateGameSoundBtns() {
+    var b = $('btnGmBgm'), f = $('btnGmSfx');
+    b.textContent = '배경음악 ' + (S.sound ? '켜짐' : '꺼짐'); b.setAttribute('aria-pressed', S.sound ? 'true' : 'false');
+    f.textContent = '효과음 ' + (S.sfx ? '켜짐' : '꺼짐'); f.setAttribute('aria-pressed', S.sfx ? 'true' : 'false');
+  }
+  $('btnGmBgm').onclick = function () { toggleSound(); updateGameSoundBtns(); };
+  $('btnGmSfx').onclick = function () {
+    S.sfx = !S.sfx; save(); updateGameSoundBtns();
+    if (S.sfx) { unlockAudio(); gameBeep(660, 0.08, 'triangle'); }
+    toast(S.sfx ? '효과음을 켰습니다.' : '효과음을 껐습니다.');
+  };
+  updateGameSoundBtns();
   $('btnMusicTop').onclick = toggleSound;
   $('bgmVol').value = Math.round(bgmVol() * 100);
   $('bgmVol').addEventListener('input', function () { S.vol = Number(this.value) / 100; S.volSet = true; setBgmVol(); });
