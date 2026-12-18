@@ -20,8 +20,8 @@
 <title>금연 - noSmoke</title>
 <style>
   /* ================= 테마 =================
-     조선 배경 테마 10종. 밝은 테마는 기본 계급 색(:root), 어두운 테마는 밝은 계급 색을 쓴다.
-     data-theme 속성이 없으면 시스템 설정을 따라 한지(밝게) / 먹(어둡게)이 된다. */
+     시스템(기기 설정에 따라 밝으면 한지, 어두우면 먹) / 한지 두 가지.
+     data-theme 속성이 없으면 시스템 설정을 따른다. */
   :root {
     color-scheme: light;
     --bg: #ebe4d3;
@@ -70,38 +70,6 @@
     --r18a: #d4a017; --r18b: #ffea92;
     --r19a: #b3122f; --r19b: #ffd25e;
   }
-  /* 어두운 테마 공통: 밝은 계급 색 */
-  :root[data-theme="meok"],
-  :root[data-theme="dancheong"],
-  :root[data-theme="dalbit"],
-  :root[data-theme="jangwon"] {
-    --g0: #a8a29e;
-    --g1: #3ecfd8;
-    --g2: #60a5fa;
-    --g3: #e08bf0;
-    --g4: #fcd05a;
-    --g5: #ff6b81;
-    --r0a: #a89684; --r0b: #dccbb6;
-    --r1a: #bda173; --r1b: #e8d2a6;
-    --r2a: #52c98a; --r2b: #a6f2c4;
-    --r3a: #2dd4bf; --r3b: #96f5e6;
-    --r4a: #3ecfd8; --r4b: #a1f2f7;
-    --r5a: #60a5fa; --r5b: #bcd9ff;
-    --r6a: #7aa2ff; --r6b: #c8d8ff;
-    --r7a: #9a8bff; --r7b: #d3caff;
-    --r8a: #b08cff; --r8b: #e2d2ff;
-    --r9a: #c084fc; --r9b: #ebcdff;
-    --r10a: #cf8bff; --r10b: #f2d5ff;
-    --r11a: #e08bf0; --r11b: #f9d2fb;
-    --r12a: #f08ae0; --r12b: #fdd2f5;
-    --r13a: #f0a463; --r13b: #ffd7ac;
-    --r14a: #f5b45f; --r14b: #ffe2b4;
-    --r15a: #f9c258; --r15b: #ffeab1;
-    --r16a: #fcd05a; --r16b: #fff2b6;
-    --r17a: #ffdc5e; --r17b: #fff7bd;
-    --r18a: #ffe680; --r18b: #fffbd3;
-    --r19a: #ff6b81; --r19b: #ffdc8a;
-  }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       color-scheme: dark;
@@ -110,10 +78,10 @@
       --text: #e7e5e0;
       --muted: #9b9a94;
       --line: #33373b;
-      --accent: #8cc3b0;
-      --accent-weak: #1f3630;
-      --accent-text: #a8d8c6;
-      --on-accent: #10201b;
+      --accent: #e7dcc3;
+      --accent-weak: #2e2b25;
+      --accent-text: #efe6d2;
+      --on-accent: #1b1a17;
       --danger: #ff8a80;
       --danger-weak: #3a2320;
       --warn: #e8b86a;
@@ -147,34 +115,6 @@
       --r19a: #ff6b81; --r19b: #ffdc8a;
     }
   }
-  :root[data-theme="jagae"] {
-    --g0: #f0c0a4;
-    --g1: #26d9e6;
-    --g2: #5b7cff;
-    --g3: #d43ff0;
-    --g4: #ffc31f;
-    --g5: #ff4d6d;
-    --r0a: #c88a6a; --r0b: #f0c0a4;
-    --r1a: #e0a24a; --r1b: #ffd79a;
-    --r2a: #58d977; --r2b: #b0ffc4;
-    --r3a: #2ee6b0; --r3b: #9dffe2;
-    --r4a: #26d9e6; --r4b: #a0f6ff;
-    --r5a: #45a6ff; --r5b: #bbdcff;
-    --r6a: #5b7cff; --r6b: #c2ceff;
-    --r7a: #8560ff; --r7b: #d0c0ff;
-    --r8a: #a24dff; --r8b: #ddbcff;
-    --r9a: #bf3fff; --r9b: #ecb8ff;
-    --r10a: #d43ff0; --r10b: #f7b9ff;
-    --r11a: #ef44dd; --r11b: #ffbcf5;
-    --r12a: #ff4fb0; --r12b: #ffbde0;
-    --r13a: #ff7a5c; --r13b: #ffc9ba;
-    --r14a: #ff9440; --r14b: #ffd6a8;
-    --r15a: #ffab2e; --r15b: #ffe0a5;
-    --r16a: #ffc31f; --r16b: #ffeaa0;
-    --r17a: #ffd93d; --r17b: #fff3b0;
-    --r18a: #ffe95c; --r18b: #fff9c4;
-    --r19a: #ff4d6d; --r19b: #ffd93d;
-  }
   /* --- 한지 --- */
   :root[data-theme="hanji"] {
     color-scheme: light;
@@ -193,180 +133,9 @@
     --seal: #b3261e;
     --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
   }
-  /* --- 먹 --- */
-  :root[data-theme="meok"] {
-    color-scheme: dark;
-    --bg: #17191b;
-    --panel: #212427;
-    --text: #e7e5e0;
-    --muted: #9b9a94;
-    --line: #33373b;
-    --accent: #8cc3b0;
-    --accent-weak: #1f3630;
-    --accent-text: #a8d8c6;
-    --on-accent: #10201b;
-    --danger: #ff8a80;
-    --danger-weak: #3a2320;
-    --warn: #e8b86a;
-    --seal: #e0574a;
-    --shadow: none;
-  }
-  /* --- 단청 --- */
-  :root[data-theme="dancheong"] {
-    color-scheme: dark;
-    --bg: #0f3b39;
-    --panel: #16504c;
-    --text: #f1ede2;
-    --muted: #a9c4bd;
-    --line: #24635e;
-    --accent: #e2543c;
-    --accent-weak: #4a2a22;
-    --accent-text: #ff8a6e;
-    --on-accent: #fff;
-    --danger: #ff8a80;
-    --danger-weak: #4a2a22;
-    --warn: #f2c14e;
-    --seal: #e2543c;
-    --shadow: none;
-  }
-  /* --- 달빛 궁궐 --- */
-  :root[data-theme="dalbit"] {
-    color-scheme: dark;
-    --bg: #141a33;
-    --panel: #1d2547;
-    --text: #ecebf5;
-    --muted: #a3a8c8;
-    --line: #2c3560;
-    --accent: #e6c06a;
-    --accent-weak: #3a3420;
-    --accent-text: #f0d28c;
-    --on-accent: #1a1608;
-    --danger: #ff8a80;
-    --danger-weak: #3a2320;
-    --warn: #e6c06a;
-    --seal: #ef5a4f;
-    --shadow: none;
-  }
-  /* --- 백자 --- */
-  :root[data-theme="baekja"] {
-    color-scheme: light;
-    --bg: #f4f5f2;
-    --panel: #ffffff;
-    --text: #1f2430;
-    --muted: #667080;
-    --line: #e0e3e5;
-    --accent: #2a5caa;
-    --accent-weak: #e3ebf7;
-    --accent-text: #2a5caa;
-    --on-accent: #fff;
-    --danger: #b3261e;
-    --danger-weak: #fbe7e4;
-    --warn: #a15c07;
-    --seal: #b3261e;
-    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
-  }
-  /* --- 청자 --- */
-  :root[data-theme="cheongja"] {
-    color-scheme: light;
-    --bg: #dfeae4;
-    --panel: #f1f6f3;
-    --text: #23302b;
-    --muted: #5b6d65;
-    --line: #c5d6cd;
-    --accent: #2c3a35;
-    --accent-weak: #d2dfd8;
-    --accent-text: #2c3a35;
-    --on-accent: #fff;
-    --danger: #a4161a;
-    --danger-weak: #f3dcd9;
-    --warn: #8a5a00;
-    --seal: #a4161a;
-    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
-  }
-  /* --- 매화 설경 --- */
-  :root[data-theme="maehwa"] {
-    color-scheme: light;
-    --bg: #eef0f3;
-    --panel: #ffffff;
-    --text: #22252b;
-    --muted: #676c76;
-    --line: #dee1e6;
-    --accent: #c7486a;
-    --accent-weak: #f8e3e9;
-    --accent-text: #b23a5c;
-    --on-accent: #fff;
-    --danger: #b3261e;
-    --danger-weak: #fbe7e4;
-    --warn: #a15c07;
-    --seal: #c7486a;
-    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
-  }
-  /* --- 가을 단풍 --- */
-  :root[data-theme="danpung"] {
-    color-scheme: light;
-    --bg: #e9d6b8;
-    --panel: #f6ecdc;
-    --text: #2e2318;
-    --muted: #76624c;
-    --line: #d9c29e;
-    --accent: #b5452b;
-    --accent-weak: #f3dccf;
-    --accent-text: #a03b23;
-    --on-accent: #fff;
-    --danger: #a4161a;
-    --danger-weak: #f3dcd9;
-    --warn: #8a5a00;
-    --seal: #b5452b;
-    --shadow: 0 1px 3px rgba(40, 30, 10, .08), 0 1px 2px rgba(40, 30, 10, .05);
-  }
-  /* --- 비단 자개 --- */
-  :root[data-theme="jagae"] {
-    color-scheme: dark;
-    --bg: #131014;
-    --panel: #1e1920;
-    --text: #f2ecf2;
-    --muted: #ab9fae;
-    --line: #332a36;
-    --accent: #f08fc0;
-    --accent-weak: #3a1f33;
-    --accent-text: #ffb3d9;
-    --on-accent: #2a0f20;
-    --danger: #ff8a80;
-    --danger-weak: #3a2320;
-    --warn: #ffc857;
-    --seal: #ff6b6b;
-    --shadow: none;
-  }
-  /* --- 장원급제 --- */
-  :root[data-theme="jangwon"] {
-    color-scheme: dark;
-    --bg: #3a0f14;
-    --panel: #4c161c;
-    --text: #fbeee6;
-    --muted: #d1a9a4;
-    --line: #66242b;
-    --accent: #f2c14e;
-    --accent-weak: #4f3a17;
-    --accent-text: #f6d27d;
-    --on-accent: #2a1a00;
-    --danger: #ffb4a8;
-    --danger-weak: #5a1e22;
-    --warn: #f2c14e;
-    --seal: #ff6b5e;
-    --shadow: none;
-  }
   :root[data-theme="hanji"] { background: radial-gradient(700px 420px at 12% -6%, rgba(255,252,240,.75), transparent 60%), repeating-linear-gradient(103deg, rgba(120,100,60,.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(17deg, rgba(120,100,60,.03) 0 1px, transparent 1px 11px), #ebe4d3; background-attachment: fixed; }
-  :root[data-theme="meok"] { background: radial-gradient(520px 380px at 88% 6%, rgba(255,255,255,.05), transparent 65%), radial-gradient(640px 460px at 0% 100%, rgba(140,195,176,.06), transparent 60%), #17191b; background-attachment: fixed; }
-  :root[data-theme="dancheong"] { background: linear-gradient(180deg, transparent 0 6px, rgba(226,84,60,.55) 6px 10px, transparent 10px 13px, rgba(242,193,78,.45) 13px 15px, transparent 15px 18px, rgba(63,110,200,.45) 18px 21px, transparent 21px) top / 100% 30px no-repeat, radial-gradient(800px 500px at 50% 0%, rgba(90,170,150,.18), transparent 60%), #0f3b39; background-attachment: fixed; }
-  :root[data-theme="dalbit"] { background: radial-gradient(circle at 84% 16%, rgba(255,246,214,.30) 0 30px, rgba(255,240,190,.10) 32px, transparent 110px), radial-gradient(1.2px 1.2px at 20% 18%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 42% 8%, rgba(255,255,255,.6), transparent), radial-gradient(1.4px 1.4px at 63% 26%, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 9% 40%, rgba(255,255,255,.5), transparent), linear-gradient(180deg, #10152b 0%, #141a33 40%, #1a2040 100%); background-attachment: fixed; }
-  :root[data-theme="baekja"] { background: radial-gradient(circle at 104% -4%, transparent 0 120px, rgba(42,92,170,.10) 121px 123px, transparent 124px 150px, rgba(42,92,170,.07) 151px 152px, transparent 153px), radial-gradient(600px 400px at 0% 100%, rgba(42,92,170,.05), transparent 60%), #f4f5f2; background-attachment: fixed; }
-  :root[data-theme="cheongja"] { background: radial-gradient(700px 480px at 20% 0%, rgba(255,255,255,.6), transparent 60%), radial-gradient(600px 500px at 100% 100%, rgba(80,140,115,.14), transparent 60%), #dfeae4; background-attachment: fixed; }
-  :root[data-theme="maehwa"] { background: radial-gradient(3px 3px at 14% 12%, rgba(199,72,106,.35), transparent), radial-gradient(2.5px 2.5px at 78% 20%, rgba(199,72,106,.3), transparent), radial-gradient(3.5px 3.5px at 88% 64%, rgba(199,72,106,.25), transparent), radial-gradient(2px 2px at 30% 80%, rgba(199,72,106,.3), transparent), radial-gradient(2px 2px at 55% 45%, rgba(150,160,180,.35), transparent), #eef0f3; background-attachment: fixed; }
-  :root[data-theme="danpung"] { background: radial-gradient(700px 420px at 100% 0%, rgba(181,69,43,.16), transparent 60%), linear-gradient(180deg, #ecdcc0 0%, #e9d6b8 45%, #e2c9a2 100%); background-attachment: fixed; }
-  :root[data-theme="jagae"] { background: radial-gradient(900px 520px at 6% -6%, rgba(240,143,192,.16), transparent 62%), radial-gradient(800px 520px at 100% 10%, rgba(80,220,210,.13), transparent 60%), radial-gradient(700px 500px at 50% 110%, rgba(150,130,255,.12), transparent 60%), #131014; background-attachment: fixed; }
-  :root[data-theme="jangwon"] { background: radial-gradient(800px 460px at 50% -10%, rgba(242,193,78,.22), transparent 60%), linear-gradient(180deg, #3e1016 0%, #3a0f14 50%, #300c11 100%); background-attachment: fixed; }
   @media (prefers-color-scheme: light) { :root:not([data-theme]) { background: radial-gradient(700px 420px at 12% -6%, rgba(255,252,240,.75), transparent 60%), repeating-linear-gradient(103deg, rgba(120,100,60,.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(17deg, rgba(120,100,60,.03) 0 1px, transparent 1px 11px), #ebe4d3; background-attachment: fixed; } }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { background: radial-gradient(520px 380px at 88% 6%, rgba(255,255,255,.05), transparent 65%), radial-gradient(640px 460px at 0% 100%, rgba(140,195,176,.06), transparent 60%), #17191b; background-attachment: fixed; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) { background: radial-gradient(520px 380px at 88% 6%, rgba(255,255,255,.05), transparent 65%), radial-gradient(640px 460px at 0% 100%, rgba(231,220,195,.05), transparent 60%), #17191b; background-attachment: fixed; } }
   body { background: transparent !important; }
   /* 무늬가 비치도록 카드를 살짝 투명하게 */
   .card {
@@ -873,7 +642,7 @@
   .rk-ic.px-frame { width: 56px; height: 56px; }
   .rk-ic.tier-2::before, .rk-ic.tier-3::before, .rk-ic.tier-4::before, .rk-ic.tier-5::before { --sx: 32px; --sy: 30px; }
   .promo-ic.px-frame::before { --sx: 112px; --sy: 104px; }
-  /* 승급 효과 캔버스 (pixelfx) */
+  /* 승급 효과 캔버스 (pixelfx 고깔 폭죽) */
   .promo-stage { position: relative; width: 260px; height: 200px; display: flex; align-items: center; justify-content: center; }
   .promo-fx {
     position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -170px 0 0 -160px;
@@ -916,7 +685,6 @@
     background: none; border: 0; padding: 0; border-radius: 0; margin-left: 8px;
     font-size: 12px; font-weight: 700; color: var(--rc); vertical-align: 0;
   }
-  .tl-title .tl-rank.got::before { content: '✓ '; }
   /* 숫자 네 칸: 아이콘 상자 달린 카드 네 장 → 괘선으로 나눈 장부 한 장 */
   .wgrid-tiles { gap: 0; border: 1px solid var(--line); overflow: hidden; }
   .w-tile { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 14px 16px; }
@@ -931,8 +699,12 @@
   .rk-now { background: none; color: var(--rc); padding: 0; border-radius: 0; font-size: 12px; }
   /* 승급 화면: 자간 넓힌 머리글·끝없이 퍼지는 빛 고리 정리 */
   .promo-t { letter-spacing: 0; font-size: 14px; }
-  .promo.go .promo-ic { animation: promoIn .7s cubic-bezier(.2, 1.4, .4, 1) both; }
   .promo-ic { box-shadow: none; }
+  /* 승급 효과는 폭죽만: 아이콘 튀어나오기, 글자 올라오기, 배경 빛무리, 테두리 반짝이·맥동은 뺀다 */
+  .promo { background: var(--bg); }
+  .promo.go .promo-ic, .promo.go .promo-t, .promo.go .promo-n, .promo.go .promo-d { animation: none; }
+  .promo-ic.px-frame, .promo-ic.px-frame::before { animation: none !important; }
+  .promo-ic.px-frame::before { display: none; }
   /* 둥근 정도에 위계: 종이 8px, 버튼 6px, 입력칸 6px */
   button { border-radius: 6px; }
   .w-resist, .w-actions .btn-row button { border-radius: 6px; }
@@ -941,6 +713,78 @@
   .theme-opt[aria-pressed="true"] { box-shadow: none; border-width: 2px; }
   .badge { border-radius: 4px; }
   .log-ic { border-radius: 50%; }
+
+  /* ================= 디자인 점검(UI Design Review) 반영 ================= */
+  /* 1·2. 작은 글씨 대비: 흐린 글씨를 본문 쪽으로 당겨 4.5:1 이상 */
+  :root { --muted-2: color-mix(in srgb, var(--muted) 72%, var(--text)); }
+  nav.tabs button { color: var(--muted-2); font-size: 12px; }
+  nav.tabs button[aria-selected="true"] { color: var(--accent-text); }
+  header.top .sub, .hint, .badge, .bar-label, .w-tile .k, .w-tile .s, .w-tile .v small,
+  .w-big .since, .w-big .lead, .chart .lbl, .legend, .rank-day, .empty, .log-m { color: var(--muted-2); }
+  .chart .lbl { font-size: 11px; }
+  /* 3. 위쪽 버튼: 손가락 크기 44px */
+  .top-btns button.sm { min-height: 44px; padding: 8px 14px; }
+  .top-music.off { opacity: 1; color: var(--muted-2); }
+  /* 4. 금연 전 홈: '지금 금연 시작' 하나만 */
+  #page-home.idle .wgrid-tiles, #page-home.idle .w-actions, #page-home.idle .home-sec { display: none; }
+  /* 5. 오늘의 핵심인 'N일째'만 족자처럼: 상자 대신 굵은 먹선 위아래, 나머지는 괘선만 */
+  .w-big {
+    background: transparent; border: 0; border-radius: 0;
+    border-top: 3px solid var(--text); border-bottom: 1px solid var(--text);
+    padding: 26px 6px 18px; margin: 6px 0 4px;
+  }
+  #page-home.idle .w-big { border: 0; padding: 18px 6px 8px; }
+  .home-sec {
+    background: none !important; border: 0 !important; border-radius: 0 !important;
+    border-top: 1px solid var(--line) !important; margin: 18px 0 0;
+  }
+  .home-sec .card-body { padding: 16px 2px 6px; }
+  /* 6. 다음 승급 = 다음 건강 단계: 계급 칸 아래 한 줄로 */
+  .rank-health { margin: 8px 0 0; }
+  .w-actions .hint, .rank-health { text-wrap: balance; }
+  .w-actions .smoked { background: transparent; border: 1px solid var(--line); color: var(--danger); font-weight: 600; }
+  /* 7. 배지: 못 얻은 것은 점선 빈칸, 얻은 것은 낙관(붉은 도장) */
+  .badge { background: transparent; border: 1px dashed var(--line); color: var(--muted-2); font-weight: 400; cursor: default; }
+  .badge.on {
+    background: transparent; border: 1.5px solid var(--seal); color: var(--seal);
+    font-family: var(--serif); font-weight: 700; border-radius: 3px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seal) 25%, transparent);
+  }
+  .badge.on:nth-child(odd) { transform: rotate(-2deg); }
+  .badge.on:nth-child(even) { transform: rotate(1.5deg); }
+  /* 8. 넓은 화면: 아래 탭을 내용 폭에 맞춰 가운데로 */
+  @media (min-width: 640px) {
+    nav.tabs { justify-content: center; }
+    nav.tabs button { flex: 0 0 112px; }
+  }
+  /* ---- 2차 점검 ---- */
+  /* 계급 이름 글씨: 금빛·노란 계급색은 종이 위에서 흐려서 먹을 섞어 진하게 */
+  .tl-title .tl-rank, .tl-title .tl-rank.got { color: color-mix(in srgb, var(--rc) 50%, var(--text)); }
+  .rk-head, .rk-cond, .rk-desc, .goal-line .r { color: var(--muted-2); }
+  /* 작은 버튼 44px */
+  .log-x { min-width: 44px; min-height: 44px; padding: 0; color: var(--muted-2); }
+  .switch button.sm { min-height: 44px; min-width: 64px; }
+  /* 되돌릴 수 없는 버튼은 떨어뜨려 둔다 */
+  .danger-zone { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .danger-zone .hint { margin-top: 6px; }
+  /* 음원 출처: 접어 두기 */
+  details.credit { margin-top: 10px; }
+  details.credit summary { cursor: pointer; font-size: 13px; color: var(--muted-2); min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+  details.credit summary::after { content: " 펼치기"; text-decoration: none; margin-left: 4px; font-size: 12px; }
+  details.credit[open] summary::after { content: " 접기"; }
+  /* 홈 계급 칸도 상자 대신 괘선 (홈 전체를 한 가지 모양으로) */
+  .w-rank { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 2px 2px 14px; }
+  /* 기록 그래프: 가는 막대 */
+  .chart .stack { width: 42%; }
+  .chart .seg { border-radius: 2px 2px 0 0; }
+  /* 테마가 둘뿐이라 두 칸 */
+  .theme-row { grid-template-columns: repeat(2, minmax(0, 160px)); }
+  /* 9. 빈 그래프 안내 */
+  .chart { position: relative; }
+  .chart-empty {
+    position: absolute; left: 0; right: 0; top: 30%; text-align: center;
+    font-size: 13px; color: var(--muted-2); pointer-events: none;
+  }
 
   @media (max-width: 340px) {
     .w-big .days-num { font-size: 56px; }
@@ -986,28 +830,25 @@
 
     <div class="w-actions">
       <button class="w-resist" id="btnResist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>참았어요</button>
-      <div class="btn-row">
-        <button class="subtle" id="btnBreath"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>호흡 4분</button>
-        <button class="warn" id="btnSmoked">한 대 피웠어요</button>
-      </div>
-      <p class="hint" style="text-align:center">충동은 보통 3~5분이면 지나갑니다. 참은 기록은 그래프에 쌓입니다.</p>
+      <p class="hint" style="text-align:center">충동은 보통 3~5분이면 지나갑니다. 힘들면 위의 '호흡하기'를 눌러 보세요.</p>
+      <button class="smoked" id="btnSmoked">한 대 피웠어요</button>
     </div>
 
-    <div class="card" id="goalCard" hidden>
+    <div class="card home-sec" id="goalCard" hidden>
       <div class="card-body">
         <h2>절약 목표</h2>
         <div id="goalBox"></div>
       </div>
     </div>
 
-    <div class="card" id="nextCard">
+    <div class="card" id="nextCard" hidden>
       <div class="card-body">
         <h2>다음 건강 단계</h2>
         <div id="nextBox"></div>
       </div>
     </div>
 
-    <div class="card">
+    <div class="card home-sec">
       <div class="card-body">
         <h2>획득한 배지</h2>
         <div class="badges" id="badges"></div>
@@ -1072,8 +913,8 @@
           <textarea id="noteText" placeholder="어떤 상황에서 힘들었나요? 어떻게 이겨냈나요?"></textarea>
         </div>
         <div class="btn-row">
-          <button class="subtle" id="btnNoteResist">참은 기록</button>
-          <button class="ghost" id="btnNoteOnly">메모만</button>
+          <button class="subtle" id="btnNoteResist">참았어요로 저장</button>
+          <button class="ghost" id="btnNoteOnly">메모만 저장</button>
         </div>
       </div>
     </div>
@@ -1115,9 +956,10 @@
           <input type="datetime-local" id="inStart">
           <p class="hint">시작 시각을 바꾸면 경과 시간과 절약 금액이 다시 계산됩니다.</p>
         </div>
-        <div class="btn-row">
-          <button class="subtle" id="btnStartNow">지금으로 설정</button>
+        <button class="subtle block" id="btnStartNow">지금으로 설정</button>
+        <div class="danger-zone">
           <button class="warn" id="btnStop">금연 중단</button>
+          <p class="hint">경과 시간이 처음으로 돌아갑니다. 기록과 최고 기록은 남습니다.</p>
         </div>
       </div>
     </div>
@@ -1161,7 +1003,10 @@
         </div>
         <label class="vol-row"><span>음량</span><input type="range" id="bgmVol" min="0" max="100" step="5" aria-label="배경음악 음량"></label>
         <p class="hint">계급 탭에서 계급을 누르면 그 계급의 곡을 미리 들을 수 있고, 창을 닫으면 내 계급 곡으로 돌아옵니다. 앱을 내리면 음악이 멈춥니다. 무음 모드에서는 소리가 나지 않을 수 있습니다.</p>
-        <p class="hint bgm-credit">배경음악은 모두 Kevin MacLeod(<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>)의 곡으로, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">크리에이티브 커먼즈 저작자 표시 4.0</a> 라이선스를 따릅니다. 노비 Folk Round, 면천 Merry Go - Silent Film Light, 상민 Manic Polka, 양인 Hand Trolley, 부농 Master of the Feast, 서리 Look Busy, 향리 Marty Gots a Plan, 역관 Ishikari Lore, 의원 Meditation Impromptu 01, 유생 Gymnopedie No 1, 생원 Midsummer Sky, 진사 Memory Lane, 현감 Gymnopedie No 2, 군수 Luminous Rain, 부사 Juniper, 목사 Lord of the Land, 관찰사 Heroic Age, 판서 Infados, 정승 Mighty and Meek, 임금 Majestic Hills. 음원을 받지 못했을 때는 직접 만든 곡이 대신 흐릅니다.</p>
+        <details class="credit">
+          <summary>음원 출처 보기</summary>
+          <p class="hint bgm-credit">배경음악은 모두 Kevin MacLeod(<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>)의 곡으로, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">크리에이티브 커먼즈 저작자 표시 4.0</a> 라이선스를 따릅니다. 노비 Folk Round, 면천 Merry Go - Silent Film Light, 상민 Manic Polka, 양인 Hand Trolley, 부농 Master of the Feast, 서리 Look Busy, 향리 Marty Gots a Plan, 역관 Ishikari Lore, 의원 Meditation Impromptu 01, 유생 Gymnopedie No 1, 생원 Midsummer Sky, 진사 Memory Lane, 현감 Gymnopedie No 2, 군수 Luminous Rain, 부사 Juniper, 목사 Lord of the Land, 관찰사 Heroic Age, 판서 Infados, 정승 Mighty and Meek, 임금 Majestic Hills. 음원을 받지 못했을 때는 직접 만든 곡이 대신 흐릅니다.</p>
+        </details>
       </div>
     </div>
 
@@ -1257,7 +1102,7 @@
     sound: true,          // 계급별 배경음악
     vol: 0.3,             // 배경음악 음량 0~1 (기본 30%)
     volSet: false,        // 사용자가 음량을 직접 바꿨는지
-    theme: 'auto',      // auto | hanji | meok | dancheong | dalbit | baekja | cheongja | maehwa | danpung | jagae | jangwon
+    theme: 'auto',      // auto(시스템) | hanji
     seenMilestones: [],   // 알림을 이미 보낸 단계 id
     rankSeen: null,       // 마지막으로 알린 계급 index
     logs: []              // {t, type:'resist'|'smoke'|'note'|'restart', memo, count}
@@ -1312,19 +1157,10 @@
   /* ================= 테마 ================= */
   var THEMES = [
     { id: 'auto', t: '시스템', sw: ['#ebe4d3', '#17191b', '#2f4b7c'] },
-    { id: 'hanji', t: '한지', sw: ['#ebe4d3', '#f8f4ea', '#2f4b7c'] },
-    { id: 'meok', t: '먹', sw: ['#17191b', '#212427', '#8cc3b0'] },
-    { id: 'dancheong', t: '단청', sw: ['#0f3b39', '#16504c', '#e2543c'] },
-    { id: 'dalbit', t: '달빛 궁궐', sw: ['#141a33', '#1d2547', '#e6c06a'] },
-    { id: 'baekja', t: '백자', sw: ['#f4f5f2', '#ffffff', '#2a5caa'] },
-    { id: 'cheongja', t: '청자', sw: ['#dfeae4', '#f1f6f3', '#2c3a35'] },
-    { id: 'maehwa', t: '매화 설경', sw: ['#eef0f3', '#ffffff', '#c7486a'] },
-    { id: 'danpung', t: '가을 단풍', sw: ['#e9d6b8', '#f6ecdc', '#b5452b'] },
-    { id: 'jagae', t: '비단 자개', sw: ['#131014', '#1e1920', '#f08fc0'] },
-    { id: 'jangwon', t: '장원급제', sw: ['#3a0f14', '#4c161c', '#f2c14e'] }
+    { id: 'hanji', t: '한지', sw: ['#ebe4d3', '#f8f4ea', '#2f4b7c'] }
   ];
-  /* 예전 테마 값 이어받기 */
-  var THEME_OLD = { light: 'hanji', dark: 'meok', colorful: 'jagae' };
+  /* 예전 테마 값 이어받기: 한지 외에는 모두 시스템으로 */
+  var THEME_OLD = { light: 'hanji' };
   function themeId() {
     if (THEME_OLD[S.theme]) S.theme = THEME_OLD[S.theme];
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === S.theme) return S.theme;
@@ -1563,7 +1399,15 @@
       homeNext = '<div class="bar"><i style="width:' + p2.toFixed(1) + '%"></i></div>' +
         '<div class="bar-label"><span>' + (e2 < DAY ? fmtDur(e2) + ' 경과' : '현재 D+' + Math.floor(e2 / DAY)) +
         '</span><span>' + next.name + '까지 ' + fmtDur(next.ms - e2) + '</span></div>';
+      /* 승급 시점 = 건강 회복 단계: 다음 단계 설명을 같은 자리에 */
+      for (var mi = 0; mi < MILESTONES.length; mi++) {
+        if (MILESTONES[mi].ms === next.ms) {
+          homeNext += '<p class="hint rank-health">' + '<strong>' + MILESTONES[mi].t + '</strong> 무렵 몸의 변화: ' + MILESTONES[mi].d + '</p>';
+          break;
+        }
+      }
     }
+    $('page-home').classList.toggle('idle', !S.startedAt);
 
     $('page-home').style.setProperty('--rank-c', 'var(--r' + i + 'a)');
     $('page-rank').style.setProperty('--rank-c', 'var(--r' + i + 'a)');
@@ -1641,9 +1485,8 @@
   function renderTiles() {
     var cigs = cigsAvoided();
     var saved = moneySaved(), goal = Number(S.goalAmount) || 0;
-    var moneySub = goal && S.startedAt
-      ? (saved >= goal ? '목표 달성!' : '목표까지 ' + nf(goal - saved) + '원')
-      : '하루 ' + nf((Number(S.cigsPerDay) || 0) * perCigPrice()) + '원씩';
+    /* 목표까지 남은 금액은 아래 '절약 목표' 칸에서 보여 준다 */
+    var moneySub = '하루 ' + nf((Number(S.cigsPerDay) || 0) * perCigPrice()) + '원씩';
     $('tiles').innerHTML =
       tile('coins', '절약한 금액', nf(saved), '원', moneySub) +
       tile('nosmoke', '안 피운 담배', nf(cigs), '개비', '하루 ' + (Number(S.cigsPerDay) || 0) + '개비 기준') +
@@ -1697,7 +1540,7 @@
     var e = elapsed(), html = '';
     for (var i = 0; i < BADGES.length; i++) {
       var on = S.startedAt && e >= BADGES[i].ms;
-      html += '<span class="badge' + (on ? ' on' : '') + '">' + (on ? '★ ' : '') + BADGES[i].t + '</span>';
+      html += '<span class="badge' + (on ? ' on' : '') + '"' + (on ? '' : ' aria-label="' + BADGES[i].t + ' (아직)"') + '>' + BADGES[i].t + '</span>';
     }
     $('badges').innerHTML = html;
   }
@@ -1726,11 +1569,8 @@
     $('healthCount').textContent = done + ' / ' + MILESTONES.length + ' 달성';
 
     $('healthStats').innerHTML =
-      row('안 피운 담배', nf(cigsAvoided()) + ' 개비') +
-      row('마시지 않은 타르', gram(tarAvoided() / 1000) + ' g') +
-      row('되찾은 수명', fmtDur(lifeRegained())) +
-      row('절약한 금액', nf(moneySaved()) + ' 원') +
-      row('참아낸 충동', nf(countLogs('resist')) + ' 번');
+      /* 담배 수·금액·시간·참은 횟수는 홈에 있으니 여기서는 타르만 */
+      row('마시지 않은 타르', gram(tarAvoided() / 1000) + ' g');
   }
   function row(k, v) {
     return '<div class="goal-line" style="margin-bottom:6px"><span>' + k + '</span><span class="r">' + esc(v) + '</span></div>';
@@ -1738,7 +1578,7 @@
 
   function renderChart() {
     var now = Date.now(), base = todayStart(now), html = '';
-    var days = [], max = 1;
+    var days = [], max = 3;   // 기록이 적을 때 막대가 칸을 꽉 채우지 않도록
     for (var i = 6; i >= 0; i--) {
       var from = base - i * DAY, to = from + DAY, r = 0, sm = 0;
       for (var j = 0; j < S.logs.length; j++) {
@@ -1759,6 +1599,8 @@
         (d.r ? '<div class="seg ok" style="height:' + hr + '%"></div>' : '') +
         '</div><div class="lbl">' + lbl + '</div></div>';
     }
+    var total = days.reduce(function (a, d) { return a + d.r + d.s; }, 0);
+    if (!total) html += '<div class="chart-empty">\'참았어요\'를 누르면 여기에 날마다 쌓입니다.</div>';
     $('chart').innerHTML = html;
   }
 
@@ -1787,7 +1629,7 @@
     $('inGoalName').value = S.goalName || '';
     $('inGoalAmt').value = S.goalAmount || '';
     $('inStart').value = S.startedAt ? toLocalInput(S.startedAt) : '';
-    $('btnStop').disabled = !S.startedAt;
+    $('btnStop').hidden = !S.startedAt;
     updateNotifyBtn();
     updateSoundBtn();
     renderTheme();
@@ -2144,7 +1986,7 @@
     breath.raf = requestAnimationFrame(breathDraw);
   }
   window.addEventListener('resize', function () { if (!$('breathOverlay').hidden) breathSize(); });
-  $('btnBreath').onclick = startBreath;
+  if ($('btnBreath')) $('btnBreath').onclick = startBreath;
   $('btnBreathTop').onclick = startBreath;
   $('btnBreathStop').onclick = stopBreath;
 
@@ -3336,32 +3178,9 @@
     if (wait) { stopBgm(0.3); promoBgmTimer = setTimeout(function () { promoBgmTimer = null; if (!$('promo').hidden && promoRank === i) playBgm(i); }, wait * 1000); }
     else playBgm(i);
   }
-  /* --- 승급 효과: pixelfx (vendor/pixelfx.js, MIT) ---
+  /* --- 승급 효과: 고깔 폭죽 (pixelfx confetti, vendor/pixelfx.js, MIT) ---
      처음 승급 화면을 띄울 때만 불러온다. 160x160 버퍼에 그려 2배로 확대한다.
-     [효과 이름, 바닥 높이(0~1), 반복 효과면 재생 초, 팔레트] */
-  var FX_GOLD = ['#3b1d0a', '#7a4a14', '#c4862e', '#f0b040', '#ffd25e', '#fff0a0', '#fffbe0', '#ffffff'];
-  var RANK_FX = [
-    [['poof', .62]],
-    [['iceShatter', .58]],
-    [['fallingLeaves', .96, 3]],
-    [['healAoe', .86]],
-    [['coinDrop', .84]],
-    [['hitSpark', .55]],
-    [['sparkArc', .86, 2.4]],
-    [['manaBurst', .58]],
-    [['healAoe', .86]],
-    [['butterfly', .55, 3]],
-    [['featherBurst', .5]],
-    [['cherryBlossoms', .96, 3.2]],
-    [['magicCircle', .86]],
-    [['holyPillar', .86, 0, FX_GOLD]],
-    [['groundSlam', .86]],
-    [['lightningStrike', .86]],
-    [['starFall', .86, 0, FX_GOLD]],
-    [['fireflies', .96, 3.2]],
-    [['portal', .6, 2.6]],
-    [['confetti', .8], ['holyPillar', .86, 0, FX_GOLD]]
-  ];
+     계급마다 다른 효과 대신, 모든 계급에서 고깔 폭죽 하나만 터진다. */
   var pfxLoading = false, pfxRun = 0;
   function loadPfx(cb) {
     if (window.PixelFX) { cb(); return; }
@@ -3380,29 +3199,19 @@
     var run = ++pfxRun;
     loadPfx(function () {
       if (run !== pfxRun || $('promo').hidden) return;
-      var L = window.PixelFX, W = cv.width, H = cv.height;
-      var frame = L.createFrame(W, H), img = g.createImageData(W, H), list = [];
-      (RANK_FX[i] || RANK_FX[0]).forEach(function (d, k) {
-        var mod = L.FX[d[0]];
-        if (!mod) return;
-        var o = { x: W / 2, y: Math.round(H * d[1]), seed: 3 + i + k };
-        if (d[3]) o.palette = d[3];
-        list.push({ fx: L.createFx(mod, o), ttl: d[2] || 0, age: 0, delay: k * 0.35 });
-      });
+      var L = window.PixelFX, W = cv.width, H = cv.height, mod = L.FX.confetti;
+      if (!mod) return;
+      var frame = L.createFrame(W, H), img = g.createImageData(W, H);
+      var fx = L.createFx(mod, { x: W / 2, y: Math.round(H * 0.8), seed: 3 + i });
       var last = 0;
       function tick(t) {
         if (run !== pfxRun || $('promo').hidden) { g.clearRect(0, 0, W, H); return; }
         var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60;
         last = t;
         L.clearFrame(frame);
-        var alive = 0;
-        list.forEach(function (e) {
-          if (e.delay > 0) { e.delay -= dt; alive++; return; }
-          e.age += dt;
-          if (e.ttl && e.age > e.ttl) e.fx.stop();
-          e.fx.update(dt);
-          if (!e.fx.done()) { e.fx.draw(frame); alive++; }
-        });
+        fx.update(dt);
+        var alive = !fx.done();
+        if (alive) fx.draw(frame);
         L.composite(frame, img.data, null, 1.15);
         g.putImageData(img, 0, 0);
         if (alive) requestAnimationFrame(tick); else g.clearRect(0, 0, W, H);
