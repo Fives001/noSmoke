@@ -499,6 +499,28 @@
     transform: rotate(-4deg); opacity: .9;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seal) 25%, transparent);
   }
+  /* 도장 풀이 툴팁 */
+  .seal-wrap { position: relative; flex: 0 0 auto; align-self: flex-start; }
+  button.seal {
+    min-height: 0; background: transparent; cursor: pointer; position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.seal:active { transform: rotate(-4deg) scale(.95); }
+  button.seal::after { content: ''; position: absolute; inset: -8px; }   /* 작은 도장도 누르기 쉽게 */
+  .seal-tip {
+    position: absolute; z-index: 20; top: calc(100% + 6px); right: 0;
+    width: max-content; max-width: min(260px, 72vw);
+    display: none; flex-direction: column; gap: 6px; text-align: left;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel); color: var(--text);
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .35);
+    font-size: 13px; line-height: 1.5; word-break: keep-all;
+  }
+  .seal-tip strong { font-family: var(--serif); font-size: 15px; color: var(--seal); }
+  .seal-tip .seal-chars, .seal-tip .seal-read { color: var(--muted-2); font-size: 12px; }
+  .seal-tip b { font-weight: 400; white-space: nowrap; }   /* 한자와 풀이가 따로 떨어지지 않게 */
+  .seal-wrap.open .seal-tip { display: flex; }   /* 1초마다 다시 그려져 초점이 풀리므로 열림은 클래스로만 */
+  @media (hover: hover) { .seal-wrap:hover .seal-tip { display: flex; } }
   .w-big .right { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; min-width: 0; }
   .w-big .clock { white-space: nowrap; font-size: 24px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
   .w-big .since { font-size: 12px; color: var(--muted); }
@@ -1454,6 +1476,33 @@
   /* ================= 렌더 ================= */
   var ICONS = {"check": "<path d=\"M20 6 9 17l-5-5\"/>", "wind": "<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\"/><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\"/><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\"/>", "play": "<path d=\"M7 4.5v15l12-7.5z\"/>", "music": "<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M18.1 10.4A6 6 0 1 1 10.3 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.7 13.9.7.7-2.8 2.8\"/>", "nosmoke": "<path d=\"M2 2l20 20\"/><path d=\"M12 12H2v4h14\"/><path d=\"M22 12v4\"/><path d=\"M18 12h-.5\"/><path d=\"M7 12v4\"/><path d=\"M18 8c0-2.5-2-2.5-2-5\"/><path d=\"M22 8c0-2.5-2-2.5-2-5\"/>", "hourglass": "<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22\"/><path d=\"M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "alert": "<path d=\"M12 8v5\"/><path d=\"M12 16.5h.01\"/>"};
   function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>'; }
+  /* 낙관 도장 풀이: PC는 마우스를 올리면, 휴대폰과 키보드는 도장을 누르면 뜬다.
+     열림 상태는 sealOpen에 둔다. */
+  var sealOpen = false;
+  function sealHtml() {
+    return '<div class="seal-wrap' + (sealOpen ? ' open' : '') + '">' +
+      '<button type="button" class="seal" id="sealBtn" aria-expanded="' + sealOpen + '" aria-controls="sealTip" aria-label="도장 글씨 풀이 보기: 금연무궁">' +
+      '<span aria-hidden="true">禁</span><span aria-hidden="true">煙</span><span aria-hidden="true">無</span><span aria-hidden="true">窮</span></button>' +
+      '<div class="seal-tip" id="sealTip" role="tooltip">' +
+      '<strong>금연무궁 (禁煙無窮)</strong>' +
+      '<span class="seal-mean">금연이 끝없이 이어지기를 바라는 도장입니다. 오늘의 한 날이 쌓여 끝없는 금연이 됩니다.</span>' +
+      '<span class="seal-chars"><b>禁 금할 금</b> · <b>煙 연기 연</b> · <b>無 없을 무</b> · <b>窮 다할 궁</b></span>' +
+      '<span class="seal-read"><b>禁煙(금연) 담배를 끊음</b> + <b>無窮(무궁) 끝이 없음</b></span>' +
+      '</div></div>';
+  }
+  function setSeal(on) {
+    sealOpen = on;
+    var w = document.querySelector('.seal-wrap'), b = $('sealBtn');
+    if (w) w.classList.toggle('open', on);
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  /* 도장을 누르면 열고 닫는다. 다른 곳을 누르거나 Esc를 누르면 닫힌다. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('#sealBtn, .seal-tip') : null;
+    if (t && t.id === 'sealBtn') { setSeal(!sealOpen); return; }
+    if (!t && sealOpen) setSeal(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sealOpen) setSeal(false); });
   function renderCounter() {
     var box = $('counterBox');
     if (!S.startedAt) {
@@ -1468,17 +1517,26 @@
     var e = elapsed();
     var d = Math.floor(e / DAY);
     var h = Math.floor((e % DAY) / HOUR), m = Math.floor((e % HOUR) / MIN), s = Math.floor((e % MIN) / 1000);
-    box.innerHTML =
-      '<div class="row"><div class="days">' +
-      '<div class="days-num">' + d + '</div>' +
-      '<div class="days-label">일째</div></div>' +
-      '<div class="seal" aria-hidden="true"><span>禁</span><span>煙</span><span>無</span><span>窮</span></div></div>' +
-      '<div class="row2">' +
-      '<div class="clock" aria-label="' + h + '시간 ' + m + '분 ' + s + '초 경과">' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</div>' +
-      '<div class="right">' +
-      '<div class="since">' + fmtDate(S.startedAt) + ' 시작</div>' +
-      '<div class="since">최고 기록 ' + fmtDur(Math.max(S.bestStreak, e)) + '</div>' +
-      '</div></div>';
+    /* 틀은 한 번만 만들고, 1초마다 숫자 글자만 바꾼다 (도장 버튼이 눌리는 도중에 바뀌지 않게) */
+    if (!box.querySelector('.seal-wrap')) {
+      box.innerHTML =
+        '<div class="row"><div class="days">' +
+        '<div class="days-num" id="cntDays"></div>' +
+        '<div class="days-label">일째</div></div>' +
+        sealHtml() + '</div>' +
+        '<div class="row2">' +
+        '<div class="clock" id="cntClock"></div>' +
+        '<div class="right">' +
+        '<div class="since" id="cntSince"></div>' +
+        '<div class="since" id="cntBest"></div>' +
+        '</div></div>';
+    }
+    var txt = function (id, v) { var el = $(id); if (el.textContent !== v) el.textContent = v; };
+    txt('cntDays', String(d));
+    txt('cntClock', pad(h) + ':' + pad(m) + ':' + pad(s));
+    $('cntClock').setAttribute('aria-label', h + '시간 ' + m + '분 ' + s + '초 경과');
+    txt('cntSince', fmtDate(S.startedAt) + ' 시작');
+    txt('cntBest', '최고 기록 ' + fmtDur(Math.max(S.bestStreak, e)));
     $('topSub').textContent = d === 0 ? '오늘이 첫날입니다' : d + '일 동안 잘 해내고 있습니다';
   }
 
