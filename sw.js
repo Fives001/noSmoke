@@ -1,5 +1,5 @@
 /* noSmoke 서비스 워커 - 오프라인 실행용 */
-var CACHE = 'nosmoke-v49';
+var CACHE = 'nosmoke-v50';
 var MUSIC = 'nosmoke-music-v1';   // 배경음악 음원은 앱이 바뀌어도 다시 받지 않도록 따로 둔다
 var ASSETS = [
   './',

@@ -2920,10 +2920,12 @@
       var b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050);
       b.connect(ctx.destination); b.start(0);
     } catch (e) {}
+    if (typeof unlockBgmEl === 'function') unlockBgmEl();
     if (typeof ensureBgm === 'function') ensureBgm();
   }
   document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
   document.addEventListener('touchend', unlockAudio, { capture: true, passive: true });
+  document.addEventListener('click', unlockAudio, { capture: true, passive: true });   // 휴대폰이 '사용자 동작'으로 인정하는 클릭에서도 한 번 더
 
   /* --- 악기 --- */
   function out(P, node, send) {
@@ -3897,23 +3899,77 @@
     fileUrl(song.file, function (u) {
       if (BGM.song !== song || !BGM.P) return;
       if (!u) { fail(); return; }
-      var ctx = AU.ctx, el = new Audio(), node;
-      el.src = u; el.loop = true; el.preload = 'auto';
-      try { node = ctx.createMediaElementSource(el); node.connect(BGM.P.dry); }
-      catch (e) { fail(); return; }
+      var ctx = AU.ctx, el = bgmElement();
+      if (!el) { fail(); return; }
+      var tok = ++BGM_TOK;
+      try { BGM_NODE.disconnect(); } catch (e) {}
+      BGM_NODE.connect(BGM.P.dry);
+      el.src = u;
       var t = ctx.currentTime + 0.05, gd = BGM.g[0];
       gd.gain.cancelScheduledValues(t);
       gd.gain.setValueAtTime(0, t);
       gd.gain.linearRampToValueAtTime(bgmVol() * songGain(), t + 1.5);
       BGM.src = {
         stop: function (when) {
-          setTimeout(function () { el.pause(); try { node.disconnect(); } catch (e) {} el.removeAttribute('src'); el.load(); },
-            Math.max(0, (when - ctx.currentTime) * 1000));
+          setTimeout(function () {
+            if (BGM_TOK !== tok) return;               // 그 사이 다음 곡이 같은 요소로 시작했으면 건드리지 않는다
+            el.pause(); try { BGM_NODE.disconnect(); } catch (e) {}
+          }, Math.max(0, (when - ctx.currentTime) * 1000));
         }
       };
-      var pr = el.play();
-      if (pr && pr.catch) pr.catch(function () { if (BGM.song === song) { BGM.src = null; fail(); } });
+      var go = function () {
+        var pr = el.play();
+        if (pr && pr.catch) pr.catch(function (err) {
+          if (BGM_TOK !== tok || BGM.song !== song) return;
+          var name = err && err.name;
+          /* 휴대폰이 '터치 없이 재생'을 막은 것: 합성 음악으로 바꾸지 않고, 다음 터치 때 이 곡을 다시 튼다 */
+          if (name === 'NotAllowedError') { BGM_RETRY = function () { if (BGM_TOK === tok && BGM.song === song) go(); }; return; }
+          if (name === 'AbortError') return;          // 다른 곡으로 바뀌며 끊긴 것
+          BGM.src = null; fail();
+        });
+      };
+      go();
     });
+  }
+  /* 배경음악용 오디오 요소는 하나만 만들어 계속 쓴다.
+     휴대폰은 '사용자가 누르는 순간 재생을 시작한 요소'에만 이후 재생을 허락하므로,
+     첫 터치 때 이 요소로 무음을 한 번 틀어 허락을 받아 둔다 (곡마다 새 요소를 만들면 매번 막힌다). */
+  var BGM_EL = null, BGM_NODE = null, BGM_TOK = 0, BGM_RETRY = null, BGM_UNLOCKED = false, BGM_SILENT = null;
+  function bgmElement() {
+    if (BGM_EL) return BGM_EL;
+    var ctx = audioCtx();
+    if (!ctx) return null;
+    var el = new Audio();
+    el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', '');
+    try { BGM_NODE = ctx.createMediaElementSource(el); } catch (e) { return null; }
+    BGM_EL = el;
+    return el;
+  }
+  function silentWavUrl() {
+    if (BGM_SILENT) return BGM_SILENT;
+    var n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf), i;
+    var str = function (o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    str(36, 'data'); v.setUint32(40, n, true);
+    for (i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    BGM_SILENT = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    return BGM_SILENT;
+  }
+  /* 터치(사용자 동작) 안에서 부른다: 막혀 있던 곡을 다시 틀거나, 처음이면 무음으로 허락을 받아 둔다 */
+  function unlockBgmEl() {
+    if (!window.URL || !URL.createObjectURL) return;
+    var el = bgmElement();
+    if (!el) return;
+    if (BGM_RETRY) { var r = BGM_RETRY; BGM_RETRY = null; r(); BGM_UNLOCKED = true; return; }
+    if (BGM_UNLOCKED) return;
+    var cur = el.getAttribute('src');
+    if (cur && cur !== BGM_SILENT) { BGM_UNLOCKED = true; return; }   // 이미 곡이 걸려 재생 중
+    el.src = silentWavUrl();
+    var pr = el.play();
+    var ok = function () { BGM_UNLOCKED = true; if (el.getAttribute('src') === BGM_SILENT) el.pause(); };
+    if (pr && pr.then) pr.then(ok, function () {}); else ok();
   }
   function bgmTick() {
     var ctx = AU.ctx, song = BGM.song;
@@ -4196,6 +4252,14 @@
     } else {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+      /* 새 버전이 설치되면 (앱을 막 연 참이라면) 바로 한 번 새로 고쳐 새 코드로 실행한다.
+         저장본을 먼저 보여 주는 방식이라, 이게 없으면 배포 뒤 첫 실행은 예전 코드로 돈다. */
+      var swHadCtrl = !!navigator.serviceWorker.controller, swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!swHadCtrl || swReloaded || performance.now() > 20000) return;
+        swReloaded = true;
+        location.reload();
       });
     }
   }
